@@ -72,3 +72,21 @@ Feedback is collected here for a review and response pass before deciding on cha
 **Response:** Pending the review pass.
 
 **Decision:** Pending. No site changes made from this feedback.
+
+## 003 — Fifa: navigation logo background
+
+**Status:** Logged; awaiting review and response. No design change authorized.
+
+**Reviewer:** Fifa.
+
+### Original feedback
+
+> My only change is the top nav bar, the black logo on green looks off.
+
+### Point to consider during review
+
+Review how the Phoenix logo’s black background sits against the green top navigation bar. Related to the visual-character concerns in Spaceballs’ feedback, but specifically about the header logo/background combination.
+
+**Response:** Pending the review pass.
+
+**Decision:** Pending. The current design remains unchanged.
