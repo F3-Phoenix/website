@@ -128,12 +128,10 @@ header .wrap{flex-wrap:wrap;padding-top:.8rem;padding-bottom:.8rem}
 .footer-grid>div{display:grid;gap:.5rem}
 .footer-grid strong{color:#1c3739}
 .footer-grid a{width:fit-content}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem}
-.filters label{display:grid;gap:.4rem;font-weight:650}
 input,select{font:inherit;color:inherit;background:white;border:1px solid #a2b4ad;padding:.8rem;border-radius:4px;min-width:0;width:100%}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#324d49 50%),linear-gradient(135deg,#324d49 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:2rem}
 .notice{background:#f6e9ce;padding:1rem;margin-bottom:1rem}
-.workout-result .note{font-size:.95rem}.search-button{font:inherit;border:0;cursor:pointer;margin-bottom:1.5rem}#place-attribution{margin-top:1rem}
+.workout-map{height:max(720px,80vh)}
 /* Keep repeated content roles consistent across cards, guides and AO details. */
 h3{font-size:1.25rem;line-height:1.3}
 .tile>b{font-size:1.5rem;line-height:1.25;letter-spacing:-.035em}
@@ -149,8 +147,6 @@ h3{font-size:1.25rem;line-height:1.3}
  .home-intro,.two-up,.three-up,.credo-section{grid-template-columns:1fr;gap:1.5rem}
  .principles{grid-template-columns:repeat(3,minmax(0,1fr))}
  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .filters{grid-template-columns:1fr 1fr}
- .filters label:first-child{grid-column:1/-1}
 }
 @media(max-width:600px){
  header .wrap{gap:.6rem}
@@ -372,9 +368,9 @@ async function directory(home=false) {
   const logos=new Map(await Promise.all(ids.map(async id=>[id,await api('org/id/'+id+'?orgType=region').then(data=>data.org?.logoUrl).catch(()=>null)])));
   for(const entry of catalog) entry.logoUrl=logos.get(entry.region.id);
  }
- const directory=`<section class="section" id="regions"><div class="head"><div><h2>Choose a region</h2></div><a href="/workouts">Search all metro workouts</a></div>
+ const directory=`<section class="section" id="regions"><div class="head"><div><h2>Choose a region</h2></div><a href="/workouts">View metro workout map</a></div>
  <p class="section-intro">Select a region for its workouts and leadership. The cities listed reflect current workout locations.</p>${regionCards(catalog)}</section>`;
- if(!home) return shell(null,directory,map,null,{title:'Regions',intro:'F3 Phoenix includes five regions. You can also search workouts across the metro area.'});
+ if(!home) return shell(null,directory,map,null,{title:'Regions',intro:'F3 Phoenix includes five regions. Use the F3 Nation map to find workouts across the metro area.'});
  return shell(null,`
  ${regionChooser(catalog)}
  <section class="section home-intro" id="what-is-f3" aria-labelledby="about-heading">
@@ -492,7 +488,7 @@ async function regionPage(r) {
  const leaders=rows?roles(rows,r):[];
  const email=chart?.email || org?.email;
  return shell(r,`
- <div class="context-links"><a href="/workouts">Search all metro workouts</a><a href="/start-here">New to F3?</a><a href="/connect/slack">Connect on Slack</a></div>
+ <div class="context-links"><a href="/workouts">View metro workout map</a><a href="/start-here">New to F3?</a><a href="/connect/slack">Connect on Slack</a></div>
  ${org?.description || https(org?.logoUrl) ? `<section class="section region-about"><div class="region-about-copy"><div class="kicker">${r.tag?'About F3 '+esc(org.name):'About the region'}</div>${org?.description?`<p class="intro">${esc(org.description)}</p>`:''}</div>${regionLogo(org?.logoUrl)}</section>`:''}
  <section class="section"><div class="head"><h2>Shared leadership team</h2>${email && /^[^\s@?]+@[^\s@?]+$/.test(email)?`<a href="mailto:${esc(email)}">Email ${esc(chart?.name||org?.name||'the region')}</a>`:''}</div>
  ${leaders.length?`<div class="roster">${team(leaders)}</div>`:`<p class="note">${rows?'No leadership assignments listed.':'Leadership is temporarily unavailable. Reload to try again.'}</p>`}</section>
@@ -648,124 +644,15 @@ function publicLocation(id) {
  locationCache.set(id,{promise,expires:Date.now()+300000});
  return promise;
 }
-const placeCache=new Map();
-async function searchPlace(query) {
- const key=query.trim().toLowerCase();
- if(key.length<3 || key.length>120) return Response.json({place:null},{status:400});
- const cached=placeCache.get(key);
- if(cached && Date.now()<cached.expires) return Response.json(await cached.promise);
- const promise=(async()=>{
-  const url=new URL('https://photon.komoot.io/api/');
-  url.search=new URLSearchParams({q:query,limit:'5',lang:'en',lat:'33.45',lon:'-112.05',bbox:'-113.5,32.8,-110.8,34.2'});
-  const response=await fetch(url,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(8000)});
-  if(!response.ok) throw new Error('Place search unavailable');
-  const data=await response.json();
-  const terms=key.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);
-  const feature=data.features?.find(feature=>{
-   const [lon,lat]=feature.geometry?.coordinates||[];
-   const text=Object.values(feature.properties||{}).filter(x=>typeof x==='string').join(' ').toLowerCase();
-   return lon>=-113.5 && lon<=-110.8 && lat>=32.8 && lat<=34.2 && terms.every(term=>text.includes(term));
-  });
-  if(!feature) return {place:null};
-  const [longitude,latitude]=feature.geometry.coordinates;
-  const p=feature.properties;
-  const label=[p.name||p.street,p.city||p.town||p.district,p.state].filter(Boolean);
-  return {place:{longitude,latitude,label:[...new Set(label)].join(', ')}};
- })();
- if(placeCache.size>=200) placeCache.delete(placeCache.keys().next().value);
- placeCache.set(key,{promise,expires:Date.now()+86400000});
- try{return Response.json(await promise,{headers:{'Cache-Control':'public, max-age=3600'}});}
- catch{placeCache.delete(key);return Response.json({error:'Place search is temporarily unavailable.'},{status:503});}
-}
 async function workoutFinder() {
  const catalog=await metroCatalog();
- const allAOs=catalog.flatMap(entry=>entry.aos);
- const pins=catalog.flatMap(entry=>entry.aos.flatMap(ao=>ao.pins));
- const locations=new Map(await Promise.all([...new Set(pins.map(pin=>pin.id))].map(async id=>[id,await publicLocation(id)])));
- const metroMap=regionalMapURL(allAOs,pins.map(pin=>({...pin,region:'Phoenix metro'})),'Phoenix metro');
- const cards=catalog.flatMap(({region,aos})=>aos.map(ao=>{
-  const addresses=[...new Set(ao.pins.map(pin=>locationAddress(locations.get(pin.id),pin.address)).filter(Boolean))];
-  const details=ao.pins.map(pin=>locations.get(pin.id)).filter(Boolean);
-  const locationNames=[...new Set(details.map(location=>location.locationName||location.name).filter(Boolean))];
-  const events=ao.pins.flatMap(pin=>pin.events.filter(e=>e[5]===ao.name));
-  const days=[...new Set(events.map(e=>e[2] || weekdays[new Date(e[7]+'T12:00:00-07:00').getUTCDay()]).filter(Boolean))];
-  const search=[ao.name,region.label,...addresses,...locationNames,...details.flatMap(location=>[
-   location.locationDescription,location.description,location.locationCity,
-   ...((location.events||[]).filter(event=>event.aoName===ao.name).map(event=>event.description))
-  ])].filter(Boolean).join(' ').replace(/<[^>]*>/g,' ').toLowerCase();
-  const coordinates=ao.pins.filter(pin=>Number.isFinite(pin.latitude)&&Number.isFinite(pin.longitude)).map(pin=>[pin.latitude,pin.longitude]);
-  return `<a class="tile workout-result" href="${pathFor(region)}/aos/${ao.id}" data-search="${esc(search)}" data-region="${region.slug}" data-days="${days.join(' ')}" data-coordinates="${esc(JSON.stringify(coordinates))}">
-  <small>${esc(region.label)}</small><b>${esc(displayAO(ao.name,region))}</b>
-  ${locationNames.map(name=>`<p>${esc(name)}</p>`).join('')}
-  <div class="card-schedule">${scheduleForLocation({events},ao,displayAO(ao.name,region),true)}</div>
-  ${addresses.map(address=>`<p class="note">${esc(address)}</p>`).join('')}<small class="distance" hidden></small><span>Workout details &amp; directions</span></a>`;
- }));
- const filters=`<form id="workout-filters" role="search" aria-label="Find a workout"><div class="filters">
- <label>City, neighborhood, park, or AO<input id="workout-search" type="search" placeholder="Try Coronado Ranch or Gilbert Regional" autocomplete="off"></label>
- <label>Region<select id="region-filter"><option value="">All five regions</option>${regions.map(r=>`<option value="${r.slug}">${r.label}</option>`).join('')}</select></label>
- <label>Day<select id="day-filter"><option value="">Any day</option>${['monday','tuesday','wednesday','thursday','friday','saturday','sunday'].map(d=>`<option value="${d}">${d[0].toUpperCase()+d.slice(1)}</option>`).join('')}</select></label></div>
- <button class="btn search-button" type="submit">Search</button></form>`;
- const finderScript=`<script>
- const search=document.getElementById('workout-search');
- const region=document.getElementById('region-filter');
- const day=document.getElementById('day-filter');
- const cards=[...document.querySelectorAll('.workout-result')];
- const results=document.getElementById('workout-results');
- const count=document.getElementById('result-count');
- const empty=document.getElementById('no-results');
- const attribution=document.getElementById('place-attribution');
- let timer,controller,version=0;
- function allowed(card){return (!region.value||card.dataset.region===region.value)&&(!day.value||card.dataset.days.split(' ').includes(day.value));}
- function distance(a,b){
-  const rad=x=>x*Math.PI/180;
-  const dlat=rad(a[0]-b[0]),dlon=rad(a[1]-b[1]);
-  const h=Math.sin(dlat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dlon/2)**2;
-  return 3958.8*2*Math.asin(Math.sqrt(Math.min(1,h)));
- }
- async function nearby(query,token){
-  controller=new AbortController();
-  try {
-   const response=await fetch('/search-place?q='+encodeURIComponent(query),{signal:controller.signal});
-   if(!response.ok) throw new Error('Place search unavailable');
-   const {place}=await response.json();
-   if(token!==version) return;
-   if(!place){count.textContent='No matching place found';empty.textContent='Try a nearby city, park, street address, or AO name.';empty.hidden=false;return;}
-   const nearest=cards.filter(allowed).map(card=>({card,miles:Math.min(...JSON.parse(card.dataset.coordinates).map(point=>distance(point,[place.latitude,place.longitude])))}))
-    .filter(item=>item.miles<=15).sort((a,b)=>a.miles-b.miles).slice(0,5);
-   for(const {card,miles} of nearest){
-    card.hidden=false;
-    const label=card.querySelector('.distance');label.hidden=false;label.textContent=miles.toFixed(1)+' miles away (straight-line)';
-    results.append(card);
-   }
-   count.textContent=nearest.length+' nearby workout group'+(nearest.length===1?'':'s')+' · '+place.label;
-   attribution.hidden=false;
-   empty.textContent='No workouts within 15 miles match your region and day filters. Try all regions or another day.';
-   empty.hidden=nearest.length>0;
-  }catch(error){if(token===version && error.name!=='AbortError'){count.textContent='Place search is temporarily unavailable';empty.textContent='Try an AO name or park name, or use the workout map below.';empty.hidden=false;}}
- }
- function updateResults(immediate=false){
-  clearTimeout(timer);controller?.abort();const token=++version;
-  const query=search.value.trim(),terms=query.toLowerCase().split(/\\s+/).filter(Boolean);
-  const direct=cards.filter(card=>terms.every(term=>card.dataset.search.includes(term)));
-  let visible=0;
-  for(const card of cards){card.querySelector('.distance').hidden=true;card.hidden=!(direct.includes(card)&&allowed(card));results.append(card);if(!card.hidden)visible++;}
-  attribution.hidden=true;empty.hidden=visible>0;
-  count.textContent=visible+' workout group'+(visible===1?'':'s');
-  empty.textContent='No workouts match those region and day filters. Try all regions or another day.';
-  if(query.length>=3 && !direct.length){count.textContent='Looking for nearby workouts…';empty.hidden=true;timer=setTimeout(()=>nearby(query,token),immediate?0:900);}
- }
- for(const input of [search,region,day]) input.addEventListener('input',()=>updateResults());
- document.getElementById('workout-filters').addEventListener('submit',event=>{event.preventDefault();updateResults(true);});
- updateResults();
- </script>`;
- return shell(null,`<section class="section" id="finder">${filters}
- <div class="head"><p id="result-count" role="status">${cards.length} workout groups</p><a href="/start-here">What to expect at your first workout</a></div>
- ${catalog.some(entry=>!entry.available)?'<p class="notice">Some workout listings are temporarily unavailable. Use the F3 Nation map or check with the regional leaders.</p>':''}
- <div class="directory" id="workout-results">${cards.join('')}</div><p id="no-results" hidden></p>
- <p id="place-attribution" class="note" hidden>Nearby results: up to five groups within 15 miles. Place search by <a href="https://photon.komoot.io/">Photon</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p></section>
- ${metroMap?`<section class="section"><div class="head"><h2>Across the Phoenix metro</h2><a href="${esc(metroMap)}">Open full map</a></div>
- <iframe class="map" src="${esc(metroMap)}" title="Phoenix metro F3 workout map" loading="lazy"></iframe></section>`:''}${finderScript}`,
- metroMap||map,null,{title:'Find a workout',intro:'Search by city, neighborhood, park, or AO. Use the region and day filters to narrow the results.',actions:'<a class="btn" href="#finder">Search workouts</a><a class="button-text" href="/regions">Explore regions</a>'});
+ const aos=catalog.flatMap(entry=>entry.aos);
+ const pins=aos.flatMap(ao=>ao.pins).map(pin=>({...pin,region:'Phoenix metro'}));
+ const metroMap=regionalMapURL(aos,pins,'Phoenix metro') || map+'?lat=33.45&lng=-112.05&zoom=9';
+ return shell(null,`<section class="section" id="workout-map" aria-labelledby="workout-map-heading">
+ <div class="head"><h2 id="workout-map-heading">F3 Nation workout map</h2><a href="${esc(metroMap)}" target="_blank" rel="noopener">Open full-screen map</a></div>
+ <iframe class="map workout-map" src="${esc(metroMap)}" title="Phoenix metro F3 Nation workout map" allow="geolocation"></iframe>
+ </section>`,metroMap,null,{title:'Find a workout',intro:'Find current workout locations and schedules on the F3 Nation map.',actions:'<a class="btn" href="#workout-map">View workout map</a><a class="button-text" href="/regions">Explore regions</a>'});
 }
 
 const fngForm='https://docs.google.com/forms/d/e/1FAIpQLScamW8aCbebODd-V8r0KTZ_-GemYrf7MzUE7rFglv4hh31M7A/viewform';
@@ -840,7 +727,7 @@ const pages={
   title:'Downrange in Phoenix',
   intro:'Information for F3 members visiting the Phoenix area.',
   actions:'<a class="btn" href="/workouts">Find a local workout</a><a class="button-text" href="/connect/slack">Request Slack access</a>',
-  body:`<section class="section"><div class="two-up"><div class="reading"><h2>Find a workout near your stay</h2><p>The metro spans five F3 regions. Search workouts by the city, neighborhood, or address near your stay. Each result shows the region and leads to the AO’s meeting details.</p>
+  body:`<section class="section"><div class="two-up"><div class="reading"><h2>Find a workout near your stay</h2><p>The metro spans five F3 regions. Use the F3 Nation map to find a workout near where you’re staying. Select a location for its schedule and meeting details.</p>
   <p>Check the current schedule and instructions before heading out. Reach out to the regional leaders if you need help confirming a workout.</p></div>
   <div class="reading"><h2>Want to Q while you’re here?</h2><p>Open the AO page to see its Site Q. Contact the regional leaders or request Slack access to connect and arrange your visit.</p><p><a href="/regions">Meet the regional leaders</a></p></div></div></section>`
  },
@@ -914,7 +801,6 @@ const redirects={
 };
 export default {async fetch(request) {
  const requestURL=new URL(request.url);
- if(requestURL.pathname==='/search-place') return searchPlace(requestURL.searchParams.get('q')||'');
  const path=requestURL.pathname.replace(/\/$/,'')||'/';
  if(redirects[path]) return Response.redirect(new URL(redirects[path],request.url).href,302);
  let html;

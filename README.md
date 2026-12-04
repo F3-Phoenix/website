@@ -4,7 +4,7 @@ Source for the five-region F3 Phoenix website redesign.
 
 **Review preview:** https://f3-phoenix-region-preview.vercel.app/
 
-This repository preserves the working preview for regional leadership review. Uploading this source does not deploy the site. The preview remains active, including the custom workout finder. Publishing to f3phoenix.com and replacing the custom finder with the official F3 Nation map are pending decisions.
+This repository contains the website source and the approved map-only workout page change. Uploading this source does not deploy the site. The hosted leadership-review preview remains active at its existing version until a deployment is explicitly authorized. Publishing to f3phoenix.com is also pending.
 
 ## Structure
 
@@ -40,7 +40,9 @@ The site includes the homepage region map chooser, region directory, five region
 
 `/font-preview` is a design comparison page. Stencil fonts have not been applied to the main site.
 
-The custom workout finder is still active at `/workouts`. Its implementation, including neighborhood lookup and filters, is preserved in this initial import. No archive or removal has been performed.
+The current source uses the official F3 Nation map at `/workouts`, with a full-screen link. Regional AO cards and individual AO pages remain available.
+
+The previous custom finder, including neighborhood lookup and filters, is preserved in Git at commit `aee1e74aaf97a0bef5dfa490182f2dcce7a17f9f` and branch `leadership-review-preview`. The hosted preview has not been redeployed or archived.
 
 ## Deployment status
 

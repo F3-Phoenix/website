@@ -29,11 +29,30 @@ The official F3 Nation map is embedded from `https://map.f3nation.com/`, centere
 
 The homepage chooser uses Leaflet 1.9.4 and OpenStreetMap tiles. Region colors identify individual workout pins, not official geographic boundaries. Selecting a region twice clears the selection.
 
-The custom `/workouts` page currently includes API-derived AO cards and region/day/text filters. Location names and instructions are indexed along with AO names and addresses. If no direct text match exists, `/search-place?q=...` uses Photon (`https://photon.komoot.io/api/`) to find a Phoenix-area place and display up to five eligible AOs within 15 straight-line miles.
+The current `/workouts` source contains only the official F3 Nation workout map and a full-screen link. The map iframe delegates geolocation to F3 Nation; the browser and map control any permission prompt. No location request is made by the Phoenix site itself. The custom AO search, results, filters, and `/search-place` endpoint have been removed. AO cards still appear on regional pages, with links to AO details and leadership.
 
-Public F3 API lookups generally use five-minute in-memory caches. Place searches use a bounded 24-hour in-memory cache. Caches are per runtime instance and do not persist through restarts.
+Public F3 API lookups generally use five-minute in-memory caches. Caches are per runtime instance and do not persist through restarts.
 
-The custom finder remains active for leadership review. If removed later, preserve an immutable Git checkpoint and restoration notes first. Its dependencies include `metroCatalog`, `publicLocation`, `scheduleForLocation`, `regionalMapURL`, and `searchPlace` in `worker/index.js`. Do not remove shared helpers used by the homepage, region pages, or AO detail pages.
+### Restoring the custom finder
+
+Commit `aee1e74aaf97a0bef5dfa490182f2dcce7a17f9f` (branch `leadership-review-preview`) preserves the complete working version before the map-only change. Its custom finder indexed AO names, parks, addresses, and instructions; provided region/day filters; and used Photon (`https://photon.komoot.io/api/`) for nearby results when no text match existed. The Photon cache was bounded to 200 queries, with a 24-hour lifetime.
+
+Inspect the checkpoint with:
+
+```sh
+git show leadership-review-preview:worker/index.js
+git diff leadership-review-preview..main -- worker/index.js
+```
+
+For a whole-site historical checkout, use a separate worktree:
+
+```sh
+git worktree add ../website-review-preview leadership-review-preview
+```
+
+To restore only the custom finder in a future version, selectively restore the `placeCache`/`searchPlace` code, `workoutFinder` implementation and browser script, `/search-place` route, finder-specific styles, and related page copy from the checkpoint. Shared dependencies include `metroCatalog`, `publicLocation`, `scheduleForLocation`, and `regionalMapURL`; preserve subsequent fixes to those helpers. Validate neighborhood lookup, region/day filtering, generated browser scripts, and regional/AO pages before deploying.
+
+No hosted preview has been archived or redeployed as part of these source changes.
 
 ## Artwork and external embeds
 
