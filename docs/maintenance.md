@@ -1,0 +1,58 @@
+# Maintenance notes
+
+## Public F3 Nation data
+
+Base URL: `https://api.f3nation.com/v1/`
+
+The site uses public endpoints with a `Client: f3phoenix-region-preview` request header. No authenticated attendance or backblast access is implemented.
+
+| Endpoint | Used for |
+| --- | --- |
+| `org/id/{id}?orgType=region` | Region metadata, descriptions, and official logo URL |
+| `org/id/{id}?orgType=ao` | AO metadata and descriptions |
+| `org-chart/{id}` | Regional leadership and Site Q assignments |
+| `map/location/aos-in-region?regionId={id}` | AO affiliation |
+| `map/location/events-and-locations` | Map coordinates and workout schedules |
+| `map/location/location-id-to-region-name-lookup` | Region lookup for map locations |
+| `map/location/upcoming-instances` | Upcoming dated events |
+| `map/location/location-workout?locationId={id}` | Location names, meeting instructions, address, and detailed workout information |
+
+Phoenix Central, Phoenix North Valley, and Phoenix West Valley share API organization `42465`. AO suffixes and leadership title prefixes distinguish the three subregions. Vanguard uses `42466`; Crown Valley uses `52941`.
+
+Vanguard currently has an explicit allowed AO ID list in the source, reflecting the region split. Only scheduled AOs are shown. Review that list with regional leadership if affiliation changes. Other region metadata and assignments are fetched from the API.
+
+Region listings are alphabetical. Phoenix and Vanguard logos are fetched from the API; Crown Valley's region logo field was empty at the last review. Missing logos are omitted and will appear when an API logo is added.
+
+## Maps and workout finder
+
+The official F3 Nation map is embedded from `https://map.f3nation.com/`, centered using published workout coordinates.
+
+The homepage chooser uses Leaflet 1.9.4 and OpenStreetMap tiles. Region colors identify individual workout pins, not official geographic boundaries. Selecting a region twice clears the selection.
+
+The custom `/workouts` page currently includes API-derived AO cards and region/day/text filters. Location names and instructions are indexed along with AO names and addresses. If no direct text match exists, `/search-place?q=...` uses Photon (`https://photon.komoot.io/api/`) to find a Phoenix-area place and display up to five eligible AOs within 15 straight-line miles.
+
+Public F3 API lookups generally use five-minute in-memory caches. Place searches use a bounded 24-hour in-memory cache. Caches are per runtime instance and do not persist through restarts.
+
+The custom finder remains active for leadership review. If removed later, preserve an immutable Git checkpoint and restoration notes first. Its dependencies include `metroCatalog`, `publicLocation`, `scheduleForLocation`, `regionalMapURL`, and `searchPlace` in `worker/index.js`. Do not remove shared helpers used by the homepage, region pages, or AO detail pages.
+
+## Artwork and external embeds
+
+- `assets/fitness.png`, `assets/fellowship.png`, and `assets/faith.png` are copies of original Phoenix artwork. Keep these local assets; the old Google Sites image URLs expire.
+- Core-principle icons currently load from the official F3 Nation image CDN.
+- Both Google Forms retain direct-open links as a fallback to their embeds. Do not submit test participant data.
+- The original YouTube introduction remains alongside the credo.
+- `/font-preview` loads four optional Google Fonts only for visual comparison.
+
+## Content and layout
+
+The homepage title is **F3 Phoenix Regions**. Use **Fitness, Fellowship, Faith**. The linked three-F headings route to the workout finder, the community page, and its Faith/service section.
+
+The navigation uses the official Phoenix logo. Region cards show API logos, and regional pages place the logo to the right of the About text. Logos are absent from the illustrated hero. AOQ pairs are horizontal and right aligned.
+
+AO descriptions are escaped rather than rendered as raw API HTML. Published HTTPS links in arrival notes are clickable. Duplicate schedule/address lines are suppressed only when they match the structured API data. Preserve distinct location instructions and day-specific workout notes.
+
+## Review and future launch
+
+The existing QA note is a historical review, not a claim that every later change was recrawled. After functional changes, check the relevant pages and both desktop and mobile layouts. Verify the official map and the forms without submitting them.
+
+Before publishing, review API content with regional leaders, production indexing directives, deployment ownership, domain configuration, and legacy URL redirects. These notes are preparation only; no deployment is authorized by the repository import.

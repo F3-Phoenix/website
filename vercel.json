@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/assets/:path*",
+      "destination": "/assets/:path*"
+    },
+    {
+      "source": "/",
+      "destination": "/api/regions"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/api/regions?page=:path*"
+    }
+  ]
+}
