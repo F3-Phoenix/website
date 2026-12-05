@@ -1,0 +1,241 @@
+[
+  {
+    "id": "F3P-192",
+    "name": "sunrise-beatdown",
+    "sourceRelativePath": "Unsorted/IMG_0727.jpeg",
+    "sourceSHA256": "2b2551258708a3c31b49117cbe8558149d72cf8dd3c1997e126a00a6706c5261",
+    "sourceDimensions": [
+      4032,
+      3024
+    ],
+    "sourceOrientation": 3,
+    "captionContext": "AO/event confirmation needed",
+    "status": "published to leadership-review preview December 5, 2026",
+    "exports": [
+      {
+        "path": "/assets/photos/sunrise-beatdown-640.webp",
+        "width": 640,
+        "bytes": 55118
+      },
+      {
+        "path": "/assets/photos/sunrise-beatdown-1280.webp",
+        "width": 1280,
+        "bytes": 220876
+      },
+      {
+        "path": "/assets/photos/sunrise-beatdown-1920.webp",
+        "width": 1920,
+        "bytes": 447628
+      },
+      {
+        "path": "/assets/photos/sunrise-beatdown-2560.webp",
+        "width": 2560,
+        "bytes": 680986
+      }
+    ],
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "placements": [
+      "Homepage hero",
+      "Find a workout hero",
+      "Q-101 hero"
+    ],
+    "displayTreatment": "Full-bleed CSS crop with page-specific focal point, charcoal gradients, text shadow, and Phoenix sun/ridge graphic layers; mobile art direction differs from desktop"
+  },
+  {
+    "id": "F3P-147",
+    "name": "phoenix-convergence",
+    "sourceRelativePath": "Unsorted/Convergence at the Ranch.JPG",
+    "sourceSHA256": "a27da7b654c1db7a28b6a02d569fbe2a6751055174b28afd42fcfc2cfedede1e",
+    "sourceDimensions": [
+      4030,
+      1690
+    ],
+    "sourceOrientation": 1,
+    "captionContext": "Event/location from filename; date and regional participation need confirmation",
+    "status": "published to leadership-review preview December 5, 2026",
+    "exports": [
+      {
+        "path": "/assets/photos/phoenix-convergence-1120.webp",
+        "width": 1120,
+        "bytes": 115054
+      },
+      {
+        "path": "/assets/photos/phoenix-convergence-2240.webp",
+        "width": 2240,
+        "bytes": 333106
+      }
+    ],
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "placements": [
+      "Homepage after credo, above visit/resource cards (desktop/tablet)"
+    ],
+    "displayTreatment": "Intentional responsive crop with angled mask and offset copper layer; alternating editorial layout for Fellowship/Faith"
+  },
+  {
+    "id": "F3P-255",
+    "name": "pax-at-dawn",
+    "sourceRelativePath": "Unsorted/IMG_3011.jpg",
+    "sourceSHA256": "8ebd83271d9de99cd905c5981c71b29a5cef85fb4a7a5a52b7d0f1faff458558",
+    "sourceDimensions": [
+      3413,
+      1919
+    ],
+    "sourceOrientation": 1,
+    "captionContext": "AO confirmation needed",
+    "status": "published to leadership-review preview December 5, 2026",
+    "exports": [
+      {
+        "path": "/assets/photos/pax-at-dawn-640.webp",
+        "width": 640,
+        "bytes": 30136
+      },
+      {
+        "path": "/assets/photos/pax-at-dawn-1280.webp",
+        "width": 1280,
+        "bytes": 102386
+      },
+      {
+        "path": "/assets/photos/pax-at-dawn-1920.webp",
+        "width": 1920,
+        "bytes": 238508
+      },
+      {
+        "path": "/assets/photos/pax-at-dawn-2560.webp",
+        "width": 2560,
+        "bytes": 441824
+      }
+    ],
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "placements": [
+      "First Visit hero",
+      "Connect, visitor, and connection-form heroes",
+      "Homepage group photo on phones"
+    ],
+    "displayTreatment": "Full-bleed CSS crop with page-specific focal point, charcoal gradients, text shadow, and Phoenix sun/ridge graphic layers; mobile art direction differs from desktop"
+  },
+  {
+    "id": "F3P-249",
+    "name": "desert-runners",
+    "sourceRelativePath": "Unsorted/IMG_2828.jpg",
+    "sourceSHA256": "7f5d15216db2fd400b582d10f4d0cd72a913e4ff4de28d1dc2931f40f25fd018",
+    "sourceDimensions": [
+      4280,
+      2845
+    ],
+    "sourceOrientation": 1,
+    "captionContext": "Trail/event/location confirmation needed",
+    "status": "published to leadership-review preview December 5, 2026",
+    "exports": [
+      {
+        "path": "/assets/photos/desert-runners-640.webp",
+        "width": 640,
+        "bytes": 10182
+      },
+      {
+        "path": "/assets/photos/desert-runners-1280.webp",
+        "width": 1280,
+        "bytes": 27572
+      },
+      {
+        "path": "/assets/photos/desert-runners-1920.webp",
+        "width": 1920,
+        "bytes": 48076
+      },
+      {
+        "path": "/assets/photos/desert-runners-2560.webp",
+        "width": 2560,
+        "bytes": 69622
+      }
+    ],
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "placements": [
+      "Fellowship and Faith hero",
+      "Region directory and all five region heroes",
+      "AO detail heroes",
+      "Resources and fallback page heroes"
+    ],
+    "displayTreatment": "Full-bleed CSS crop with page-specific focal point, charcoal gradients, text shadow, and Phoenix sun/ridge graphic layers; mobile art direction differs from desktop"
+  },
+  {
+    "id": "F3P-383",
+    "name": "coffeeteria",
+    "sourceRelativePath": "Unsorted/The Mark Header Image.jpg",
+    "sourceSHA256": "b53f0f813a09ffe7a5e196d4fde63015411c5de422fd1c15d7bfba11a75da8ef",
+    "sourceDimensions": [
+      4032,
+      3024
+    ],
+    "sourceOrientation": 1,
+    "captionContext": "The Mark from filename; date/occasion confirmation needed",
+    "status": "published to leadership-review preview December 5, 2026",
+    "exports": [
+      {
+        "path": "/assets/photos/coffeeteria-640.webp",
+        "width": 640,
+        "bytes": 38178
+      },
+      {
+        "path": "/assets/photos/coffeeteria-1120.webp",
+        "width": 1120,
+        "bytes": 93060
+      },
+      {
+        "path": "/assets/photos/coffeeteria-1600.webp",
+        "width": 1600,
+        "bytes": 163740
+      }
+    ],
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "placements": [
+      "Fellowship section"
+    ],
+    "displayTreatment": "Intentional responsive crop with angled mask and offset copper layer; alternating editorial layout for Fellowship/Faith"
+  },
+  {
+    "id": "F3P-328",
+    "name": "pax-and-gifts",
+    "sourceRelativePath": "Unsorted/IMG_4480.jpg",
+    "sourceSHA256": "e9c5d8a52d4bd87e3f768b38dc688d106729117c8154cedcc406d28edea54b0f",
+    "sourceDimensions": [
+      3535,
+      2066
+    ],
+    "sourceOrientation": 1,
+    "captionContext": "Event/organization confirmation needed",
+    "status": "published to leadership-review preview December 5, 2026",
+    "exports": [
+      {
+        "path": "/assets/photos/pax-and-gifts-640.webp",
+        "width": 640,
+        "bytes": 47792
+      },
+      {
+        "path": "/assets/photos/pax-and-gifts-1120.webp",
+        "width": 1120,
+        "bytes": 118294
+      },
+      {
+        "path": "/assets/photos/pax-and-gifts-1600.webp",
+        "width": 1600,
+        "bytes": 203304
+      }
+    ],
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "placements": [
+      "Faith section"
+    ],
+    "displayTreatment": "Intentional responsive crop with angled mask and offset copper layer; alternating editorial layout for Fellowship/Faith"
+  }
+]

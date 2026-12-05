@@ -52,12 +52,14 @@ git worktree add ../website-review-preview leadership-review-preview
 
 To restore only the custom finder in a future version, selectively restore the `placeCache`/`searchPlace` code, `workoutFinder` implementation and browser script, `/search-place` route, finder-specific styles, and related page copy from the checkpoint. Shared dependencies include `metroCatalog`, `publicLocation`, `scheduleForLocation`, and `regionalMapURL`; preserve subsequent fixes to those helpers. Validate neighborhood lookup, region/day filtering, generated browser scripts, and regional/AO pages before deploying.
 
-No hosted preview has been archived or redeployed as part of these source changes.
+The hosted review preview was updated on December 5, 2026; the custom finder checkpoint remains in Git.
 
 ## Artwork and external embeds
 
 - `assets/fitness.png`, `assets/fellowship.png`, and `assets/faith.png` are copies of original Phoenix artwork. Keep these local assets; the old Google Sites image URLs expire.
+- `assets/f3-phoenix-white.png` is the unmodified official white-on-transparent Phoenix logo supplied by Ben, from `F3 Phoenix Logo set/F3Phoenix-Logo-Final-V2-11.png` outside Archive folders. The header uses this local asset. Include it with the other assets in any deployment; region logos remain API-backed. Its visible pixels are white and its background is transparent.
 - Core-principle icons currently load from the official F3 Nation image CDN.
+- Curated photography is local in `assets/photos/`; ship all responsive WebP variants with the site. `docs/photo-manifest.json` records provenance, source dimensions/hashes, placements, and exports. Do not add the entire private photo library or anything from Archive to Git. Preserve the originals and review CSS focal points/crops before replacing a photo; the homepage uses a closer group photograph on phones. See `docs/photography-plan.md` for selections and quality checks.
 - Both Google Forms retain direct-open links as a fallback to their embeds. Do not submit test participant data.
 - The original YouTube introduction remains alongside the credo.
 - `/font-preview` loads four optional Google Fonts only for visual comparison.
@@ -66,7 +68,7 @@ No hosted preview has been archived or redeployed as part of these source change
 
 The homepage title is **F3 Phoenix Regions**. Use **Fitness, Fellowship, Faith**. The linked three-F headings route to the workout finder, the community page, and its Faith/service section.
 
-The navigation uses the official Phoenix logo. Region cards show API logos, and regional pages place the logo to the right of the About text. Logos are absent from the illustrated hero. AOQ pairs are horizontal and right aligned.
+The navigation uses the official Phoenix logo. Region cards show API logos, and regional pages place the logo to the right of the About text. Logos remain outside the photographic hero. All pages share the lighter right-anchored photo banner treatment. AOQ pairs are horizontal and right aligned.
 
 AO descriptions are escaped rather than rendered as raw API HTML. Published HTTPS links in arrival notes are clickable. Duplicate schedule/address lines are suppressed only when they match the structured API data. Preserve distinct location instructions and day-specific workout notes.
 

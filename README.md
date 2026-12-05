@@ -4,7 +4,7 @@ Source for the five-region F3 Phoenix website redesign.
 
 **Review preview:** https://f3-phoenix-region-preview.vercel.app/
 
-This repository contains the website source and the approved map-only workout page change. Uploading this source does not deploy the site. The hosted leadership-review preview remains active at its existing version until a deployment is explicitly authorized. Publishing to f3phoenix.com is also pending.
+This repository contains the website source, approved SLT review changes, and responsive photography. The review preview was updated on December 5, 2026. Publishing to f3phoenix.com is still separate.
 
 ## Structure
 
@@ -13,7 +13,7 @@ This repository contains the website source and the approved map-only workout pa
 | `worker/index.js` | Page rendering, styles, browser interactions, public API integration, and routing |
 | `api/regions.mjs` | Vercel serverless adapter for the request/response handler |
 | `vercel.json` | Static-asset and page rewrites |
-| `assets/` | Original Phoenix artwork for Fitness, Fellowship, Faith |
+| `assets/` | Official transparent Phoenix header logo and original Fitness, Fellowship, Faith artwork |
 | `scripts/` | Local build and artifact validation |
 | `.openai/hosting.json` | Legacy artifact-hosting project metadata used by the existing build script; not a credential |
 | `QA-2026-12-03.md` | Historical QA findings from the initial whole-site review |
@@ -42,11 +42,11 @@ The site includes the homepage region map chooser, region directory, five region
 
 The current source uses the official F3 Nation map at `/workouts`, with a full-screen link. Regional AO cards and individual AO pages remain available.
 
-The previous custom finder, including neighborhood lookup and filters, is preserved in Git at commit `aee1e74aaf97a0bef5dfa490182f2dcce7a17f9f` and branch `leadership-review-preview`. The hosted preview has not been redeployed or archived.
+The previous custom finder, including neighborhood lookup and filters, is preserved in Git at commit `aee1e74aaf97a0bef5dfa490182f2dcce7a17f9f` and branch `leadership-review-preview`. The hosted preview remains active and was updated on December 5, 2026.
 
 ## Deployment status
 
-The review preview has been deployed separately through Vercel's source-file API. This import does not configure GitHub-triggered deployment, change the preview, alter DNS, or publish to f3phoenix.com.
+The review preview has been deployed separately through Vercel's source-file API. The December 5 review release is deployment `dpl_pJYQWuZxz4Z2gwBDYfZCYesvg9qp` (READY), using all runtime assets and no legacy artifact build. GitHub-triggered deployment is not configured. No DNS changes were made.
 
 Before a future production release, configure and verify the deployment separately. The preview currently emits `noindex` directives, which must be reviewed before launch.
 
