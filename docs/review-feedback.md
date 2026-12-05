@@ -90,3 +90,34 @@ Review how the Phoenix logo’s black background sits against the green top navi
 **Response:** Pending the review pass.
 
 **Decision:** Pending. The current design remains unchanged.
+
+## 004 — Moose: calendar for events beyond beatdowns
+
+**Status:** Logged; awaiting review. No calendar implementation authorized.
+
+**Reviewer:** Moose (PC 2nd F).
+
+### Original feedback
+
+> Moose (PC 2nd F) [8:44 PM]
+> Is there a way we can do a calendar for events besides BDs
+
+### Ben’s reply
+
+> Bamm-Bamm (ITQ) [11:25 PM]
+> Definitely. I just need to know how they will be consistently shared.
+>
+> What I’m working to avoid is having to manually update the website, and even a separate Google Calendar.
+>
+> If we use the F3 Nation app then the events show up on the map, in our slack, and I can work them into the website.
+
+### Review item and source requirement
+
+- Request: a calendar for events beyond beatdowns.
+- Ben’s requirement: establish how organizers will consistently share events; avoid manually maintaining website entries or a separate Google Calendar.
+- Proposed source: use the F3 Nation app as the shared event-entry workflow, feeding Slack, the map, and the website.
+- Before implementation, confirm the event-entry workflow with regional leaders and verify public API coverage for the relevant event types. Website scope, presentation, and regional filtering remain to be decided.
+
+**Response:** Ben’s reply recorded above; technical follow-up pending.
+
+**Decision:** Pending review. No site changes made from this feedback.
