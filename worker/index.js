@@ -272,10 +272,10 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
 .tile,.site-q-card{border-top-color:var(--accent);border-radius:2px}
 .leader,.drop,.region-option{border-radius:2px}
 .hero--photo{padding:0;background:var(--dark-deep);border:0;isolation:isolate}
-.hero--photo .hero-layout{position:static;display:flex;align-items:center;min-height:clamp(480px,40vw,580px)}
+.hero--photo .hero-layout{position:static;display:flex;align-items:center;min-height:387px}
 .hero-copy{min-width:0}
 .hero--photo .hero-copy{position:relative;z-index:2;width:44%;padding:4.5rem 0 6rem;text-shadow:0 2px 12px #00000080}
-.hero--photo h1{font-size:clamp(3.2rem,6.8vw,5.8rem);max-width:100%;line-height:1.01;letter-spacing:-.055em;text-wrap:balance}
+.hero--photo h1{font-size:clamp(2.3rem,4.5vw,3.7rem);max-width:100%;line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
 .hero--photo .hero-intro{max-width:37ch;font-size:1.12rem;line-height:1.65}
 .hero--photo .crumb{color:var(--accent-light);display:flex;align-items:center;gap:.8rem}
 .hero--photo .crumb:before{content:'';width:2.6rem;height:3px;background:var(--accent);box-shadow:0 0 14px #d3915355}
@@ -289,8 +289,8 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
 .hero--photo:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--dark-deep) 0%,#1b2225e6 23%,#1b2225b8 35%,#1b222566 46%,#1b22251a 60%,transparent 76%),linear-gradient(0deg,#1b222566,transparent 30%);pointer-events:none}
 .hero-graphic{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .hero-graphic .sun{right:6%;top:-4%;width:210px;opacity:.12;transform:rotate(-12deg)}
-.hero-graphic:before{content:'';position:absolute;bottom:0;left:0;right:0;height:58px;background:var(--accent);opacity:.55;clip-path:polygon(0 52%,24% 70%,43% 15%,62% 57%,82% 28%,100% 67%,100% 100%,0 100%)}
-.hero-graphic:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:42px;background:#faf9f5;clip-path:polygon(0 59%,24% 78%,43% 24%,62% 65%,82% 34%,100% 74%,100% 100%,0 100%)}
+.hero-graphic:before{content:'';position:absolute;bottom:0;left:0;right:0;height:40px;background:var(--accent);opacity:.55;clip-path:polygon(0 52%,24% 70%,43% 15%,62% 57%,82% 28%,100% 67%,100% 100%,0 100%)}
+.hero-graphic:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:28px;background:#faf9f5;clip-path:polygon(0 59%,24% 78%,43% 24%,62% 65%,82% 34%,100% 74%,100% 100%,0 100%)}
 .editorial-photo{margin:0;background:var(--dark-deep);overflow:hidden}
 .editorial-photo picture,.editorial-photo img{display:block;width:100%;height:auto}
 .community-photo{position:relative;margin:2.75rem 0 1.5rem;padding-bottom:.8rem;isolation:isolate}
@@ -311,7 +311,7 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
 .community-story:nth-child(2) .reading{grid-column:1;grid-row:1}
 .community-story:nth-child(2) .story-image img{aspect-ratio:8/5;object-position:50% 40%}
 @media(max-width:800px){
- .hero--photo .hero-layout{min-height:560px;align-items:flex-end}
+ .hero--photo .hero-layout{min-height:0;align-items:flex-end}
  .hero--photo .hero-copy{width:80%;padding:3.5rem 0 5rem}
  .hero--photo h1{max-width:17ch;font-size:clamp(3rem,7.8vw,4.8rem)}
  .hero-visual,.hero--dawn .hero-visual{width:100%;mask-image:none}
@@ -348,29 +348,32 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
  .hero-graphic .sun{width:150px;top:-35px;right:-20px;opacity:.1}
  .hero-graphic:before{height:40px}.hero-graphic:after{height:30px}
 }
-/* Shared banner frame; crop each photograph around its focal point. */
+/* Shared banner frame. Desktop is 387px, two-thirds of the previous 580px frame.
+   Cover every hero photo so it fills that frame and meets the fade. object-fit:contain
+   letterboxes a narrower photo and leaves a hard edge short of the mask. */
 .hero-visual{width:min(64vw,var(--photo-max,1120px))}
-.hero--photo .hero-layout{height:580px;min-height:580px}
-.hero--photo .hero-copy{padding:3rem 0 4rem}
-.hero--photo .hero-visual img{object-position:var(--photo-position,50% 38%)}
-.hero-photo-credit{position:absolute;right:3%;bottom:2.8rem;z-index:2;margin:0;padding:.25rem .5rem;background:#1b2225d9;color:white;font-size:.75rem;line-height:1.4}
+.hero--photo .hero-layout{height:387px;min-height:387px}
+.hero--photo .hero-copy{padding:1.5rem 0 2.35rem}
+.hero--photo .hero-visual img{object-fit:cover;object-position:var(--photo-position,50% 38%)}
+.hero-photo-credit{position:absolute;right:3%;bottom:1.7rem;z-index:2;margin:0;padding:.25rem .5rem;background:#1b2225d9;color:white;font-size:.75rem;line-height:1.4}
 @media(min-width:801px){
  .hero--group .hero-visual,.hero--small-photo .hero-visual{height:100%;aspect-ratio:auto;inset:0 0 0 auto;transform:none;mask-image:linear-gradient(90deg,transparent,black 8%)}
 }
-/* Collapsed banners retain a fixed photo frame without a fade. */
+/* Collapsed banners: photo above the copy, no side fade. On a phone the strip is
+   48vw (about two-thirds of the previous 260px). It caps at 280px so a wide tablet
+   still has enough height for both rows of a group. */
 @media(max-width:800px){
- .hero--photo .hero-layout{height:640px;min-height:640px;flex-direction:column;align-items:stretch}
- .hero--photo .hero-visual{width:100%;height:260px;aspect-ratio:auto;inset:0 0 auto auto;transform:none;mask-image:none}
+ .hero--photo .hero-layout{height:auto;min-height:0;flex-direction:column;align-items:stretch}
+ .hero--photo .hero-visual{width:100%;height:min(280px,48vw);aspect-ratio:auto;inset:0 0 auto auto;transform:none;mask-image:none}
  .hero--photo .hero-visual img{object-fit:cover;object-position:var(--photo-position,50% 38%)}
- .hero--photo .hero-copy{width:100%;padding:284px 0 2rem}
- .hero--photo h1{font-size:clamp(2.8rem,7.8vw,4rem)}
+ .hero--photo .hero-copy{width:100%;padding:calc(min(280px, 48vw) + .85rem) 0 1.45rem}
+ .hero--photo h1{font-size:clamp(2.15rem,7.4vw,3.05rem)}
  .hero--photo:before{display:none}
- .hero-photo-credit{position:relative;right:auto;bottom:auto;margin:-2rem 0 3rem;width:fit-content}
+ .hero-photo-credit{position:relative;right:auto;bottom:auto;margin:-1.2rem 0 1.25rem;width:fit-content}
+ .hero-graphic:before{height:32px}
+ .hero-graphic:after{height:22px}
 }
 .community-photo--convergence img{aspect-ratio:auto;height:auto;object-fit:contain}
-/* Preserve the three faces at different heights in this selfie. */
-.hero[data-photo-id="arena-welcome"] .hero-visual img{object-fit:contain;object-position:100% 50%}
-@media(max-width:800px){.hero[data-photo-id="arena-welcome"] .hero-visual img{object-position:50% 50%}}
 `;
 async function shell(r,inner,mapUrl=map,aoName=null,page={}) {
  const brandLogo='/assets/f3-phoenix-white.png';
@@ -611,7 +614,7 @@ async function directory(home=false) {
  <section class="section"><div class="directory"><a class="tile" href="/start-here"><b>New to F3?</b><p>What to bring and what to expect at your first workout.</p><span>Plan your first workout</span></a>
  <a class="tile" href="/visiting"><b>Visiting Phoenix?</b><p>Find a local beatdown and connect with the PAX while you’re in town.</p><span>Plan your visit</span></a>
  <a class="tile" href="/resources"><b>PAX resources</b><p>Prepare for your Q, explore the Exicon, and find leadership resources.</p><span>Resources for PAX</span></a></div></section>`,
- map,null,{title:'F3 Phoenix Regions',photo:'spartan-action',actions:'<a class="btn" href="/workouts">Find a workout</a><a class="button-text" href="#what-is-f3">What is F3?</a>'});
+ map,null,{title:'F3 Phoenix Regions',photo:'sasquatch-night',actions:'<a class="btn" href="/workouts">Find a workout</a><a class="button-text" href="#what-is-f3">What is F3?</a>'});
 }
 // F3 Nation publishes map pins and their region lookup as separate datasets.
 let markerCache;
@@ -907,7 +910,7 @@ function fontPreview() {
 const pages={
  '/start-here':{
   title:'Start here',
-  photo:'arena-welcome',
+  photo:'daylight-flags',
   intro:'What to bring and what to expect at your first F3 workout.',
   actions:'<a class="btn" href="/workouts">Choose a workout</a><a class="button-text" href="#expect">What to expect</a>',
   body:`<section class="section" id="expect"><div class="two-up"><div class="reading"><h2>Before your first workout</h2>
