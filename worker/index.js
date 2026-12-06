@@ -368,6 +368,9 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
  .hero-photo-credit{position:relative;right:auto;bottom:auto;margin:-2rem 0 3rem;width:fit-content}
 }
 .community-photo--convergence img{aspect-ratio:auto;height:auto;object-fit:contain}
+/* Preserve the three faces at different heights in this selfie. */
+.hero[data-photo-id="arena-welcome"] .hero-visual img{object-fit:contain;object-position:100% 50%}
+@media(max-width:800px){.hero[data-photo-id="arena-welcome"] .hero-visual img{object-position:50% 50%}}
 `;
 async function shell(r,inner,mapUrl=map,aoName=null,page={}) {
  const brandLogo='/assets/f3-phoenix-white.png';
