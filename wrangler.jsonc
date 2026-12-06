@@ -1,0 +1,48 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Production Worker for https://www.f3phoenix.com. Do not put API tokens here.
+  "name": "f3phoenix-web",
+  "account_id": "96a1fadc8cb8e93828603c3f6fe5fe7c",
+  "main": "worker/index.js",
+  // Today's date. Node.js compatibility is on by default for dates on or after 2026-08-04.
+  // This Worker does not import Node built-ins; the F3 client name is read from env.
+  "compatibility_date": "2026-12-06",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01
+    }
+  },
+  // npm run build copies assets/ to dist/public/assets so /assets/* matches the HTML.
+  // html_handling none: there is no static HTML to rewrite.
+  // not_found_handling none: pages are rendered by the Worker, not an SPA fallback.
+  // Assets are served before the Worker (run_worker_first stays off) so image requests
+  // stay on the free, unlimited asset path. Apex HTML still 301s inside the Worker.
+  "assets": {
+    "directory": "./dist/public",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  // Not a secret. F3 Nation uses this as an application name on public reads.
+  "vars": {
+    "F3_API_CLIENT": "f3phoenix-web"
+  },
+  // Custom domains. Cloudflare will refuse to attach these until the existing
+  // unproxied apex A and www CNAME are deleted. See docs/deploy-cloudflare.md.
+  "routes": [
+    {
+      "pattern": "www.f3phoenix.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "f3phoenix.com",
+      "custom_domain": true
+    }
+  ]
+}

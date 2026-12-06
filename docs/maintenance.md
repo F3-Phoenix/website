@@ -4,7 +4,7 @@
 
 Base URL: `https://api.f3nation.com/v1/`
 
-The site uses public endpoints with a `Client: f3phoenix-region-preview` request header. Public pages do not expose an API key. A separate authenticated photo-source test confirmed that public-event backblast attachments are available in `event-instance` metadata. Runtime photo selections remain curated local assets, with their API source URLs recorded in the manifest.
+The site uses public endpoints with a `Client` request header. F3 Nation's docs describe that header as an application name for their logs, not a registered credential, and public reads need no API key. `F3_API_CLIENT` sets the name. Production Workers use `f3phoenix-web` from `wrangler.jsonc`. When the variable is unset, the header stays `f3phoenix-region-preview`, which is what the Vercel preview sends. A separate authenticated photo-source test confirmed that public-event backblast attachments are available in `event-instance` metadata. Runtime photo selections remain curated local assets, with their API source URLs recorded in the manifest.
 
 | Endpoint | Used for |
 | --- | --- |
@@ -76,4 +76,4 @@ AO descriptions are escaped rather than rendered as raw API HTML. Published HTTP
 
 The existing QA note is a historical review, not a claim that every later change was recrawled. After functional changes, check the relevant pages and both desktop and mobile layouts. Verify the official map and the forms without submitting them.
 
-Before publishing, review API content with regional leaders, deployment ownership, and domain configuration. Preview hosts stay `noindex`. Requests on `www.f3phoenix.com` and `f3phoenix.com` are indexable, canonical URLs use `https://www.f3phoenix.com`, and legacy Google Site paths 301 from the Worker in `worker/index.js`. These notes do not authorize a deployment.
+Before publishing, review API content with regional leaders, deployment ownership, and domain configuration. Preview hosts stay `noindex`. `www.f3phoenix.com` is indexable, canonical URLs use `https://www.f3phoenix.com`, and the apex host 301s to that www URL keeping the path and query. Legacy Google Site paths 301 from the Worker in `worker/index.js`. The cutover steps are in `docs/deploy-cloudflare.md`. These notes do not authorize a deployment.

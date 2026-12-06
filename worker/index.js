@@ -121,8 +121,19 @@ const termHelpScript=String.raw`
 function https(value) {
   try { const url = new URL(value); return url.protocol === 'https:' ? esc(url.href) : ''; } catch { return ''; }
 }
-async function api(path) {
-  const response = await fetch(base + path,{headers:{Client:'f3phoenix-region-preview', Accept:'application/json'}, signal:AbortSignal.timeout(9000)});
+const defaultF3Client='f3phoenix-region-preview';
+// F3 Nation requires a Client header on every request. It is an application name
+// for their logs, not a registered credential or API key. Production Workers set
+// F3_API_CLIENT (see wrangler.jsonc). Vercel and local Node can set the same
+// variable. When it is unset, keep the preview name so the Vercel preview is unchanged.
+function f3Client(env) {
+ const fromBinding=typeof env?.F3_API_CLIENT==='string'?env.F3_API_CLIENT.trim():'';
+ if(fromBinding) return fromBinding;
+ const fromProcess=typeof process!=='undefined' && typeof process.env?.F3_API_CLIENT==='string'?process.env.F3_API_CLIENT.trim():'';
+ return fromProcess || defaultF3Client;
+}
+async function api(path, client=f3Client()) {
+  const response = await fetch(base + path,{headers:{Client:client, Accept:'application/json'}, signal:AbortSignal.timeout(9000)});
   if (!response.ok) { console.warn('F3 API',path.split('?')[0],response.status); const error=new Error('F3 feed unavailable'); error.status=response.status; throw error; }
   return response.json();
 }
@@ -442,12 +453,12 @@ function avatar(p) {
 function team(rows) {
  return rows.map(p=>`<div class="leader">${avatar(p)}<div><small>${esc(p.title)}</small><strong>${esc(p.f3Name)}</strong></div></div>`).join('');
 }
-async function metroCatalog() {
+async function metroCatalog(client=f3Client()) {
  const ids=[...new Set(regions.map(r=>r.id))];
  const [markers,upcoming,...groups]=await Promise.all([
-  workoutCoordinates().catch(()=>null),
-  api('map/location/upcoming-instances').catch(()=>[]),
-  ...ids.map(id=>api('map/location/aos-in-region?regionId='+id).catch(()=>null))
+  workoutCoordinates(client).catch(()=>null),
+  api('map/location/upcoming-instances', client).catch(()=>[]),
+  ...ids.map(id=>api('map/location/aos-in-region?regionId='+id, client).catch(()=>null))
  ]);
  const groupsById=new Map(ids.map((id,i)=>[id,groups[i]]));
  return regions.map(region=>{
@@ -605,11 +616,11 @@ function regionLogo(url) {
  const src=https(url);
  return src?`<img class="region-logo" src="${src}" alt="" width="64" height="64" loading="lazy">`:'';
 }
-async function directory(home=false) {
- const catalog=await metroCatalog();
+async function directory(home=false, client=f3Client()) {
+ const catalog=await metroCatalog(client);
  if(!home) {
   const ids=[...new Set(regions.map(r=>r.id))];
-  const logos=new Map(await Promise.all(ids.map(async id=>[id,await api('org/id/'+id+'?orgType=region').then(data=>data.org?.logoUrl).catch(()=>null)])));
+  const logos=new Map(await Promise.all(ids.map(async id=>[id,await api('org/id/'+id+'?orgType=region', client).then(data=>data.org?.logoUrl).catch(()=>null)])));
   for(const entry of catalog) entry.logoUrl=logos.get(entry.region.id);
  }
  const directory=`<section class="section" id="regions"><div class="head"><div><h2>Choose a region</h2></div><a href="/workouts">View metro workout map</a></div>
@@ -650,11 +661,11 @@ async function directory(home=false) {
 }
 // F3 Nation publishes map pins and their region lookup as separate datasets.
 let markerCache;
-function workoutCoordinates() {
+function workoutCoordinates(client=f3Client()) {
  if (markerCache && Date.now()<markerCache.expires) return markerCache.promise;
  const promise=Promise.all([
-  api('map/location/events-and-locations'),
-  api('map/location/location-id-to-region-name-lookup')
+  api('map/location/events-and-locations', client),
+  api('map/location/location-id-to-region-name-lookup', client)
  ]).then(([pins,{lookup}])=>pins.map(([id,ao,,latitude,longitude,address,events])=>({
   id, address, events, region:lookup[id], latitude, longitude, aos:[ao,...events.map(e=>e[5])]
  }))).catch(error=>{markerCache=null;throw error;});
@@ -719,8 +730,8 @@ function scheduledMarkers(region,markers,upcoming) {
  }
  return result.filter(m=>m.events.length).map(m=>({...m,aos:[...new Set(m.events.map(e=>e[5]))]}));
 }
-async function regionPage(r) {
- const [orgData,chart,groups,upcoming,coordinates] = await Promise.all([...['org/id/'+r.id+'?orgType=region','org-chart/'+r.id,'map/location/aos-in-region?regionId='+r.id,'map/location/upcoming-instances'].map(path=>api(path).catch(()=>null)),workoutCoordinates().catch(()=>[])]);
+async function regionPage(r, client=f3Client()) {
+ const [orgData,chart,groups,upcoming,coordinates] = await Promise.all([...['org/id/'+r.id+'?orgType=region','org-chart/'+r.id,'map/location/aos-in-region?regionId='+r.id,'map/location/upcoming-instances'].map(path=>api(path, client).catch(()=>null)),workoutCoordinates(client).catch(()=>[])]);
  const org=orgData?.org;
  const rows=chart?.positions;
  const scheduled=scheduledMarkers(r,coordinates,upcoming);
@@ -835,22 +846,22 @@ function scheduleForLocation(pin,group,aoName,compact=false,details=[]) {
   .sort((a,b)=>Math.min(...[...a.days].map(d=>days.indexOf(d)))-Math.min(...[...b.days].map(d=>days.indexOf(d)))||String(a.time).localeCompare(String(b.time)))
   .map(w=>`<p><strong>${w.date?esc(new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'America/Phoenix'}).format(new Date(w.date+'T12:00:00-07:00'))):[...w.days].sort((a,b)=>days.indexOf(a)-days.indexOf(b)).map(d=>esc(d[0].toUpperCase()+d.slice(1))).join(' &amp; ')} ${esc(timeLabel(w.time))}${w.endTime?'–'+esc(timeLabel(w.endTime)):''}</strong>${w.label?(compact?'<span class="schedule-detail">'+esc(w.label)+'</span>':' · '+esc(w.label)):''}</p>`).join('');
 }
-async function aoPage(r,id) {
- const groups=await api('map/location/aos-in-region?regionId='+r.id);
+async function aoPage(r,id,client=f3Client()) {
+ const groups=await api('map/location/aos-in-region?regionId='+r.id, client);
  const group=groups.aos.find(a=>a.id===id && belongsToRegion(a,r));
  if(!group) return null;
  const [orgData,chart,rawMarkers,upcoming]=await Promise.all([
-  api('org/id/'+id+'?orgType=ao').catch(()=>null),
-  api('org-chart/'+id).catch(()=>null),
-  workoutCoordinates().catch(()=>[]),
-  api('map/location/upcoming-instances').catch(()=>[])
+  api('org/id/'+id+'?orgType=ao', client).catch(()=>null),
+  api('org-chart/'+id, client).catch(()=>null),
+  workoutCoordinates(client).catch(()=>[]),
+  api('map/location/upcoming-instances', client).catch(()=>[])
  ]);
  const markers=scheduledMarkers(r,rawMarkers,upcoming);
  const name=displayAO(group.name,r);
  const sourceName=r.tag?'Phoenix':r.label;
  const pins=markers.filter(m=>m.region===sourceName && m.aos.includes(group.name));
  if(!pins.length) return null;
- const locationData=await Promise.all(pins.map(m=>publicLocation(m.id)));
+ const locationData=await Promise.all(pins.map(m=>publicLocation(m.id, client)));
  const mapUrl=regionalMapURL([group],markers,sourceName);
  const leadership=[...new Map((chart?.positions||[]).filter(p=>/ao.?q|site.?q|site.?leader/i.test(p.title)).map(p=>[p.positionId+':'+p.userId,p])).values()];
  // Descriptions may be repeated verbatim on the AO, location and workouts.
@@ -881,17 +892,17 @@ async function aoPage(r,id) {
 }
 
 const locationCache=new Map();
-function publicLocation(id) {
+function publicLocation(id, client=f3Client()) {
  if(id==null) return Promise.resolve(null);
  const cached=locationCache.get(id);
  if(cached && Date.now()<cached.expires) return cached.promise;
- const promise=api('map/location/location-workout?locationId='+encodeURIComponent(id))
+ const promise=api('map/location/location-workout?locationId='+encodeURIComponent(id), client)
   .then(data=>data.location).catch(()=>{locationCache.delete(id);return null;});
  locationCache.set(id,{promise,expires:Date.now()+300000});
  return promise;
 }
-async function workoutFinder() {
- const catalog=await metroCatalog();
+async function workoutFinder(client=f3Client()) {
+ const catalog=await metroCatalog(client);
  const aos=catalog.flatMap(entry=>entry.aos);
  const pins=aos.flatMap(ao=>ao.pins).map(pin=>({...pin,region:'Phoenix metro'}));
  const metroMap=regionalMapURL(aos,pins,'Phoenix metro') || map+'?lat=33.45&lng=-112.05&zoom=9';
@@ -1086,6 +1097,14 @@ function formPage(kind) {
 // Permanent moves from the current f3phoenix.com Google Site, plus earlier aliases
 // of those same pages. The Worker handles these for both Cloudflare and the Vercel
 // adapter. A static _redirects file would not run, because every page is rendered here.
+// Requests to the apex host are redirected to www before these aliases run.
+function apexRedirect(request) {
+ const url=new URL(request.url);
+ if(url.hostname!=='f3phoenix.com') return null;
+ url.hostname='www.f3phoenix.com';
+ url.protocol='https:';
+ return Response.redirect(url.href, 301);
+}
 const redirects={
  '/home':'/',
  '/locations':'/workouts',
@@ -1134,10 +1153,10 @@ function robotsTxt(request) {
  return new Response(body,{headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public, max-age=3600'}});
 }
 const staticSitemapPaths=['/','/regions','/workouts','/start-here','/connect','/connect/new','/connect/slack','/visiting','/community','/resources','/resources/q-101'];
-async function sitemapXML() {
+async function sitemapXML(client=f3Client()) {
  const urls=[...staticSitemapPaths];
  try {
-  const catalog=await metroCatalog();
+  const catalog=await metroCatalog(client);
   for(const entry of catalog) {
    urls.push(pathFor(entry.region));
    for(const ao of entry.aos) urls.push(`${pathFor(entry.region)}/aos/${ao.id}`);
@@ -1146,10 +1165,13 @@ async function sitemapXML() {
  const body=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(urls)].map(p=>`  <url><loc>${canonicalOrigin}${p}</loc></url>`).join('\n')}\n</urlset>\n`;
  return new Response(body,{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'public, max-age=300'}});
 }
-export default {async fetch(request) {
+export default {async fetch(request, env) {
+ const apex=apexRedirect(request);
+ if(apex) return apex;
+ const client=f3Client(env);
  const requestURL=new URL(request.url);
  if(requestURL.pathname==='/robots.txt') return robotsTxt(request);
- if(requestURL.pathname==='/sitemap.xml') return sitemapXML();
+ if(requestURL.pathname==='/sitemap.xml') return sitemapXML(client);
  let path=requestURL.pathname;
  const hadSlash=path.length>1 && path.endsWith('/');
  if(hadSlash) path=path.replace(/\/+$/,'')||'/';
@@ -1159,14 +1181,14 @@ export default {async fetch(request) {
  const region=regions.find(r=>pathFor(r)===path);
  const match=/^\/regions\/([a-z-]+)\/aos\/(\d+)$/.exec(path);
  const aoRegion=match && regions.find(r=>r.slug===match[1]);
- if(path==='/') html=await directory(true);
- else if(path==='/regions') html=await directory();
- else if(path==='/workouts') html=await workoutFinder();
+ if(path==='/') html=await directory(true, client);
+ else if(path==='/regions') html=await directory(false, client);
+ else if(path==='/workouts') html=await workoutFinder(client);
  else if(path==='/font-preview') html=await fontPreview();
  else if(pages[path]) html=await shell(null,pages[path].body,map,null,pages[path]);
  else if(path==='/connect/new' || path==='/connect/slack') html=await formPage(path.split('/').at(-1));
- else if(region) html=await regionPage(region);
- else if(aoRegion) html=await aoPage(aoRegion,Number(match[2]));
+ else if(region) html=await regionPage(region, client);
+ else if(aoRegion) html=await aoPage(aoRegion,Number(match[2]), client);
  if(!html) return finish(await shell(null,'<section class="section"><p>This page could not be found. <a href="/workouts">Find a workout</a> or <a href="/regions">choose a region</a>.</p></section>',map,null,{title:'Page not found',crumb:'Page not found',description:'The requested page could not be found on F3 Phoenix.'}), request, 404);
  if(requestURL.searchParams.get('look')==='green') html=html.replace('<html lang="en">','<html lang="en" data-look="green">');
  return finish(html, request);
