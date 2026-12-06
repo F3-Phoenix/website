@@ -1,16 +1,10 @@
 {
-  "rewrites": [
-    {
-      "source": "/assets/:path*",
-      "destination": "/assets/:path*"
-    },
-    {
-      "source": "/",
-      "destination": "/api/regions"
-    },
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
     {
       "source": "/:path*",
-      "destination": "/api/regions?page=:path*"
+      "destination": "https://www.f3phoenix.com/:path*",
+      "permanent": true
     }
   ]
 }
