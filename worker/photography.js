@@ -10,7 +10,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at The Ranch.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "trail": {
@@ -39,7 +39,7 @@ export const photos = {
     ],
     "alt": "PAX and families gathered with toys and gifts.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "regions-pax": {
@@ -53,7 +53,7 @@ export const photos = {
     ],
     "alt": "PAX gathered together at Union Station.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "morning-coupons": {
@@ -67,7 +67,7 @@ export const photos = {
     ],
     "alt": "Men gathered with concrete blocks on a court in the morning.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "desert-trail-pax": {
@@ -81,7 +81,7 @@ export const photos = {
     ],
     "alt": "PAX gathered on a rocky desert trail.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "trail-runners": {
@@ -95,7 +95,7 @@ export const photos = {
     ],
     "alt": "Runners following a trail through the desert.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 90%",
     "maxWidth": 1120
   },
   "spartan-pax": {
@@ -109,7 +109,7 @@ export const photos = {
     ],
     "alt": "PAX gathered beside their flags before dawn at Spartan.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "first-tree-energy": {
@@ -123,7 +123,7 @@ export const photos = {
     ],
     "alt": "PAX raising their fists together at First Tree.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "union-coupons": {
@@ -137,7 +137,7 @@ export const photos = {
     ],
     "alt": "PAX gathered on the grass at Union Station.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "desert-horizon": {
@@ -151,7 +151,7 @@ export const photos = {
     ],
     "alt": "A desert trail beneath a textured sunrise sky.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "crossing-tree": {
@@ -165,7 +165,7 @@ export const photos = {
     ],
     "alt": "PAX gathered beneath a tree at The Crossing.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "mark-pax": {
@@ -179,7 +179,7 @@ export const photos = {
     ],
     "alt": "PAX gathered with The Mark flag.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "arena-pax": {
@@ -193,7 +193,7 @@ export const photos = {
     ],
     "alt": "Four PAX gathered with the shovel flag at The Arena.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "dog-house-dawn": {
@@ -207,7 +207,7 @@ export const photos = {
     ],
     "alt": "PAX gathered with flags at Dog House before dawn.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "first-tree-night": {
@@ -221,7 +221,7 @@ export const photos = {
     ],
     "alt": "PAX gathered together at First Tree at night.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "splash-zone-pax": {
@@ -235,7 +235,7 @@ export const photos = {
     ],
     "alt": "PAX gathered with flags at Splash Zone.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "crossing-tire": {
@@ -249,7 +249,7 @@ export const photos = {
     ],
     "alt": "PAX gathered with a large tire and flag at The Crossing.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "perch-pax": {
@@ -263,7 +263,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at The Perch.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "union-pax": {
@@ -277,7 +277,7 @@ export const photos = {
     ],
     "alt": "PAX gathered together at Union Station.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "perch-fellowship": {
@@ -291,7 +291,7 @@ export const photos = {
     ],
     "alt": "PAX smiling together at The Perch.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "half-off-pax": {
@@ -304,7 +304,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Half Off.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "breakfast-club-pax": {
@@ -317,7 +317,7 @@ export const photos = {
     ],
     "alt": "PAX gathered with flags at The Breakfast Club.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 68%",
     "maxWidth": 1120
   },
   "boneyard-pax": {
@@ -331,7 +331,7 @@ export const photos = {
     ],
     "alt": "PAX and children gathered with flags at Boneyard.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-601755": {
@@ -345,7 +345,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at The Furnace.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-439912": {
@@ -359,7 +359,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at The Arena.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-2233846": {
@@ -373,7 +373,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at RocketTown.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-440330": {
@@ -387,7 +387,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Fury Road.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-438764": {
@@ -401,7 +401,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at The Scorch.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-438661": {
@@ -415,7 +415,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at The Shadow.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-601233": {
@@ -429,7 +429,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at The Birds Nest.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-601436": {
@@ -443,7 +443,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at The Range.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-601651": {
@@ -457,7 +457,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Camelback.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-601860": {
@@ -471,7 +471,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at The Furnace.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-439703": {
@@ -485,7 +485,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at North Shore.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-601963": {
@@ -499,7 +499,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at The Royale.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-602069": {
@@ -513,7 +513,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Piestewa Trail Run.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-602173": {
@@ -527,7 +527,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Del Mar.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-602382": {
@@ -541,7 +541,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at The Olive Garden.",
     "layout": "group",
-    "position": "50% 48%",
+    "position": "50% 24%",
     "maxWidth": 1120
   },
   "api-602277": {
@@ -555,7 +555,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Rawhide.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-602486": {
@@ -569,7 +569,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Roadrunner.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-602581": {
@@ -583,7 +583,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Telegraph Tuesdays.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-602694": {
@@ -625,7 +625,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Bursera Trail Run.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-440847": {
@@ -639,7 +639,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Arrowhead.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-440957": {
@@ -653,7 +653,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Bedrock.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-442317": {
@@ -667,7 +667,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at RocketTown.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-440956": {
@@ -681,7 +681,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Bedrock.",
     "layout": "group",
-    "position": "50% 62%",
+    "position": "50% 36%",
     "maxWidth": 1120
   },
   "api-440851": {
@@ -695,7 +695,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Arrowhead.",
     "layout": "group",
-    "position": "50% 58%",
+    "position": "50% 42%",
     "maxWidth": 1120
   },
   "api-603632": {
@@ -781,7 +781,7 @@ export const photos = {
     ],
     "alt": "PAX gathered together on the grass at night.",
     "layout": "group",
-    "position": "50% 42%",
+    "position": "50% 58%",
     "maxWidth": 1120
   },
   "ranch-pax": {
@@ -795,7 +795,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at The Ranch beneath a colorful morning sky.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   }
 };
