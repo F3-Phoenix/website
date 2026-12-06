@@ -275,9 +275,9 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
 .hero--photo .hero-layout{position:static;display:flex;align-items:center;min-height:var(--hero-frame,460px)}
 .hero-copy{min-width:0}
 .hero--photo .hero-copy{position:relative;z-index:2;width:44%;padding:4.5rem 0 6rem;text-shadow:0 2px 12px #00000080}
-.hero--photo h1{font-size:clamp(2.3rem,4.5vw,3.7rem);max-width:100%;line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
-.hero--photo .hero-intro{max-width:37ch;font-size:1.12rem;line-height:1.65}
-.hero--photo .crumb{color:var(--accent-light);display:flex;align-items:center;gap:.8rem}
+.hero--photo h1{font-size:clamp(3.2rem,6.8vw,5.8rem);max-width:100%;line-height:1.01;letter-spacing:-.055em;text-wrap:balance;margin:.15rem 0 .3rem}
+.hero--photo .hero-intro{max-width:37ch;font-size:1.12rem;line-height:1.45;margin:.3rem 0 .4rem}
+.hero--photo .crumb{color:var(--accent-light);display:flex;align-items:center;gap:.65rem;margin:0}
 .hero--photo .crumb:before{content:'';width:2.6rem;height:3px;background:var(--accent);box-shadow:0 0 14px #d3915355}
 .hero--photo .actions{gap:1rem 1.5rem}
 .hero--photo .btn{box-shadow:0 4px 20px #00000038;text-shadow:none}
@@ -349,28 +349,31 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
  .hero-graphic:before{height:40px}.hero-graphic:after{height:30px}
 }
 /* Shared banner. 460px is shorter than the original 580px frame. The photo panel
-   uses each image's own aspect (--photo-ratio) so a 4:3 group is not stretched
-   across a short wide slot. Cover still fills that panel; object-position is per photo. */
-.hero--photo{--hero-frame:460px}
-.hero-visual{width:min(100%,calc(var(--hero-frame) * var(--photo-ratio,1.333)));max-width:1120px}
+   uses each image's own aspect (--photo-ratio) and stops above the wave so feet
+   stay visible. Headline size is the original pre-short-banner scale. */
+.hero--photo{--hero-frame:460px;--hero-wave:14px;--hero-photo-inset:26px}
+.hero-visual{top:0;bottom:var(--hero-photo-inset);height:auto;width:min(100%,calc((var(--hero-frame) - var(--hero-photo-inset)) * var(--photo-ratio,1.333)));max-width:1120px}
 .hero--photo .hero-layout{height:var(--hero-frame);min-height:var(--hero-frame)}
-.hero--photo .hero-copy{padding:1.65rem 0 2.5rem}
+.hero--photo .hero-copy{padding:.4rem 0 1.15rem}
 .hero--photo .hero-visual img,.hero--trail .hero-visual img{object-fit:cover;object-position:var(--photo-position,50% 42%)}
-.hero-photo-credit{position:absolute;right:3%;bottom:1.7rem;z-index:2;margin:0;padding:.25rem .5rem;background:#1b2225d9;color:white;font-size:.75rem;line-height:1.4}
+.hero--photo .hero-graphic:before{height:22px}
+.hero--photo .hero-graphic:after{height:var(--hero-wave)}
+.hero-photo-credit{position:absolute;right:3%;bottom:1.15rem;z-index:2;margin:0;padding:.25rem .5rem;background:#1b2225d9;color:white;font-size:.75rem;line-height:1.4}
 @media(min-width:801px){
- .hero--group .hero-visual,.hero--small-photo .hero-visual{height:100%;aspect-ratio:auto;inset:0 0 0 auto;transform:none;mask-image:linear-gradient(90deg,transparent,#000 64px)}
+ .hero--group .hero-visual,.hero--small-photo .hero-visual{height:auto;aspect-ratio:auto;inset:0 0 var(--hero-photo-inset) auto;transform:none;mask-image:linear-gradient(90deg,transparent,#000 64px)}
 }
-/* Phones: the strip keeps the photo's aspect, capped so a portrait cannot fill the screen. */
+/* Phones: the strip keeps the photo's aspect. 2rem above the eyebrow and 2.5rem
+   below the buttons, the same at every phone width. */
 @media(max-width:800px){
  .hero--photo .hero-layout{height:auto;min-height:0;flex-direction:column;align-items:stretch}
- .hero--photo .hero-visual{width:100%;height:min(calc(100vw / var(--photo-ratio,1.333)),520px);aspect-ratio:auto;inset:0 0 auto auto;transform:none;mask-image:none}
+ .hero--photo .hero-visual{width:100%;height:min(calc(100vw / var(--photo-ratio,1.333)),520px);aspect-ratio:auto;inset:0 0 auto auto;bottom:auto;transform:none;mask-image:none}
  .hero--photo .hero-visual img,.hero--trail .hero-visual img{object-fit:cover;object-position:var(--photo-position,50% 42%)}
- .hero--photo .hero-copy{width:100%;padding:calc(min(calc(100vw / var(--photo-ratio,1.333)),520px) + .85rem) 0 1.45rem}
- .hero--photo h1{font-size:clamp(2.15rem,7.4vw,3.05rem)}
+ .hero--photo .hero-copy{width:100%;padding:calc(min(calc(100vw / var(--photo-ratio,1.333)),520px) + 2rem) 0 2.5rem}
+ .hero--photo h1{font-size:clamp(2.8rem,7.8vw,4rem);margin:.35rem 0 .45rem}
  .hero--photo:before{display:none}
  .hero-photo-credit{position:relative;right:auto;bottom:auto;margin:-1.2rem 0 1.25rem;width:fit-content}
- .hero-graphic:before{height:32px}
- .hero-graphic:after{height:22px}
+ .hero--photo .hero-graphic:before{height:28px}
+ .hero--photo .hero-graphic:after{height:18px}
 }
 .community-photo--convergence img{aspect-ratio:auto;height:auto;object-fit:contain}
 `;
@@ -390,7 +393,7 @@ async function shell(r,inner,mapUrl=map,aoName=null,page={}) {
  const photo=Object.hasOwn(page,'photo')?page.photo:aoName?null:r?regionPhotos[r.slug]:pagePhotos[name];
  const image=photos[photo];
  const heroStyle=image?' style="--photo-aspect:'+image.width+'/'+image.height+';--photo-ratio:'+(image.width/image.height)+';--photo-position:'+image.position+';--photo-max:'+image.maxWidth+'px"':'';
- const heroFrame=image?Math.min(1120,Math.ceil(460*image.width/image.height)):720;
+ const heroFrame=image?Math.min(1120,Math.ceil((460-26)*image.width/image.height)):720;
  const activeNav=page.nav || (r?'regions':'');
  const navItem=(href,label,key)=>`<a href="${href}"${activeNav===key?' aria-current="page"':''}>${label}</a>`;
  const menu=regions.map(x=>`<a href="${pathFor(x)}"${x===r?' aria-current="page"':''}>${x.label}</a>`).join('');
