@@ -1,3 +1,4 @@
+import {photos, pagePhotos, regionPhotos, aoPhotos} from './photography.js';
 const base = 'https://api.f3nation.com/v1/';
 const map = 'https://map.f3nation.com/';
 const regions = [
@@ -19,14 +20,6 @@ const regionColors = {
 const foundationIcons = ['/assets/fitness.png', '/assets/fellowship.png', '/assets/faith.png'];
 // Curated local originals, exported to sRGB WebP with source metadata removed.
 // Keep the source/selection record in docs/photo-manifest.json.
-const photos = {
- sunrise:{file:'sunrise-beatdown',width:4032,height:3024,variants:[640,1280,1920,2560],alt:'Men doing bodyweight exercises with concrete blocks in a park at sunrise.'},
- convergence:{file:'phoenix-convergence',width:4030,height:1690,variants:[1120,2240],alt:'Phoenix PAX gathered outdoors.'},
- dawn:{file:'pax-at-dawn',width:3413,height:1919,variants:[640,1280,1920,2560],alt:'Eight men gathered on an outdoor court in the early morning.'},
- trail:{file:'desert-runners',width:4280,height:2845,variants:[640,1280,1920,2560],alt:'Three runners silhouetted between desert rocks and a saguaro against the sunrise.'},
- coffee:{file:'coffeeteria',width:4032,height:3024,variants:[640,1120,1600],alt:'Five men smiling together with coffee cups outdoors at dawn.'},
- gifts:{file:'pax-and-gifts',width:3535,height:2066,variants:[640,1120,1600],alt:'PAX and families gathered with toys and gifts, wearing festive hats and costumes.'}
-};
 function photoPicture(key,{priority=false,sizes='(max-width: 800px) 90vw, 560px',mobile=null}={}) {
  const photo=photos[key];
  const srcset=p=>p.variants.map(width=>`/assets/photos/${p.file}-${width}.webp ${width}w`).join(', ');
@@ -355,13 +348,30 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
  .hero-graphic .sun{width:150px;top:-35px;right:-20px;opacity:.1}
  .hero-graphic:before{height:40px}.hero-graphic:after{height:30px}
 }
+/* Bound smaller originals to a sharp 2x display size. */
+.hero-visual{width:min(64vw,var(--photo-max,1120px))}
+.hero--photo .hero-visual img{object-position:var(--photo-position,50% 38%)}
+.hero-photo-credit{position:absolute;right:3%;bottom:2.8rem;z-index:2;margin:0;padding:.25rem .5rem;background:#1b2225d9;color:white;font-size:.75rem;line-height:1.4}
+@media(min-width:801px){
+ .hero--group .hero-visual,.hero--small-photo .hero-visual{height:auto;aspect-ratio:var(--photo-aspect);inset:50% 0 auto auto;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent,black 8%),linear-gradient(180deg,transparent,black 4%,black 96%,transparent);mask-composite:intersect}
+}
+/* Collapsed banners show the whole photo above the copy without a fade. */
+@media(max-width:800px){
+ .hero--photo .hero-layout{min-height:0;flex-direction:column;align-items:stretch}
+ .hero--photo .hero-visual{width:min(100vw,var(--photo-max,1120px));height:auto;aspect-ratio:var(--photo-aspect);inset:0 0 auto auto;transform:none;mask-image:none}
+ .hero--photo .hero-visual img{object-fit:contain;object-position:center}
+ .hero--photo .hero-copy{width:100%;padding:calc(min(100vw,var(--photo-max,1120px)) / var(--photo-ratio) + 1.5rem) 0 3.5rem}
+ .hero--photo:before{display:none}
+ .hero-photo-credit{position:relative;right:auto;bottom:auto;margin:-2rem 0 3rem;width:fit-content}
+}
 `;
 async function shell(r,inner,mapUrl=map,aoName=null,page={}) {
  const brandLogo='/assets/f3-phoenix-white.png';
  const name=page.title || aoName || r?.label || 'F3 Phoenix';
- // Every page uses the same photo-led banner. Regional/AO banners use
- // metro scenery rather than implying a group photo was taken at that AO.
- const photo=page.photo || (r?'trail':/workout|Q-101/i.test(name)?'sunrise':/Connect|Slack|FNG|Downrange/i.test(name)?'dawn':'trail');
+ // Explicit assignments prevent repeating photos or misidentifying an AO.
+ const photo=Object.hasOwn(page,'photo')?page.photo:aoName?null:r?regionPhotos[r.slug]:pagePhotos[name];
+ const image=photos[photo];
+ const heroStyle=image?' style="--photo-aspect:'+image.width+'/'+image.height+';--photo-ratio:'+(image.width/image.height)+';--photo-position:'+image.position+';--photo-max:'+image.maxWidth+'px"':'';
  const menu=regions.map(x=>`<a href="${pathFor(x)}" ${x===r?'aria-current="page"':''}>${x.label}</a>`).join('');
  const crumb=page.crumb || (aoName?`<a href="${pathFor(r)}">${esc(r.label)}</a>`:r?'<a href="/regions">Regions</a>':'Phoenix metro');
  const actions=page.actions || (r?`<a class="btn" href="#workouts">Find a workout</a>`:'<a class="btn" href="/workouts">Find a workout</a><a class="button-text" href="/start-here">Your first visit</a>');
@@ -373,8 +383,8 @@ async function shell(r,inner,mapUrl=map,aoName=null,page={}) {
  <a href="/workouts">Find a workout</a><details><summary>Regions</summary><div class="drop"><a class="drop-overview" href="/regions">All regions<span aria-hidden="true">→</span></a><div class="drop-regions">${menu}</div></div></details>
  <a href="/start-here">First visit</a><a href="/connect">Connect</a><a href="/resources">Resources</a>
  </nav></div></header>
- <main id="main"><div class="hero hero--photo hero--${esc(photo)}"><div class="hero-graphic" aria-hidden="true"><i class="sun"></i></div>
- <div class="wrap hero-layout"><div class="hero-copy"><div class="crumb">${crumb}</div><h1>${page.headingHTML||esc(name)}</h1>${page.intro?`<p class="hero-intro">${esc(page.intro)}</p>`:''}<div class="actions">${actions}</div></div><div class="hero-visual">${photoPicture(photo,{priority:true,sizes:'(max-width: 800px) 100vw, (max-width: 1750px) 64vw, 1120px'})}</div></div></div>
+ <main id="main"><div class="hero${image?' hero--photo hero--'+image.layout+(image.maxWidth<1000?' hero--small-photo':''):''}"${heroStyle}${image?' data-photo-id="'+esc(photo)+'"':''}>${image?'<div class="hero-graphic" aria-hidden="true"><i class="sun"></i></div>':'<div class="art" aria-hidden="true"><i class="sun"></i><i class="ridge back"></i><i class="ridge"></i></div>'}
+ <div class="wrap${image?' hero-layout':''}"><div class="hero-copy"><div class="crumb">${crumb}</div><h1>${page.headingHTML||esc(name)}</h1>${page.intro?`<p class="hero-intro">${esc(page.intro)}</p>`:''}<div class="actions">${actions}</div></div>${image?`<div class="hero-visual">${photoPicture(photo,{priority:true,sizes:'(max-width: 800px) 100vw, (max-width: '+Math.ceil(image.maxWidth/0.64)+'px) 64vw, '+image.maxWidth+'px'})}</div>${page.photoScope==='region'?`<p class="hero-photo-credit">Region photo · ${esc(page.photoSourceAO)} · ${esc(r.label)}</p>`:''}`:''}</div></div>
  <div class="wrap">${inner}</div></main>
  <footer><div class="wrap footer-grid"><div><a class="brand" href="/">F3 PHOENIX</a>
  <a href="mailto:f3phoenixaz@gmail.com">f3phoenixaz@gmail.com</a></div>
@@ -590,7 +600,7 @@ async function directory(home=false) {
  <iframe class="video" src="https://www.youtube.com/embed/SxP0wch90Pc" title="F3 Nation: There are forces that want you to fail, together we won't let them win." loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
  <div><blockquote class="credo">Leave no man behind, but leave no man where you find him.</blockquote>
  <p>We welcome men of all fitness levels and all physical abilities to our workouts. We have no requirement for membership other than you show up on time to the location and follow what the workout leader has planned. We will not leave any man behind!</p></div></section>
- <div class="community-photo">${photoFigure('convergence',{mobile:'dawn',sizes:'(max-width: 1233px) 90vw, 1110px'})}</div>
+ <div class="community-photo">${photoFigure('community-court',{sizes:'(max-width: 1233px) 90vw, 1110px'})}</div>
  <section class="section"><div class="directory"><a class="tile" href="/start-here"><b>New to F3?</b><p>What to bring and what to expect at your first workout.</p><span>Plan your first workout</span></a>
  <a class="tile" href="/visiting"><b>Visiting Phoenix?</b><p>Find a local beatdown and connect with the PAX while you’re in town.</p><span>Plan your visit</span></a>
  <a class="tile" href="/resources"><b>PAX resources</b><p>Prepare for your Q, explore the Exicon, and find leadership resources.</p><span>Resources for PAX</span></a></div></section>`,
@@ -825,7 +835,7 @@ async function aoPage(r,id) {
  ${notes.length||eventNotes.length?`<div class="arrival"><h3>Before you arrive</h3>${notes.map(n=>`<p class="prose">${linkedNote(n)}</p>`).join('')}${eventNotes.map(e=>`<div class="workout-note">${activeEvents.size>1?`<h4>${esc(e.dayOfWeek?e.dayOfWeek[0].toUpperCase()+e.dayOfWeek.slice(1):e.startDate)} ${esc(timeLabel(e.startTime))}</h4>`:''}${e.notes.map(n=>`<p class="prose">${linkedNote(n)}</p>`).join('')}</div>`).join('')}</div>`:''}
  </div>${leadership.length?`<aside class="site-qs" aria-label="Site Q" style="--site-q-columns:${Math.min(leadership.length,2)}">${leadership.map(p=>`<div class="site-q-card"><h3>${esc(p.title)}</h3>${avatar(p)}<strong>${esc(p.f3Name)}</strong></div>`).join('')}</aside>`:''}</div>
  ${mapUrl?`<iframe class="map" title="${esc(name)} workout map" src="${esc(mapUrl)}" loading="lazy"></iframe>`:''}</section>
- `,mapUrl||map,name);
+ `,mapUrl||map,name,{photo:aoPhotos[id]?.photo||null,photoScope:aoPhotos[id]?.scope,photoSourceAO:aoPhotos[id]?.sourceAO});
 }
 
 const locationCache=new Map();
@@ -903,7 +913,7 @@ const pages={
   <p>A fellow participant leads the workout. Exercises change from day to day. Modify movements and repetitions as needed, and let the leader know if you need help.</p>
   <p>You may hear “${term('FNG')},” meaning Friendly New Guy. At the end, the group gathers for a ${term('COT','Circle of Trust')} and gives you an F3 nickname.</p>
   <p>Stick around for coffee or conversation afterward if you can. We call it coffeeteria.</p></div></div></section>
-  <section class="section reading" id="faq" aria-labelledby="faq-heading"><h2 id="faq-heading">Frequently asked questions</h2>
+  <section class="section" id="faq" aria-labelledby="faq-heading"><h2 id="faq-heading">Frequently asked questions</h2>
   <details class="faq-item" id="faq-fitness"><summary>Do I need to be in shape? Will I get left behind?</summary>
   <p>No. If you haven’t been active in a while, expect to modify some or all of the exercises. Give yourself time and permission to work your way into a new lifestyle.</p>
   <p>We will not leave you behind, but we will encourage you to push yourself.</p></details>
@@ -920,8 +930,8 @@ const pages={
   <details class="faq-item" id="faq-sons"><summary>Can I bring my son?</summary>
   <p>Sons of any age can participate with a male parent or guardian. Men 18 and older can attend on their own.</p>
   <p>Look for beatdowns marked ${term('2.0')}-friendly and family-friendly ${term('convergence','convergences')}. Check the event details for what’s planned.</p></details>
-  <details class="faq-item" id="faq-family"><summary>Can I bring my M?</summary>
-  <p>Regular beatdowns are for men. Your ${term('M')} and ${term('2.0','2.0s')} are welcome at events specifically designated as family-friendly. These can be ${term('1st F')}, ${term('2nd F')}, or ${term('3rd F')} events. Check the event details for who’s invited and what’s planned.</p></details>
+  <details class="faq-item" id="faq-family"><summary>Can I bring my wife/girlfriend?</summary>
+  <p>Regular beatdowns are for men. Your wife/girlfriend and ${term('2.0','2.0s')} are welcome at events specifically designated as family-friendly. These can be ${term('1st F')}, ${term('2nd F')}, or ${term('3rd F')} events. Check the event details for who’s invited and what’s planned.</p></details>
   <details class="faq-item" id="faq-nickname"><summary>Why do I get a nickname, and how is it chosen?</summary>
   <p>Everyone in F3 receives an F3 name. After your first beatdown, you’ll share a little about yourself during the ${term('COT')}, and the ${term('PAX')} will choose a name—often from your hometown, work, interests, or a story you tell. Expect some creativity and good-natured humor.</p>
   <p>The names help us remember one another and build camaraderie. Yours becomes how the PAX know you, whether you’re ${term('post','posting')} at your home ${term('AO')} or visiting somewhere else.</p></details>
@@ -960,7 +970,7 @@ const pages={
   photo:'trail',
   intro:'',
   actions:'<a class="btn" href="/regions">Connect with your region</a>',
-  body:`<section class="community-columns"><article class="community-story"><div class="story-image">${photoFigure('coffee')}</div><div class="reading"><div class="kicker">${term('2nd F')}</div><h2>Fellowship</h2>
+  body:`<section class="community-columns"><article class="community-story"><div class="story-image">${photoFigure('perch-fellowship')}</div><div class="reading"><div class="kicker">${term('2nd F')}</div><h2>Fellowship</h2>
   <p>Fellowship is what turns a workout into a brotherhood. As men sweat, struggle, and succeed side by side, strong bonds form, leading to accountability, trust, and true community. F3 intentionally cultivates connection through post-workout coffee, social events, and opportunities to support one another through life’s ups and downs.</p>
   <p>This aspect of F3 is as vital as fitness, and for many men, fellowship is the element that keeps them returning again and again.</p>
   <h3>Fellowship in Phoenix</h3><p>Stay for coffeeteria after a workout. Join the ${term('PAX')} for a meal, a sporting event, or time with family. Your regional ${term('SLT')} and Slack are the places to find out what’s happening.</p>

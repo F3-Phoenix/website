@@ -4,7 +4,7 @@
 
 Base URL: `https://api.f3nation.com/v1/`
 
-The site uses public endpoints with a `Client: f3phoenix-region-preview` request header. No authenticated attendance or backblast access is implemented.
+The site uses public endpoints with a `Client: f3phoenix-region-preview` request header. Public pages do not expose an API key. A separate authenticated photo-source test confirmed that public-event backblast attachments are available in `event-instance` metadata. Runtime photo selections remain curated local assets, with their API source URLs recorded in the manifest.
 
 | Endpoint | Used for |
 | --- | --- |
@@ -59,7 +59,7 @@ The hosted review preview was updated on December 5, 2026; the custom finder che
 - `assets/fitness.png`, `assets/fellowship.png`, and `assets/faith.png` are copies of original Phoenix artwork. Keep these local assets; the old Google Sites image URLs expire.
 - `assets/f3-phoenix-white.png` is the unmodified official white-on-transparent Phoenix logo supplied by Ben, from `F3 Phoenix Logo set/F3Phoenix-Logo-Final-V2-11.png` outside Archive folders. The header uses this local asset. Include it with the other assets in any deployment; region logos remain API-backed. Its visible pixels are white and its background is transparent.
 - Core-principle icons currently load from the official F3 Nation image CDN.
-- Curated photography is local in `assets/photos/`; ship all responsive WebP variants with the site. `docs/photo-manifest.json` records provenance, source dimensions/hashes, placements, and exports. Do not add the entire private photo library or anything from Archive to Git. Preserve the originals and review CSS focal points/crops before replacing a photo; the homepage uses a closer group photograph on phones. See `docs/photography-plan.md` for selections and quality checks.
+- Curated photography is local in `assets/photos/`; ship all responsive WebP variants with the site. `docs/photo-manifest.json` records provenance, source dimensions/hashes, placements, and exports. Do not add the entire private photo library or anything from Archive to Git. Preserve the originals and review CSS focal points/crops before replacing a photo; each page has its own photograph, and collapsed banners show it without a fade. See `docs/photo-manifest.json` and `docs/ao-photo-coverage.md` for public provenance and coverage.
 - Both Google Forms retain direct-open links as a fallback to their embeds. Do not submit test participant data.
 - The original YouTube introduction remains alongside the credo.
 - `/font-preview` loads four optional Google Fonts only for visual comparison.
