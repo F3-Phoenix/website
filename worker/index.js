@@ -271,13 +271,13 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
 .kicker{color:var(--accent-ink)}
 .tile,.site-q-card{border-top-color:var(--accent);border-radius:2px}
 .leader,.drop,.region-option{border-radius:2px}
-.hero--photo{padding:0;background:var(--dark-deep);border:0;isolation:isolate}
+.hero--photo{position:relative;padding:0;background:var(--dark-deep);border:0;isolation:isolate}
 .hero--photo .hero-layout{position:static;display:flex;align-items:center;min-height:var(--hero-frame,460px)}
 .hero-copy{min-width:0}
 .hero--photo .hero-copy{position:relative;z-index:2;width:44%;padding:4.5rem 0 6rem;text-shadow:0 2px 12px #00000080}
-.hero--photo h1{font-size:clamp(3.2rem,6.8vw,5.8rem);max-width:100%;line-height:1.01;letter-spacing:-.055em;text-wrap:balance;margin:.15rem 0 .3rem}
-.hero--photo .hero-intro{max-width:37ch;font-size:1.12rem;line-height:1.45;margin:.3rem 0 .4rem}
-.hero--photo .crumb{color:var(--accent-light);display:flex;align-items:center;gap:.65rem;margin:0}
+.hero--photo h1{font-size:clamp(3.2rem,6.8vw,5.8rem);max-width:100%;line-height:1.01;letter-spacing:-.055em;text-wrap:balance}
+.hero--photo .hero-intro{max-width:37ch;font-size:1.12rem;line-height:1.65}
+.hero--photo .crumb{color:var(--accent-light);display:flex;align-items:center;gap:.8rem}
 .hero--photo .crumb:before{content:'';width:2.6rem;height:3px;background:var(--accent);box-shadow:0 0 14px #d3915355}
 .hero--photo .actions{gap:1rem 1.5rem}
 .hero--photo .btn{box-shadow:0 4px 20px #00000038;text-shadow:none}
@@ -348,19 +348,19 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
  .hero-graphic .sun{width:150px;top:-35px;right:-20px;opacity:.1}
  .hero-graphic:before{height:40px}.hero-graphic:after{height:30px}
 }
-/* Shared banner. 460px is shorter than the original 580px frame. The photo panel
-   uses each image's own aspect (--photo-ratio) and stops above the wave so feet
-   stay visible. Headline size is the original pre-short-banner scale. */
-.hero--photo{--hero-frame:460px;--hero-wave:14px;--hero-photo-inset:26px}
-.hero-visual{top:0;bottom:var(--hero-photo-inset);height:auto;width:min(100%,calc((var(--hero-frame) - var(--hero-photo-inset)) * var(--photo-ratio,1.333)));max-width:1120px}
-.hero--photo .hero-layout{height:var(--hero-frame);min-height:var(--hero-frame)}
-.hero--photo .hero-copy{padding:.4rem 0 1.15rem}
+/* Shared banner. At least 460px, and taller when a long title needs the original
+   spacing. The photo keeps the 460px frame's aspect and stays centered, never
+   closer than 26px to the wave. */
+.hero--photo{--hero-frame:460px;--hero-wave:14px;--hero-photo-inset:26px;--hero-photo-h:calc(var(--hero-frame) - var(--hero-photo-inset))}
+.hero-visual{top:auto;height:var(--hero-photo-h);bottom:max(var(--hero-photo-inset),calc(50% - var(--hero-photo-h) / 2));width:min(100%,calc(var(--hero-photo-h) * var(--photo-ratio,1.333)));max-width:1120px}
+.hero--photo .hero-layout{height:auto;min-height:var(--hero-frame)}
+.hero--photo .hero-copy{padding:3rem 0 4rem}
 .hero--photo .hero-visual img,.hero--trail .hero-visual img{object-fit:cover;object-position:var(--photo-position,50% 42%)}
 .hero--photo .hero-graphic:before{height:22px}
 .hero--photo .hero-graphic:after{height:var(--hero-wave)}
 .hero-photo-credit{position:absolute;right:3%;bottom:1.15rem;z-index:2;margin:0;padding:.25rem .5rem;background:#1b2225d9;color:white;font-size:.75rem;line-height:1.4}
 @media(min-width:801px){
- .hero--group .hero-visual,.hero--small-photo .hero-visual{height:auto;aspect-ratio:auto;inset:0 0 var(--hero-photo-inset) auto;transform:none;mask-image:linear-gradient(90deg,transparent,#000 64px)}
+ .hero--group .hero-visual,.hero--small-photo .hero-visual{height:var(--hero-photo-h);aspect-ratio:auto;inset:auto 0 max(var(--hero-photo-inset),calc(50% - var(--hero-photo-h) / 2)) auto;transform:none;mask-image:linear-gradient(90deg,transparent,#000 64px)}
 }
 /* Phones: the strip keeps the photo's aspect. 2rem above the eyebrow and 2.5rem
    below the buttons, the same at every phone width. */
@@ -369,7 +369,7 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
  .hero--photo .hero-visual{width:100%;height:min(calc(100vw / var(--photo-ratio,1.333)),520px);aspect-ratio:auto;inset:0 0 auto auto;bottom:auto;transform:none;mask-image:none}
  .hero--photo .hero-visual img,.hero--trail .hero-visual img{object-fit:cover;object-position:var(--photo-position,50% 42%)}
  .hero--photo .hero-copy{width:100%;padding:calc(min(calc(100vw / var(--photo-ratio,1.333)),520px) + 2rem) 0 2.5rem}
- .hero--photo h1{font-size:clamp(2.8rem,7.8vw,4rem);margin:.35rem 0 .45rem}
+ .hero--photo h1{font-size:clamp(2.8rem,7.8vw,4rem)}
  .hero--photo:before{display:none}
  .hero-photo-credit{position:relative;right:auto;bottom:auto;margin:-1.2rem 0 1.25rem;width:fit-content}
  .hero--photo .hero-graphic:before{height:28px}
