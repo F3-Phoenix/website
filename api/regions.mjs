@@ -5,7 +5,9 @@ export default async function handler(req,res){
  requested.searchParams.delete('page');
  const target=new URL('/'+path,'https://preview.local');
  target.search=requested.searchParams.toString();
- const response = await site.fetch(new Request(target));
+ const env={};
+ if(typeof process.env.F3_API_CLIENT==='string' && process.env.F3_API_CLIENT.trim()) env.F3_API_CLIENT=process.env.F3_API_CLIENT.trim();
+ const response = await site.fetch(new Request(target), env);
  response.headers.forEach((v,k)=>res.setHeader(k,v));
  res.status(response.status).send(await response.text());
 }

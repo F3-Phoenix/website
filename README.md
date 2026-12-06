@@ -13,6 +13,8 @@ This repository contains the website source, approved SLT review changes, and re
 | `worker/index.js` | Page rendering, styles, browser interactions, public API integration, and routing |
 | `api/regions.mjs` | Vercel serverless adapter for the request/response handler |
 | `vercel.json` | Static-asset and page rewrites |
+| `wrangler.jsonc` | Cloudflare Worker name, static assets, custom domains, and runtime variables |
+| `docs/deploy-cloudflare.md` | Production cutover runbook for f3phoenix.com |
 | `assets/` | Official transparent Phoenix header logo and original Fitness, Fellowship, Faith artwork |
 | `scripts/` | Local build and artifact validation |
 | `.openai/hosting.json` | Legacy artifact-hosting project metadata used by the existing build script; not a credential |
@@ -30,9 +32,9 @@ npm run build
 npm run validate
 ```
 
-There are no npm package dependencies. The build creates an ignored `dist/` artifact. Validation checks that the generated module is valid ESM and exports the request handler; it does not exercise the live API or browser interactions.
+Wrangler is the only npm dependency, and it is a dev dependency used to deploy. The build creates an ignored `dist/` artifact: `dist/server` for the legacy validator, and `dist/public` for Workers static assets. Validation checks that the generated module is valid ESM and exports the request handler; it does not exercise the live API or browser interactions.
 
-The Vercel application entry point is `api/regions.mjs`. The worker itself exports `default.fetch(request)`. The existing build script creates a separate legacy hosting artifact; it is not a deployment command.
+The Vercel application entry point is `api/regions.mjs`. The worker itself exports `default.fetch(request, env)`. `npm run deploy:cf` builds, validates, and deploys to Cloudflare. It does not run unless someone invokes it.
 
 ## Pages
 
@@ -46,8 +48,8 @@ The previous custom finder, including neighborhood lookup and filters, is preser
 
 ## Deployment status
 
-The review preview has been deployed separately through Vercel's source-file API. The December 5 review release is deployment `dpl_pJYQWuZxz4Z2gwBDYfZCYesvg9qp` (READY), using all runtime assets and no legacy artifact build. GitHub-triggered deployment is not configured. No DNS changes were made.
+The review preview has been deployed separately through Vercel's source-file API. The December 5 review release is deployment `dpl_pJYQWuZxz4Z2gwBDYfZCYesvg9qp` (READY), using all runtime assets and no legacy artifact build. That Vercel preview stays the review host. No DNS changes are made from this repository.
 
-Before a future production release, configure and verify the deployment separately. Preview hosts emit `noindex`. `www.f3phoenix.com` and `f3phoenix.com` are indexable, with canonical URLs on `https://www.f3phoenix.com`. Legacy Google Site paths redirect with 301 from the Worker.
+Production on Cloudflare Workers is configured but not deployed. Follow `docs/deploy-cloudflare.md`. Preview hosts emit `noindex`. `www.f3phoenix.com` is indexable, with canonical URLs on `https://www.f3phoenix.com`. The apex host 301s to www and keeps the path and query. Legacy Google Site paths redirect with 301 from the Worker.
 
 No API credentials are needed for the current public data integration. Keep any future secrets in the hosting platform's environment settings, outside Git.
