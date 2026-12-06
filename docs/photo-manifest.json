@@ -1939,13 +1939,13 @@
     "sourceType": "F3 Nation backblast attachment"
   },
   {
-    "id": "F3P-115",
-    "name": "arena-welcome",
-    "sourceRelativePath": "The Forge - The Arena/-8252080501730581203.jpg",
-    "sourceSHA256": "36a4cee6a701a6c0920e6773d5cd2b77ca432bee211a191a01200784778aaefa",
+    "id": "F3P-250",
+    "name": "daylight-flags",
+    "sourceRelativePath": "img_5469.jpg",
+    "sourceSHA256": "977ebcb057a59f8ade885daa1127170acf2b382bb5e89df07769016f47908287",
     "sourceDimensions": [
-      1600,
-      1200
+      2560,
+      1920
     ],
     "status": "selected for preview release",
     "colorSpace": "sRGB",
@@ -1953,19 +1953,24 @@
     "contentEdits": "none; downsampling and format encoding only",
     "exports": [
       {
-        "path": "/assets/photos/arena-welcome-640.webp",
+        "path": "/assets/photos/daylight-flags-640.webp",
         "width": 640,
-        "bytes": 39990
+        "bytes": 74442
       },
       {
-        "path": "/assets/photos/arena-welcome-1280.webp",
+        "path": "/assets/photos/daylight-flags-1280.webp",
         "width": 1280,
-        "bytes": 114840
+        "bytes": 258844
       },
       {
-        "path": "/assets/photos/arena-welcome-1600.webp",
-        "width": 1600,
-        "bytes": 154292
+        "path": "/assets/photos/daylight-flags-2240.webp",
+        "width": 2240,
+        "bytes": 639174
+      },
+      {
+        "path": "/assets/photos/daylight-flags-2560.webp",
+        "width": 2560,
+        "bytes": 783058
       }
     ],
     "placements": [
@@ -1973,39 +1978,43 @@
     ]
   },
   {
-    "id": "F3P-060",
-    "name": "spartan-action",
-    "sourceRelativePath": "Spartan/5-15-24 Cinful Cindy.heic",
-    "sourceSHA256": "c2dcd7b97749c888f74d7ce052e237028fd6d61fd7739996a32f608208899b2b",
+    "id": "F3P-251",
+    "name": "sasquatch-night",
+    "sourceRelativePath": "sasquatch-1-hero-crop.jpg",
+    "sourceSHA256": "d5cd0073cef72a765d90577613f91c40ab3a205ad9cde870b9dbefbdb70150bc",
     "sourceDimensions": [
-      2298,
-      1723
+      3088,
+      1320
     ],
     "status": "selected for preview release",
     "colorSpace": "sRGB",
     "metadata": "source EXIF/GPS removed",
-    "contentEdits": "none; downsampling and format encoding only",
+    "contentEdits": "Supplied wide crop of the Sasquatch night group, with sky above the group; downsampling and format encoding only",
     "exports": [
       {
-        "path": "/assets/photos/spartan-action-640.webp",
+        "path": "/assets/photos/sasquatch-night-640.webp",
         "width": 640,
-        "bytes": 40598
+        "bytes": 50714
       },
       {
-        "path": "/assets/photos/spartan-action-1280.webp",
+        "path": "/assets/photos/sasquatch-night-1280.webp",
         "width": 1280,
-        "bytes": 103720
+        "bytes": 160700
       },
       {
-        "path": "/assets/photos/spartan-action-2240.webp",
+        "path": "/assets/photos/sasquatch-night-2240.webp",
         "width": 2240,
-        "bytes": 276112
+        "bytes": 402550
+      },
+      {
+        "path": "/assets/photos/sasquatch-night-3088.webp",
+        "width": 3088,
+        "bytes": 691304
       }
     ],
     "placements": [
       "Page: F3 Phoenix Regions"
-    ],
-    "sourceFormatConversion": "HEIC decoded to a full-resolution JPEG before web export"
+    ]
   },
   {
     "id": "API-601334",

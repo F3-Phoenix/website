@@ -12,7 +12,7 @@ Reviewed December 5, 2026. Each photograph belongs to one page only. Photos are 
 
 All other currently scheduled AOs use photographs matched to that AO through their archived website page, identified local originals, or the F3 Nation event's AO ID. The manifest records the source for every selected image.
 
-Crown Valley uses a photograph from The Mark; Offroad now has its own verified backblast photograph. The homepage hero uses a Vanguard action/group photograph, First Visit shows The Arena in North Valley, Connect shows RocketTown in West Valley, and the lower homepage shows the large The Ranch convergence in Central. The Ranch AO page has a separate photograph.
+Crown Valley uses a photograph from The Mark; Offroad now has its own verified backblast photograph. The homepage hero uses the wide night Sasquatch group photograph. Start here shows a daytime group with flags. Connect shows RocketTown in West Valley, and the lower homepage shows the large The Ranch convergence in Central. The Ranch AO page has a separate photograph.
 
 The website archive was searched for all 37 AOs. Matching archived pages were found for 34; Offroad, Bursera Trail Run, and Desert Paradise had no matching AO page in the site search. Most archived Central and West Valley pages contained maps, so authenticated F3 Nation backblast attachments supplied the missing photographs.
 

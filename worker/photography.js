@@ -754,30 +754,32 @@ export const photos = {
     "position": "50% 58%",
     "maxWidth": 1120
   },
-  "arena-welcome": {
-    "file": "arena-welcome",
-    "width": 1600,
-    "height": 1200,
+  "daylight-flags": {
+    "file": "daylight-flags",
+    "width": 2560,
+    "height": 1920,
     "variants": [
       640,
       1280,
-      1600
+      2240,
+      2560
     ],
-    "alt": "Three PAX gathered with the shovel flag at The Arena.",
+    "alt": "PAX gathered with flags on a sunny field.",
     "layout": "group",
-    "position": "50% 40%",
+    "position": "50% 48%",
     "maxWidth": 1120
   },
-  "spartan-action": {
-    "file": "spartan-action",
-    "width": 2298,
-    "height": 1723,
+  "sasquatch-night": {
+    "file": "sasquatch-night",
+    "width": 3088,
+    "height": 1320,
     "variants": [
       640,
       1280,
-      2240
+      2240,
+      3088
     ],
-    "alt": "PAX on outdoor exercise bars, with two men raised above the group at Spartan.",
+    "alt": "PAX gathered together on the grass at night.",
     "layout": "group",
     "position": "50% 42%",
     "maxWidth": 1120
@@ -798,10 +800,10 @@ export const photos = {
   }
 };
 export const pagePhotos = {
-  "F3 Phoenix Regions": "spartan-action",
+  "F3 Phoenix Regions": "sasquatch-night",
   "Regions": "regions-pax",
   "Find a workout": "morning-coupons",
-  "Start here": "arena-welcome",
+  "Start here": "daylight-flags",
   "Connect": "api-442200",
   "Downrange in Phoenix": "desert-trail-pax",
   "Fellowship and Faith": "trail",
