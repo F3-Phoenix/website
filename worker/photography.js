@@ -394,17 +394,18 @@ export const photos = {
     "maxWidth": 640.0
   },
   "boneyard-pax": {
-    "file": "boneyard-pax",
-    "width": 929,
-    "height": 624,
+    "file": "boneyard-recent-pax",
+    "width": 3088,
+    "height": 2320,
     "variants": [
       640,
-      929
+      1280,
+      2240
     ],
-    "alt": "PAX gathered with the flag at Boneyard.",
+    "alt": "PAX and children gathered with flags at Boneyard.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 464.5
+    "maxWidth": 772.0
   },
   "api-601755": {
     "file": "backblast-601755",

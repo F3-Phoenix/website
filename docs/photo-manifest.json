@@ -959,13 +959,13 @@
     "sourcePage": "https://www.f3phoenix.com/archive/east-valley-aos/the-breakfast-club"
   },
   {
-    "id": "ARCH-008",
-    "name": "boneyard-pax",
-    "sourceRelativePath": "east-valley-aos--boneyard-01.img",
-    "sourceSHA256": "9618dfb4206734b03b044182301043fc7bd4398b0708215eb297962ee4f299ac",
+    "id": "API-603844",
+    "name": "boneyard-recent-pax",
+    "sourceRelativePath": "F3 Nation backblast 603844",
+    "sourceSHA256": "9b121c0cecf368a3a1f11d1e8cfbc6f8aa791e2ccb2195578b38d802bc67240e",
     "sourceDimensions": [
-      929,
-      624
+      3088,
+      2320
     ],
     "status": "selected for preview release",
     "colorSpace": "sRGB",
@@ -973,20 +973,27 @@
     "contentEdits": "none; downsampling and format encoding only",
     "exports": [
       {
-        "path": "/assets/photos/boneyard-pax-640.webp",
+        "path": "/assets/photos/boneyard-recent-pax-640.webp",
         "width": 640,
-        "bytes": 50686
+        "bytes": 29832
       },
       {
-        "path": "/assets/photos/boneyard-pax-929.webp",
-        "width": 929,
-        "bytes": 103294
+        "path": "/assets/photos/boneyard-recent-pax-1280.webp",
+        "width": 1280,
+        "bytes": 73712
+      },
+      {
+        "path": "/assets/photos/boneyard-recent-pax-2240.webp",
+        "width": 2240,
+        "bytes": 156404
       }
     ],
     "placements": [
       "AO 49596: ao photo"
     ],
-    "sourcePage": "https://www.f3phoenix.com/archive/east-valley-aos/boneyard"
+    "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/603844.jpg",
+    "apiEventId": 603844,
+    "sourceType": "F3 Nation backblast attachment"
   },
   {
     "id": "API-601755",
