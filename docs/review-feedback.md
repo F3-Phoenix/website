@@ -121,3 +121,14 @@ Review how the Phoenix logo’s black background sits against the green top navi
 **Response:** Ben’s reply recorded above; technical follow-up pending.
 
 **Decision:** Pending review. No site changes made from this feedback.
+
+## 005 — Sage: visiting map link, workout expectations, and FAQ links
+
+**Status:** Approved by Ben on December 6, 2026; implemented in the review pass.
+
+- Link the reference to the F3 Nation map in “Find a workout near your stay” to our Find a workout page, which embeds the official map.
+- Move the existing workout-type explanation out of the FAQ and into “During the workout.” Explain a typical bootcamp's warmup and main workout in plain language, while retaining the distinction between bootcamps, running, rucking, and sports. Explain the closing Circle of Trust. Ben requested plain terms rather than “The Thang.” Preserve the existing front-page definitions.
+- Make a direct link to any FAQ expand its answer, scroll it into view, and focus its question. This includes the Fellowship and Faith link to “Can I bring my son?” and navigation between FAQ fragments.
+- Preserve the old workout-type fragment on its new, visible location so existing links keep working.
+
+**Response:** All three suggestions were accepted with the wording and placement adjustments above. No event-calendar work is included.
