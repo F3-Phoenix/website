@@ -8,7 +8,14 @@
   // This Worker does not import Node built-ins; the F3 client name is read from env.
   "compatibility_date": "2026-12-06",
   "workers_dev": true,
+  // No workers.dev address for uploaded versions. Workers Builds still runs
+  // `wrangler preview` on other branches, and that command requires this block.
   "preview_urls": false,
+  "previews": {
+    "vars": {
+      "F3_API_CLIENT": "f3phoenix-web"
+    }
+  },
   "observability": {
     "enabled": true,
     "logs": {
