@@ -26,7 +26,11 @@ export const photos = {
     "alt": "Three runners silhouetted between desert rocks and a saguaro against the sunrise.",
     "layout": "trail",
     "position": "55% 52%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.15,
+      0.95
+    ]
   },
   "gifts": {
     "file": "pax-and-gifts",
@@ -54,7 +58,11 @@ export const photos = {
     "alt": "PAX gathered together at Union Station.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.14,
+      0.84
+    ]
   },
   "morning-coupons": {
     "file": "morning-coupons",
@@ -68,7 +76,11 @@ export const photos = {
     "alt": "Men gathered with concrete blocks on a court in the morning.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.25,
+      0.98
+    ]
   },
   "desert-trail-pax": {
     "file": "desert-trail-pax",
@@ -82,7 +94,11 @@ export const photos = {
     "alt": "PAX gathered on a rocky desert trail.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.15,
+      1
+    ]
   },
   "trail-runners": {
     "file": "trail-runners",
@@ -96,7 +112,11 @@ export const photos = {
     "alt": "Runners following a trail through the desert.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.28,
+      1
+    ]
   },
   "spartan-pax": {
     "file": "spartan-pax",
@@ -110,7 +130,11 @@ export const photos = {
     "alt": "PAX gathered beside their flags before dawn at Spartan.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.25,
+      1
+    ]
   },
   "first-tree-energy": {
     "file": "first-tree-energy",
@@ -138,7 +162,11 @@ export const photos = {
     "alt": "PAX gathered on the grass at Union Station.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.02,
+      0.92
+    ]
   },
   "desert-horizon": {
     "file": "desert-horizon",
@@ -166,7 +194,11 @@ export const photos = {
     "alt": "PAX gathered beneath a tree at The Crossing.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.25,
+      1
+    ]
   },
   "mark-pax": {
     "file": "mark-pax",
@@ -194,7 +226,11 @@ export const photos = {
     "alt": "Four PAX gathered with the shovel flag at The Arena.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.15,
+      1
+    ]
   },
   "dog-house-dawn": {
     "file": "dog-house-dawn",
@@ -208,7 +244,11 @@ export const photos = {
     "alt": "PAX gathered with flags at Dog House before dawn.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.15,
+      0.94
+    ]
   },
   "first-tree-night": {
     "file": "first-tree-night",
@@ -236,7 +276,11 @@ export const photos = {
     "alt": "PAX gathered with flags at Splash Zone.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.25,
+      1
+    ]
   },
   "crossing-tire": {
     "file": "crossing-tire",
@@ -250,7 +294,11 @@ export const photos = {
     "alt": "PAX gathered with a large tire and flag at The Crossing.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.12,
+      0.94
+    ]
   },
   "perch-pax": {
     "file": "perch-pax",
@@ -278,7 +326,11 @@ export const photos = {
     "alt": "PAX gathered together at Union Station.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.2,
+      1
+    ]
   },
   "perch-fellowship": {
     "file": "perch-fellowship",
@@ -318,7 +370,11 @@ export const photos = {
     "alt": "PAX gathered with flags at The Breakfast Club.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.05,
+      1
+    ]
   },
   "boneyard-pax": {
     "file": "boneyard-recent-pax",
@@ -332,7 +388,11 @@ export const photos = {
     "alt": "PAX and children gathered with flags at Boneyard.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.13,
+      0.98
+    ]
   },
   "api-601755": {
     "file": "backblast-601755",
@@ -346,7 +406,11 @@ export const photos = {
     "alt": "PAX gathered at The Furnace.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.3,
+      1
+    ]
   },
   "api-439912": {
     "file": "backblast-439912",
@@ -360,7 +424,11 @@ export const photos = {
     "alt": "PAX gathered at The Arena.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.05,
+      1
+    ]
   },
   "api-2233846": {
     "file": "backblast-2233846",
@@ -374,7 +442,11 @@ export const photos = {
     "alt": "PAX gathered at RocketTown.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.03,
+      1
+    ]
   },
   "api-440330": {
     "file": "backblast-440330",
@@ -402,7 +474,11 @@ export const photos = {
     "alt": "PAX gathered at The Scorch.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.1,
+      1
+    ]
   },
   "api-438661": {
     "file": "backblast-438661",
@@ -430,7 +506,11 @@ export const photos = {
     "alt": "PAX gathered at The Birds Nest.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.2,
+      1
+    ]
   },
   "api-601436": {
     "file": "backblast-601436",
@@ -444,7 +524,11 @@ export const photos = {
     "alt": "PAX gathered at The Range.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.15,
+      1
+    ]
   },
   "api-601651": {
     "file": "backblast-601651",
@@ -472,7 +556,11 @@ export const photos = {
     "alt": "PAX gathered at The Furnace.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.2,
+      1
+    ]
   },
   "api-439703": {
     "file": "backblast-439703",
@@ -486,7 +574,11 @@ export const photos = {
     "alt": "PAX gathered at North Shore.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.12,
+      1
+    ]
   },
   "api-601963": {
     "file": "backblast-601963",
@@ -514,7 +606,11 @@ export const photos = {
     "alt": "PAX gathered at Piestewa Trail Run.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.23,
+      1
+    ]
   },
   "api-602173": {
     "file": "backblast-602173",
@@ -528,7 +624,11 @@ export const photos = {
     "alt": "PAX gathered at Del Mar.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.13,
+      1
+    ]
   },
   "api-602382": {
     "file": "backblast-602382",
@@ -542,7 +642,11 @@ export const photos = {
     "alt": "PAX gathered at The Olive Garden.",
     "layout": "group",
     "position": "50% 48%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.18,
+      0.85
+    ]
   },
   "api-602277": {
     "file": "backblast-602277",
@@ -598,7 +702,11 @@ export const photos = {
     "alt": "PAX gathered at Duck Pond.",
     "layout": "group",
     "position": "50% 50%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.15,
+      0.93
+    ]
   },
   "api-2151138": {
     "file": "backblast-2151138",
@@ -612,7 +720,11 @@ export const photos = {
     "alt": "PAX gathered at Desert Paradise.",
     "layout": "group",
     "position": "50% 46%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.2,
+      0.96
+    ]
   },
   "api-602785": {
     "file": "backblast-602785",
@@ -626,7 +738,11 @@ export const photos = {
     "alt": "PAX gathered at Bursera Trail Run.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.06,
+      1
+    ]
   },
   "api-440847": {
     "file": "backblast-440847",
@@ -640,7 +756,11 @@ export const photos = {
     "alt": "PAX gathered at Arrowhead.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.2,
+      1
+    ]
   },
   "api-440957": {
     "file": "backblast-440957",
@@ -654,7 +774,11 @@ export const photos = {
     "alt": "PAX gathered at Bedrock.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.22,
+      1
+    ]
   },
   "api-442317": {
     "file": "backblast-442317",
@@ -668,7 +792,11 @@ export const photos = {
     "alt": "PAX gathered at RocketTown.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.2,
+      1
+    ]
   },
   "api-440956": {
     "file": "backblast-440956",
@@ -682,7 +810,11 @@ export const photos = {
     "alt": "PAX gathered at Bedrock.",
     "layout": "group",
     "position": "50% 62%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.2,
+      1
+    ]
   },
   "api-440851": {
     "file": "backblast-440851",
@@ -696,7 +828,11 @@ export const photos = {
     "alt": "PAX gathered at Arrowhead.",
     "layout": "group",
     "position": "50% 58%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.29,
+      1
+    ]
   },
   "api-603632": {
     "file": "backblast-603632",
@@ -710,7 +846,11 @@ export const photos = {
     "alt": "PAX jumping together at The Mark.",
     "layout": "group",
     "position": "50% 42%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.18,
+      0.85
+    ]
   },
   "api-830105": {
     "file": "backblast-830105",
@@ -724,7 +864,11 @@ export const photos = {
     "alt": "PAX gathered at Offroad.",
     "layout": "group",
     "position": "50% 42%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.11,
+      1
+    ]
   },
   "api-603944": {
     "file": "backblast-603944",
@@ -738,7 +882,11 @@ export const photos = {
     "alt": "PAX gathered at The Breakfast Club.",
     "layout": "group",
     "position": "50% 42%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.12,
+      1
+    ]
   },
   "api-442200": {
     "file": "backblast-442200",
@@ -752,7 +900,11 @@ export const photos = {
     "alt": "PAX gathered with their flag at RocketTown.",
     "layout": "group",
     "position": "50% 42%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.25,
+      1
+    ]
   },
   "daylight-flags": {
     "file": "daylight-flags",
@@ -767,7 +919,11 @@ export const photos = {
     "alt": "PAX gathered with flags on a sunny field.",
     "layout": "group",
     "position": "50% 48%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.12,
+      1
+    ]
   },
   "sasquatch-night": {
     "file": "sasquatch-night",
@@ -796,7 +952,11 @@ export const photos = {
     "alt": "PAX gathered at The Ranch beneath a colorful morning sky.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0.2,
+      1
+    ]
   }
 };
 export const pagePhotos = {
@@ -821,66 +981,6 @@ export const regionPhotos = {
   "vanguard": "crossing-tree"
 };
 export const aoPhotos = {
-  "49780": {
-    "photo": "half-off-pax",
-    "scope": "ao"
-  },
-  "49779": {
-    "photo": "breakfast-club-pax",
-    "scope": "ao"
-  },
-  "49597": {
-    "photo": "mark-pax",
-    "scope": "ao"
-  },
-  "51056": {
-    "photo": "api-830105",
-    "scope": "ao"
-  },
-  "32258": {
-    "photo": "ranch-pax",
-    "scope": "ao"
-  },
-  "46606": {
-    "photo": "arena-pax",
-    "scope": "ao"
-  },
-  "45313": {
-    "photo": "api-440330",
-    "scope": "ao"
-  },
-  "44628": {
-    "photo": "api-438764",
-    "scope": "ao"
-  },
-  "50142": {
-    "photo": "api-438661",
-    "scope": "ao"
-  },
-  "49596": {
-    "photo": "boneyard-pax",
-    "scope": "ao"
-  },
-  "34342": {
-    "photo": "dog-house-dawn",
-    "scope": "ao"
-  },
-  "34333": {
-    "photo": "first-tree-night",
-    "scope": "ao"
-  },
-  "32454": {
-    "photo": "splash-zone-pax",
-    "scope": "ao"
-  },
-  "45894": {
-    "photo": "crossing-tire",
-    "scope": "ao"
-  },
-  "42622": {
-    "photo": "perch-pax",
-    "scope": "ao"
-  },
   "31995": {
     "photo": "union-pax",
     "scope": "ao"
@@ -889,8 +989,24 @@ export const aoPhotos = {
     "photo": "api-601233",
     "scope": "ao"
   },
+  "32258": {
+    "photo": "ranch-pax",
+    "scope": "ao"
+  },
   "32259": {
     "photo": "api-601436",
+    "scope": "ao"
+  },
+  "32454": {
+    "photo": "splash-zone-pax",
+    "scope": "ao"
+  },
+  "32537": {
+    "photo": "api-442317",
+    "scope": "ao"
+  },
+  "34333": {
+    "photo": "first-tree-night",
     "scope": "ao"
   },
   "34334": {
@@ -913,6 +1029,27 @@ export const aoPhotos = {
     "photo": "api-602069",
     "scope": "ao"
   },
+  "34342": {
+    "photo": "dog-house-dawn",
+    "scope": "ao"
+  },
+  "36662": {
+    "photo": "api-440957",
+    "scope": "ao"
+  },
+  "42460": {
+    "photo": "api-440847",
+    "scope": "ao"
+  },
+  "42622": {
+    "photo": "perch-pax",
+    "scope": "ao"
+  },
+  "42790": {
+    "photo": "api-440851",
+    "scope": "region",
+    "sourceAO": "Arrowhead"
+  },
   "42991": {
     "photo": "api-602173",
     "scope": "ao"
@@ -921,8 +1058,24 @@ export const aoPhotos = {
     "photo": "api-602382",
     "scope": "ao"
   },
+  "44628": {
+    "photo": "api-438764",
+    "scope": "ao"
+  },
+  "45313": {
+    "photo": "api-440330",
+    "scope": "ao"
+  },
+  "45894": {
+    "photo": "crossing-tire",
+    "scope": "ao"
+  },
   "45895": {
     "photo": "api-602277",
+    "scope": "ao"
+  },
+  "46606": {
+    "photo": "arena-pax",
     "scope": "ao"
   },
   "46607": {
@@ -933,28 +1086,24 @@ export const aoPhotos = {
     "photo": "api-602581",
     "scope": "ao"
   },
+  "49596": {
+    "photo": "boneyard-pax",
+    "scope": "ao"
+  },
+  "49597": {
+    "photo": "mark-pax",
+    "scope": "ao"
+  },
   "49632": {
     "photo": "api-602694",
     "scope": "ao"
   },
-  "52955": {
-    "photo": "api-2151138",
+  "49779": {
+    "photo": "breakfast-club-pax",
     "scope": "ao"
   },
-  "50900": {
-    "photo": "api-602785",
-    "scope": "ao"
-  },
-  "42460": {
-    "photo": "api-440847",
-    "scope": "ao"
-  },
-  "36662": {
-    "photo": "api-440957",
-    "scope": "ao"
-  },
-  "32537": {
-    "photo": "api-442317",
+  "49780": {
+    "photo": "half-off-pax",
     "scope": "ao"
   },
   "49799": {
@@ -962,14 +1111,27 @@ export const aoPhotos = {
     "scope": "region",
     "sourceAO": "Bedrock"
   },
-  "42790": {
-    "photo": "api-440851",
-    "scope": "region",
-    "sourceAO": "Arrowhead"
+  "50142": {
+    "photo": "api-438661",
+    "scope": "ao"
   },
   "50333": {
     "photo": "api-603944",
     "scope": "region",
     "sourceAO": "The Breakfast Club"
+  },
+  "50900": {
+    "photo": "api-602785",
+    "scope": "ao"
+  },
+  "51056": {
+    "photo": "api-830105",
+    "scope": "ao"
+  },
+  "52955": {
+    "photo": "api-2151138",
+    "scope": "ao"
   }
 };
+// bannerCrop is the reviewed top/bottom fraction of the original photograph.
+// It trims empty sky/ground; the image itself remains unchanged.
