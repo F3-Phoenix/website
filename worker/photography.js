@@ -25,7 +25,7 @@ export const photos = {
     ],
     "alt": "Three runners silhouetted between desert rocks and a saguaro against the sunrise.",
     "layout": "trail",
-    "position": "100% 74%",
+    "position": "55% 52%",
     "maxWidth": 1120
   },
   "gifts": {
@@ -709,7 +709,7 @@ export const photos = {
     ],
     "alt": "PAX jumping together at The Mark.",
     "layout": "group",
-    "position": "50% 58%",
+    "position": "50% 42%",
     "maxWidth": 1120
   },
   "api-830105": {
@@ -751,7 +751,7 @@ export const photos = {
     ],
     "alt": "PAX gathered with their flag at RocketTown.",
     "layout": "group",
-    "position": "50% 58%",
+    "position": "50% 42%",
     "maxWidth": 1120
   },
   "daylight-flags": {

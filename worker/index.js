@@ -272,7 +272,7 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
 .tile,.site-q-card{border-top-color:var(--accent);border-radius:2px}
 .leader,.drop,.region-option{border-radius:2px}
 .hero--photo{padding:0;background:var(--dark-deep);border:0;isolation:isolate}
-.hero--photo .hero-layout{position:static;display:flex;align-items:center;min-height:387px}
+.hero--photo .hero-layout{position:static;display:flex;align-items:center;min-height:var(--hero-frame,460px)}
 .hero-copy{min-width:0}
 .hero--photo .hero-copy{position:relative;z-index:2;width:44%;padding:4.5rem 0 6rem;text-shadow:0 2px 12px #00000080}
 .hero--photo h1{font-size:clamp(2.3rem,4.5vw,3.7rem);max-width:100%;line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
@@ -285,7 +285,7 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
 .hero-visual picture,.hero-visual img{display:block;width:100%;height:100%}
 .hero-visual img{object-fit:cover;object-position:100% 62%}
 .hero--dawn .hero-visual img{object-fit:cover;object-position:100% 50%}
-.hero--trail .hero-visual img{object-position:100% 74%}
+.hero--trail .hero-visual img{object-position:var(--photo-position,55% 52%)}
 .hero--photo:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--dark-deep) 0%,#1b2225e6 23%,#1b2225b8 35%,#1b222566 46%,#1b22251a 60%,transparent 76%),linear-gradient(0deg,#1b222566,transparent 30%);pointer-events:none}
 .hero-graphic{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .hero-graphic .sun{right:6%;top:-4%;width:210px;opacity:.12;transform:rotate(-12deg)}
@@ -339,7 +339,7 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
  .hero--dawn .hero-visual{height:auto;aspect-ratio:3413/1919}
  .hero--dawn .hero-visual img{object-position:50% 0}
  .hero--dawn .hero-copy{padding-top:54vw}
- .hero--trail .hero-visual img{object-position:50% 65%}
+ .hero--trail .hero-visual img{object-position:var(--photo-position,55% 52%)}
  .hero--photo:before{background:linear-gradient(180deg,transparent 0,transparent 140px,#1b222580 240px,#1b2225f2 350px,var(--dark-deep) 430px)}
  .hero--dawn:before{background:linear-gradient(180deg,transparent 0,transparent 36vw,#1b222526 47vw,#1b2225e6 57vw,var(--dark-deep) 63vw)}
  .hero--trail .hero-visual{height:auto;aspect-ratio:3/2}
@@ -348,25 +348,24 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
  .hero-graphic .sun{width:150px;top:-35px;right:-20px;opacity:.1}
  .hero-graphic:before{height:40px}.hero-graphic:after{height:30px}
 }
-/* Shared banner frame. Desktop is 387px, two-thirds of the previous 580px frame.
-   Cover every hero photo so it fills that frame and meets the fade. object-fit:contain
-   letterboxes a narrower photo and leaves a hard edge short of the mask. */
-.hero-visual{width:min(64vw,var(--photo-max,1120px))}
-.hero--photo .hero-layout{height:387px;min-height:387px}
-.hero--photo .hero-copy{padding:1.5rem 0 2.35rem}
-.hero--photo .hero-visual img{object-fit:cover;object-position:var(--photo-position,50% 38%)}
+/* Shared banner. 460px is shorter than the original 580px frame. The photo panel
+   uses each image's own aspect (--photo-ratio) so a 4:3 group is not stretched
+   across a short wide slot. Cover still fills that panel; object-position is per photo. */
+.hero--photo{--hero-frame:460px}
+.hero-visual{width:min(100%,calc(var(--hero-frame) * var(--photo-ratio,1.333)));max-width:1120px}
+.hero--photo .hero-layout{height:var(--hero-frame);min-height:var(--hero-frame)}
+.hero--photo .hero-copy{padding:1.65rem 0 2.5rem}
+.hero--photo .hero-visual img,.hero--trail .hero-visual img{object-fit:cover;object-position:var(--photo-position,50% 42%)}
 .hero-photo-credit{position:absolute;right:3%;bottom:1.7rem;z-index:2;margin:0;padding:.25rem .5rem;background:#1b2225d9;color:white;font-size:.75rem;line-height:1.4}
 @media(min-width:801px){
- .hero--group .hero-visual,.hero--small-photo .hero-visual{height:100%;aspect-ratio:auto;inset:0 0 0 auto;transform:none;mask-image:linear-gradient(90deg,transparent,black 8%)}
+ .hero--group .hero-visual,.hero--small-photo .hero-visual{height:100%;aspect-ratio:auto;inset:0 0 0 auto;transform:none;mask-image:linear-gradient(90deg,transparent,#000 64px)}
 }
-/* Collapsed banners: photo above the copy, no side fade. On a phone the strip is
-   48vw (about two-thirds of the previous 260px). It caps at 280px so a wide tablet
-   still has enough height for both rows of a group. */
+/* Phones: the strip keeps the photo's aspect, capped so a portrait cannot fill the screen. */
 @media(max-width:800px){
  .hero--photo .hero-layout{height:auto;min-height:0;flex-direction:column;align-items:stretch}
- .hero--photo .hero-visual{width:100%;height:min(280px,48vw);aspect-ratio:auto;inset:0 0 auto auto;transform:none;mask-image:none}
- .hero--photo .hero-visual img{object-fit:cover;object-position:var(--photo-position,50% 38%)}
- .hero--photo .hero-copy{width:100%;padding:calc(min(280px, 48vw) + .85rem) 0 1.45rem}
+ .hero--photo .hero-visual{width:100%;height:min(calc(100vw / var(--photo-ratio,1.333)),520px);aspect-ratio:auto;inset:0 0 auto auto;transform:none;mask-image:none}
+ .hero--photo .hero-visual img,.hero--trail .hero-visual img{object-fit:cover;object-position:var(--photo-position,50% 42%)}
+ .hero--photo .hero-copy{width:100%;padding:calc(min(calc(100vw / var(--photo-ratio,1.333)),520px) + .85rem) 0 1.45rem}
  .hero--photo h1{font-size:clamp(2.15rem,7.4vw,3.05rem)}
  .hero--photo:before{display:none}
  .hero-photo-credit{position:relative;right:auto;bottom:auto;margin:-1.2rem 0 1.25rem;width:fit-content}
@@ -391,6 +390,7 @@ async function shell(r,inner,mapUrl=map,aoName=null,page={}) {
  const photo=Object.hasOwn(page,'photo')?page.photo:aoName?null:r?regionPhotos[r.slug]:pagePhotos[name];
  const image=photos[photo];
  const heroStyle=image?' style="--photo-aspect:'+image.width+'/'+image.height+';--photo-ratio:'+(image.width/image.height)+';--photo-position:'+image.position+';--photo-max:'+image.maxWidth+'px"':'';
+ const heroFrame=image?Math.min(1120,Math.ceil(460*image.width/image.height)):720;
  const activeNav=page.nav || (r?'regions':'');
  const navItem=(href,label,key)=>`<a href="${href}"${activeNav===key?' aria-current="page"':''}>${label}</a>`;
  const menu=regions.map(x=>`<a href="${pathFor(x)}"${x===r?' aria-current="page"':''}>${x.label}</a>`).join('');
@@ -423,7 +423,7 @@ async function shell(r,inner,mapUrl=map,aoName=null,page={}) {
  ${navItem('/start-here','First visit','start')}${navItem('/connect','Connect','connect')}${navItem('/resources','Resources','resources')}
  </nav></div></header>
  <main id="main"><div class="hero${image?' hero--photo hero--'+image.layout+(image.maxWidth<1000?' hero--small-photo':''):''}"${heroStyle}${image?' data-photo-id="'+esc(photo)+'"':''}>${image?'<div class="hero-graphic" aria-hidden="true"><i class="sun"></i></div>':'<div class="art" aria-hidden="true"><i class="sun"></i><i class="ridge back"></i><i class="ridge"></i></div>'}
- <div class="wrap${image?' hero-layout':''}"><div class="hero-copy"><div class="crumb">${crumb}</div><h1>${page.headingHTML||esc(name)}</h1>${page.intro?`<p class="hero-intro">${esc(page.intro)}</p>`:''}<div class="actions">${actions}</div></div>${image?`<div class="hero-visual">${photoPicture(photo,{priority:true,sizes:'(max-width: 800px) 100vw, (max-width: '+Math.ceil(image.maxWidth/0.64)+'px) 64vw, '+image.maxWidth+'px'})}</div>${page.photoScope==='region'?`<p class="hero-photo-credit">Region photo · ${esc(page.photoSourceAO)} · ${esc(r.label)}</p>`:''}`:''}</div></div>
+ <div class="wrap${image?' hero-layout':''}"><div class="hero-copy"><div class="crumb">${crumb}</div><h1>${page.headingHTML||esc(name)}</h1>${page.intro?`<p class="hero-intro">${esc(page.intro)}</p>`:''}<div class="actions">${actions}</div></div>${image?`<div class="hero-visual">${photoPicture(photo,{priority:true,sizes:'(max-width: 800px) 100vw, '+heroFrame+'px'})}</div>${page.photoScope==='region'?`<p class="hero-photo-credit">Region photo · ${esc(page.photoSourceAO)} · ${esc(r.label)}</p>`:''}`:''}</div></div>
  <div class="wrap">${inner}</div></main>
  <footer><div class="wrap footer-grid"><div><a class="brand" href="/">F3 PHOENIX</a>
  <a href="mailto:f3phoenixaz@gmail.com">f3phoenixaz@gmail.com</a></div>
