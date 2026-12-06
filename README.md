@@ -48,6 +48,6 @@ The previous custom finder, including neighborhood lookup and filters, is preser
 
 The review preview has been deployed separately through Vercel's source-file API. The December 5 review release is deployment `dpl_pJYQWuZxz4Z2gwBDYfZCYesvg9qp` (READY), using all runtime assets and no legacy artifact build. GitHub-triggered deployment is not configured. No DNS changes were made.
 
-Before a future production release, configure and verify the deployment separately. The preview currently emits `noindex` directives, which must be reviewed before launch.
+Before a future production release, configure and verify the deployment separately. Preview hosts emit `noindex`. `www.f3phoenix.com` and `f3phoenix.com` are indexable, with canonical URLs on `https://www.f3phoenix.com`. Legacy Google Site paths redirect with 301 from the Worker.
 
 No API credentials are needed for the current public data integration. Keep any future secrets in the hosting platform's environment settings, outside Git.
