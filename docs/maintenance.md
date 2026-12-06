@@ -76,4 +76,4 @@ AO descriptions are escaped rather than rendered as raw API HTML. Published HTTP
 
 The existing QA note is a historical review, not a claim that every later change was recrawled. After functional changes, check the relevant pages and both desktop and mobile layouts. Verify the official map and the forms without submitting them.
 
-Before publishing, review API content with regional leaders, production indexing directives, deployment ownership, domain configuration, and legacy URL redirects. These notes are preparation only; no deployment is authorized by the repository import.
+Before publishing, review API content with regional leaders, deployment ownership, and domain configuration. Preview hosts stay `noindex`. Requests on `www.f3phoenix.com` and `f3phoenix.com` are indexable, canonical URLs use `https://www.f3phoenix.com`, and legacy Google Site paths 301 from the Worker in `worker/index.js`. These notes do not authorize a deployment.
