@@ -2,6 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://www.f3phoenix.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "destination": "https://www.f3phoenix.com/:path*",
       "permanent": true
