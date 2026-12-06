@@ -1,13 +1,14 @@
 # AO photo coverage
 
-Reviewed December 5, 2026. Each photograph belongs to one page only. Photos are selected for recognizable faces, usable resolution, composition, and variety; an attachment existing does not automatically make it suitable for a banner.
+Reviewed December 6, 2026. Each photograph belongs to one page only. Photos are selected for recognizable faces, usable resolution, composition, and variety; an attachment existing does not automatically make it suitable for a banner.
 
-34 of the 37 scheduled AOs have an AO-specific photograph. Three use a clearly labeled regional photograph. All 37 AOs and all five region pages have photo banners.
+33 of the 37 scheduled AOs have an AO-specific photograph. Four use a clearly labeled regional photograph. All 37 AOs and all five region pages have photo banners.
 
 | AO | Banner | Reason |
 | --- | --- | --- |
-| Voltage, Phoenix West Valley | Photo from Arrowhead | No public-event photo attachment appeared in the September 5–December 5 API sample for Voltage. |
+| Voltage, Phoenix West Valley | Photo from RocketTown | No public-event photo attachment appeared in the September 5–December 5 API sample for Voltage. |
 | Westwing, Phoenix West Valley | Photo from Bedrock | The sampled Westwing attachment was a promotional collage, rather than a suitable standalone photograph. |
+| Telegraph Tuesdays, Phoenix Central | Photo from The Ranch | Its close-up photograph could not fill the wider banner while keeping the faces clear. The regional replacement provides room for balanced vertical cropping. |
 | The Grind, Crown Valley | Photo from The Breakfast Club | Its archived page contained a map rather than a PAX photo, and no suitable AO-specific attachment appeared in the reviewed recent sample. |
 
 All other currently scheduled AOs use photographs matched to that AO through their archived website page, identified local originals, or the F3 Nation event's AO ID. The manifest records the source for every selected image.

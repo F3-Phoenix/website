@@ -744,36 +744,6 @@
     "sourcePage": "https://www.f3phoenix.com/archive/east-valley-aos/half-off"
   },
   {
-    "id": "ARCH-003",
-    "name": "breakfast-club-pax",
-    "sourceRelativePath": "east-valley-aos--the-breakfast-club-01.img",
-    "sourceSHA256": "4bcb760a0624a010a0904e75d729d51b2351aa144735517be177002e0adde08f",
-    "sourceDimensions": [
-      1280,
-      859
-    ],
-    "status": "selected for preview release",
-    "colorSpace": "sRGB",
-    "metadata": "source EXIF/GPS removed",
-    "contentEdits": "none; downsampling and format encoding only",
-    "exports": [
-      {
-        "path": "/assets/photos/breakfast-club-pax-640.webp",
-        "width": 640,
-        "bytes": 46038
-      },
-      {
-        "path": "/assets/photos/breakfast-club-pax-1280.webp",
-        "width": 1280,
-        "bytes": 134908
-      }
-    ],
-    "placements": [
-      "AO 49779: ao photo"
-    ],
-    "sourcePage": "https://www.f3phoenix.com/archive/east-valley-aos/the-breakfast-club"
-  },
-  {
     "id": "API-603844",
     "name": "boneyard-recent-pax",
     "sourceRelativePath": "F3 Nation backblast 603844",
@@ -1441,80 +1411,6 @@
     "sourceType": "F3 Nation backblast attachment"
   },
   {
-    "id": "API-602581",
-    "name": "backblast-602581",
-    "sourceRelativePath": "F3 Nation backblast 602581",
-    "sourceSHA256": "621833704a72283525c92346f7df726feb84ad108ec26b5c87f1ccea08d23636",
-    "sourceDimensions": [
-      4032,
-      3024
-    ],
-    "status": "selected for preview release",
-    "colorSpace": "sRGB",
-    "metadata": "source EXIF/GPS removed",
-    "contentEdits": "none; downsampling and format encoding only",
-    "exports": [
-      {
-        "path": "/assets/photos/backblast-602581-640.webp",
-        "width": 640,
-        "bytes": 32816
-      },
-      {
-        "path": "/assets/photos/backblast-602581-1280.webp",
-        "width": 1280,
-        "bytes": 130450
-      },
-      {
-        "path": "/assets/photos/backblast-602581-2240.webp",
-        "width": 2240,
-        "bytes": 381788
-      }
-    ],
-    "placements": [
-      "AO 49308: ao photo"
-    ],
-    "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/602581.jpg",
-    "apiEventId": 602581,
-    "sourceType": "F3 Nation backblast attachment"
-  },
-  {
-    "id": "API-602694",
-    "name": "backblast-602694",
-    "sourceRelativePath": "F3 Nation backblast 602694",
-    "sourceSHA256": "66fa72ead06a23ae79174abebc4464d3001c3cdc3088ce60dd4392964011551a",
-    "sourceDimensions": [
-      1740,
-      2320
-    ],
-    "status": "selected for preview release",
-    "colorSpace": "sRGB",
-    "metadata": "source EXIF/GPS removed",
-    "contentEdits": "none; downsampling and format encoding only",
-    "exports": [
-      {
-        "path": "/assets/photos/backblast-602694-640.webp",
-        "width": 640,
-        "bytes": 29590
-      },
-      {
-        "path": "/assets/photos/backblast-602694-1280.webp",
-        "width": 1280,
-        "bytes": 76654
-      },
-      {
-        "path": "/assets/photos/backblast-602694-1740.webp",
-        "width": 1740,
-        "bytes": 123438
-      }
-    ],
-    "placements": [
-      "AO 49632: ao photo"
-    ],
-    "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/602694.jpg",
-    "apiEventId": 602694,
-    "sourceType": "F3 Nation backblast attachment"
-  },
-  {
     "id": "API-2151138",
     "name": "backblast-2151138",
     "sourceRelativePath": "F3 Nation backblast 2151138",
@@ -1698,80 +1594,6 @@
     ],
     "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/442317.jpg",
     "apiEventId": 442317,
-    "sourceType": "F3 Nation backblast attachment"
-  },
-  {
-    "id": "API-440956",
-    "name": "backblast-440956",
-    "sourceRelativePath": "F3 Nation backblast 440956",
-    "sourceSHA256": "bf2171201bb3d678218243a1d223ce3adfe110468e346cc8f8a1890db236e083",
-    "sourceDimensions": [
-      3024,
-      4032
-    ],
-    "status": "selected for preview release",
-    "colorSpace": "sRGB",
-    "metadata": "source EXIF/GPS removed",
-    "contentEdits": "none; downsampling and format encoding only",
-    "exports": [
-      {
-        "path": "/assets/photos/backblast-440956-640.webp",
-        "width": 640,
-        "bytes": 66254
-      },
-      {
-        "path": "/assets/photos/backblast-440956-1280.webp",
-        "width": 1280,
-        "bytes": 316508
-      },
-      {
-        "path": "/assets/photos/backblast-440956-2240.webp",
-        "width": 2240,
-        "bytes": 856790
-      }
-    ],
-    "placements": [
-      "AO 49799: region photo from Bedrock"
-    ],
-    "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/440956.jpg",
-    "apiEventId": 440956,
-    "sourceType": "F3 Nation backblast attachment"
-  },
-  {
-    "id": "API-440851",
-    "name": "backblast-440851",
-    "sourceRelativePath": "F3 Nation backblast 440851",
-    "sourceSHA256": "043aacf19994c5390a5b9bcd05e3480fe5d28262f29ac0e81de565f56a0d0270",
-    "sourceDimensions": [
-      3024,
-      4032
-    ],
-    "status": "selected for preview release",
-    "colorSpace": "sRGB",
-    "metadata": "source EXIF/GPS removed",
-    "contentEdits": "none; downsampling and format encoding only",
-    "exports": [
-      {
-        "path": "/assets/photos/backblast-440851-640.webp",
-        "width": 640,
-        "bytes": 76880
-      },
-      {
-        "path": "/assets/photos/backblast-440851-1280.webp",
-        "width": 1280,
-        "bytes": 358486
-      },
-      {
-        "path": "/assets/photos/backblast-440851-2240.webp",
-        "width": 2240,
-        "bytes": 876980
-      }
-    ],
-    "placements": [
-      "AO 42790: region photo from Arrowhead"
-    ],
-    "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/440851.jpg",
-    "apiEventId": 440851,
     "sourceType": "F3 Nation backblast attachment"
   },
   {
@@ -2051,6 +1873,166 @@
     ],
     "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/601334.jpg",
     "apiEventId": 601334,
+    "sourceType": "F3 Nation backblast attachment"
+  },
+  {
+    "id": "API-442304",
+    "name": "backblast-442304",
+    "sourceRelativePath": "RocketTown · 2026-09-02",
+    "sourceSHA256": "449231c1abfabf85a9d44e8e0608c1da0d8eec37b36b4ce8a1b317404ef4fd39",
+    "sourceDimensions": [
+      4000,
+      3000
+    ],
+    "status": "selected for wide banner release",
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "exports": [
+      {
+        "path": "/assets/photos/backblast-442304-640.webp",
+        "width": 640,
+        "bytes": 36962
+      },
+      {
+        "path": "/assets/photos/backblast-442304-1920.webp",
+        "width": 1920,
+        "bytes": 263998
+      }
+    ],
+    "placements": [
+      "AO 42790: region photo from RocketTown"
+    ],
+    "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/442304.jpg",
+    "apiEventId": 442304,
+    "sourceType": "F3 Nation backblast attachment"
+  },
+  {
+    "id": "API-440953",
+    "name": "backblast-440953",
+    "sourceRelativePath": "Bedrock · 2026-10-27",
+    "sourceSHA256": "d286b40a17113718ee8df363fdfbcf794b0ba882c7acb524a3faf9912d6e6924",
+    "sourceDimensions": [
+      4032,
+      3024
+    ],
+    "status": "selected for wide banner release",
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "exports": [
+      {
+        "path": "/assets/photos/backblast-440953-640.webp",
+        "width": 640,
+        "bytes": 49770
+      },
+      {
+        "path": "/assets/photos/backblast-440953-1920.webp",
+        "width": 1920,
+        "bytes": 351964
+      }
+    ],
+    "placements": [
+      "AO 49799: region photo from Bedrock"
+    ],
+    "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/440953.jpg",
+    "apiEventId": 440953,
+    "sourceType": "F3 Nation backblast attachment"
+  },
+  {
+    "id": "API-602693",
+    "name": "backblast-602693",
+    "sourceRelativePath": "Duck Pond · 2026-11-23",
+    "sourceSHA256": "ab66d50a0d379a9866c69bcc1b772898fa6062f1cf44705074df0353f3381410",
+    "sourceDimensions": [
+      1448,
+      1086
+    ],
+    "status": "selected for wide banner release",
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "exports": [
+      {
+        "path": "/assets/photos/backblast-602693-640.webp",
+        "width": 640,
+        "bytes": 50476
+      },
+      {
+        "path": "/assets/photos/backblast-602693-1448.webp",
+        "width": 1448,
+        "bytes": 154318
+      }
+    ],
+    "placements": [
+      "AO 49632: ao photo"
+    ],
+    "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/602693.png",
+    "apiEventId": 602693,
+    "sourceType": "F3 Nation backblast attachment"
+  },
+  {
+    "id": "API-603943",
+    "name": "backblast-603943",
+    "sourceRelativePath": "The Breakfast Club · 2026-10-26",
+    "sourceSHA256": "fffa9d3b828b2c9bbd665687fbb96fee8dad6daa3bb19fd79098fb090e1f6d97",
+    "sourceDimensions": [
+      4032,
+      3024
+    ],
+    "status": "selected for wide banner release",
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "exports": [
+      {
+        "path": "/assets/photos/backblast-603943-640.webp",
+        "width": 640,
+        "bytes": 35868
+      },
+      {
+        "path": "/assets/photos/backblast-603943-1920.webp",
+        "width": 1920,
+        "bytes": 189508
+      }
+    ],
+    "placements": [
+      "AO 49779: ao photo"
+    ],
+    "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/603943.jpg",
+    "apiEventId": 603943,
+    "sourceType": "F3 Nation backblast attachment"
+  },
+  {
+    "id": "API-601336",
+    "name": "backblast-601336",
+    "sourceRelativePath": "The Ranch · 2026-11-21",
+    "sourceSHA256": "5c9722531de7ced879681606482fec129184588e49c4a84f9d963b448498c0ed",
+    "sourceDimensions": [
+      4032,
+      3024
+    ],
+    "status": "selected for wide banner release",
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "exports": [
+      {
+        "path": "/assets/photos/backblast-601336-640.webp",
+        "width": 640,
+        "bytes": 25340
+      },
+      {
+        "path": "/assets/photos/backblast-601336-1920.webp",
+        "width": 1920,
+        "bytes": 167314
+      }
+    ],
+    "placements": [
+      "AO 49308: region photo from The Ranch"
+    ],
+    "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/601336.jpg",
+    "apiEventId": 601336,
     "sourceType": "F3 Nation backblast attachment"
   }
 ]
