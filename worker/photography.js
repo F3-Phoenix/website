@@ -541,7 +541,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at The Olive Garden.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 48%",
     "maxWidth": 1120
   },
   "api-602277": {
@@ -597,7 +597,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Duck Pond.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 50%",
     "maxWidth": 1120
   },
   "api-2151138": {
@@ -611,7 +611,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Desert Paradise.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 46%",
     "maxWidth": 1120
   },
   "api-602785": {
@@ -681,7 +681,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Bedrock.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 62%",
     "maxWidth": 1120
   },
   "api-440851": {
@@ -695,7 +695,7 @@ export const photos = {
     ],
     "alt": "PAX gathered at Arrowhead.",
     "layout": "group",
-    "position": "50% 38%",
+    "position": "50% 58%",
     "maxWidth": 1120
   },
   "api-603632": {

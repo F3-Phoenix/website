@@ -359,32 +359,37 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
  .hero-graphic .sun{width:150px;top:-35px;right:-20px;opacity:.1}
  .hero-graphic:before{height:40px}.hero-graphic:after{height:30px}
 }
-/* Shared banner. At least 460px, and taller when a long title needs the original
-   spacing. The photo keeps the 460px frame's aspect and stays centered, never
-   closer than 26px to the wave. */
-.hero--photo{--hero-frame:460px;--hero-wave:14px;--hero-photo-inset:26px;--hero-photo-h:calc(var(--hero-frame) - var(--hero-photo-inset))}
-.hero-visual{top:auto;height:var(--hero-photo-h);bottom:max(var(--hero-photo-inset),calc(50% - var(--hero-photo-h) / 2));width:min(100%,calc(var(--hero-photo-h) * var(--photo-ratio,1.333)));max-width:1120px}
-.hero--photo .hero-layout{height:auto;min-height:var(--hero-frame)}
-.hero--photo .hero-copy{padding:3rem 0 4rem}
-.hero--photo .hero-visual img,.hero--trail .hero-visual img{object-fit:cover;object-position:var(--photo-position,50% 42%)}
+/* Split hero. Interior pages share one 4:3 framed photograph inside the same
+   container as the navigation. Home is a full-bleed photograph. */
+.hero--photo{background:var(--dark-deep)}
+.hero--photo:before,.hero--photo .hero-graphic .sun{display:none}
+.hero--photo .hero-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:3.5rem;align-items:center;width:min(1110px,90%);max-width:none;margin-inline:auto;box-sizing:border-box;height:auto;min-height:0;padding:4.75rem 0 5rem}
+.hero--photo .hero-copy{width:auto;max-width:none;padding:0}
+.hero--photo h1{max-width:none}
+.hero--photo .hero-visual,.hero--group .hero-visual,.hero--small-photo .hero-visual,.hero--trail .hero-visual{position:relative;inset:auto;top:auto;right:auto;bottom:auto;left:auto;width:100%;height:auto;max-width:none;max-height:none;aspect-ratio:4/3;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px #00000038;transform:none;mask-image:none;z-index:1}
+.hero--photo .hero-visual img,.hero--trail .hero-visual img{width:100%;height:100%;object-fit:cover;object-position:var(--photo-position,50% 42%)}
 .hero--photo .hero-graphic:before{height:22px}
-.hero--photo .hero-graphic:after{height:var(--hero-wave)}
-.hero-photo-credit{position:absolute;right:3%;bottom:1.15rem;z-index:2;margin:0;padding:.25rem .5rem;background:#1b2225d9;color:white;font-size:.75rem;line-height:1.4}
-@media(min-width:801px){
- .hero--group .hero-visual,.hero--small-photo .hero-visual{height:var(--hero-photo-h);aspect-ratio:auto;inset:auto 0 max(var(--hero-photo-inset),calc(50% - var(--hero-photo-h) / 2)) auto;transform:none;mask-image:linear-gradient(90deg,transparent,#000 64px)}
+.hero--photo .hero-graphic:after{height:14px}
+.hero--photo .hero-visual{grid-column:2;grid-row:1}
+.hero-photo-credit{position:static;grid-column:2;grid-row:1;align-self:end;justify-self:end;z-index:2;margin:0 .7rem .7rem 0;padding:.2rem .5rem;background:#1b2225d9;color:#fff;border-radius:4px}
+.hero--home .hero-layout{display:flex;align-items:center;min-height:clamp(420px,42vw,620px);padding:5rem 0 5.5rem}
+.hero--home .hero-copy{position:relative;z-index:2;width:min(40rem,52%)}
+.hero--home .hero-visual{position:absolute;inset:0 0 22px 0;width:100%;height:auto;aspect-ratio:auto;border-radius:0;box-shadow:none;z-index:0}
+.hero--home:before{content:'';display:block;position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#1b2225 0%,#1b2225f0 22%,#1b2225b8 42%,#1b222566 62%,#1b222500 84%)}
+@media(max-width:1040px){
+ .hero--photo .hero-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:2.5rem}
 }
-/* Phones: the strip keeps the photo's aspect. 2rem above the eyebrow and 2.5rem
-   below the buttons, the same at every phone width. */
 @media(max-width:800px){
- .hero--photo .hero-layout{height:auto;min-height:0;flex-direction:column;align-items:stretch}
- .hero--photo .hero-visual{width:100%;height:min(calc(100vw / var(--photo-ratio,1.333)),520px);aspect-ratio:auto;inset:0 0 auto auto;bottom:auto;transform:none;mask-image:none}
- .hero--photo .hero-visual img,.hero--trail .hero-visual img{object-fit:cover;object-position:var(--photo-position,50% 42%)}
- .hero--photo .hero-copy{width:100%;padding:calc(min(calc(100vw / var(--photo-ratio,1.333)),520px) + 2rem) 0 2.5rem}
- .hero--photo h1{font-size:clamp(2.8rem,7.8vw,4rem)}
+ .hero--photo .hero-layout,.hero--home .hero-layout{display:flex;flex-direction:column;align-items:stretch;gap:1.75rem;width:min(1110px,90%);min-height:0;padding:2rem 0 2.75rem}
+ .hero--photo .hero-copy,.hero--home .hero-copy{width:100%;max-width:none;order:1;padding:0}
+ .hero--photo .hero-visual,.hero--home .hero-visual,.hero--group .hero-visual,.hero--trail .hero-visual{order:2;position:relative;inset:auto;width:100%;height:auto;max-width:none;max-height:none;aspect-ratio:4/3;border-radius:14px;box-shadow:0 12px 28px #0000002e;mask-image:none}
+ .hero--home:before{display:none}
+ .hero--photo h1{font-size:clamp(2.8rem,7.8vw,4rem);max-width:none}
+ .hero--home .hero-visual{aspect-ratio:var(--photo-aspect,20/9)}
  .hero--photo:before{display:none}
- .hero-photo-credit{position:relative;right:auto;bottom:auto;margin:-1.2rem 0 1.25rem;width:fit-content}
- .hero--photo .hero-graphic:before{height:28px}
- .hero--photo .hero-graphic:after{height:18px}
+ .hero-photo-credit{position:static;order:3;grid-column:auto;margin:.35rem 0 0;width:fit-content;align-self:flex-end}
+ .hero--photo .hero-graphic:before{height:26px}
+ .hero--photo .hero-graphic:after{height:16px}
 }
 .community-photo--convergence img{aspect-ratio:auto;height:auto;object-fit:contain}
 `;
@@ -436,7 +441,7 @@ async function shell(r,inner,mapUrl=map,aoName=null,page={}) {
  ${navItem('/workouts','Find a workout','workouts')}<details><summary${activeNav==='regions'?' aria-current="page"':''}>Regions</summary><div class="drop"><a class="drop-overview" href="/regions"${activeNav==='regions'&&!r?' aria-current="page"':''}>All regions<span aria-hidden="true">→</span></a><div class="drop-regions">${menu}</div></div></details>
  ${navItem('/start-here','First visit','start')}${navItem('/connect','Connect','connect')}${navItem('/resources','Resources','resources')}
  </nav></div></header>
- <main id="main"><div class="hero${image?' hero--photo hero--'+image.layout+(image.maxWidth<1000?' hero--small-photo':''):''}"${heroStyle}${image?' data-photo-id="'+esc(photo)+'"':''}>${image?'<div class="hero-graphic" aria-hidden="true"><i class="sun"></i></div>':'<div class="art" aria-hidden="true"><i class="sun"></i><i class="ridge back"></i><i class="ridge"></i></div>'}
+ <main id="main"><div class="hero${image?' hero--photo'+(photo==='sasquatch-night'?' hero--home':'')+' hero--'+image.layout+(image.maxWidth<1000?' hero--small-photo':''):''}"${heroStyle}${image?' data-photo-id="'+esc(photo)+'"':''}>${image?'<div class="hero-graphic" aria-hidden="true"><i class="sun"></i></div>':'<div class="art" aria-hidden="true"><i class="sun"></i><i class="ridge back"></i><i class="ridge"></i></div>'}
  <div class="wrap${image?' hero-layout':''}"><div class="hero-copy"><div class="crumb">${crumb}</div><h1>${page.headingHTML||esc(name)}</h1>${page.intro?`<p class="hero-intro">${esc(page.intro)}</p>`:''}<div class="actions">${actions}</div></div>${image?`<div class="hero-visual">${photoPicture(photo,{priority:true,sizes:'(max-width: 800px) 100vw, '+heroFrame+'px'})}</div>${page.photoScope==='region'?`<p class="hero-photo-credit">Region photo · ${esc(page.photoSourceAO)} · ${esc(r.label)}</p>`:''}`:''}</div></div>
  <div class="wrap">${inner}</div></main>
  <footer><div class="wrap footer-grid"><div><a class="brand" href="/">F3 PHOENIX</a>

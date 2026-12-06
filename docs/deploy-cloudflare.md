@@ -26,11 +26,11 @@ Non-secret runtime configuration is already in `wrangler.jsonc`:
 
 | Variable | Value | Where |
 | --- | --- | --- |
-| `F3_API_CLIENT` | `f3phoenix-web` | `vars` in `wrangler.jsonc` |
+| `F3_API_CLIENT` | `f3phoenix-web` | `vars` and `previews.vars` in `wrangler.jsonc` |
 
 Do not also enter `F3_API_CLIENT` as a Workers Builds secret. A later deploy replaces dashboard variables with the file. Do not set `F3_API_CLIENT` on the Vercel project. Unset, the preview keeps sending `Client: f3phoenix-region-preview`.
 
-Turn preview builds off under Settings → Build → Branch control. The Vercel app is the preview. A Cloudflare preview build is not required for this cutover.
+Workers Builds runs `npx wrangler preview` on branches other than `main`. That command requires the `previews` block. `preview_urls` is false, so those previews are not given a workers.dev address. The Vercel app remains the review preview.
 
 `wrangler.jsonc` already sets Workers Logs and traces. Logs are sampled at 100% and traces at 1% so the cutover is visible without storing a trace for every request.
 
