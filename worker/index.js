@@ -282,8 +282,8 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
 .kicker{color:var(--accent-ink)}
 .tile,.site-q-card{border-top-color:var(--accent);border-radius:2px}
 .leader,.drop,.region-option{border-radius:2px}
-.hero--photo{position:relative;padding:0;background:var(--dark-deep);border:0;isolation:isolate}
-.hero--photo .hero-layout{position:static;display:flex;align-items:center;min-height:var(--hero-frame,460px)}
+.hero--photo{padding:0;background:var(--dark-deep);border:0;isolation:isolate}
+.hero--photo .hero-layout{position:static;display:flex;align-items:center;min-height:clamp(480px,40vw,580px)}
 .hero-copy{min-width:0}
 .hero--photo .hero-copy{position:relative;z-index:2;width:44%;padding:4.5rem 0 6rem;text-shadow:0 2px 12px #00000080}
 .hero--photo h1{font-size:clamp(3.2rem,6.8vw,5.8rem);max-width:100%;line-height:1.01;letter-spacing:-.055em;text-wrap:balance}
@@ -296,12 +296,12 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
 .hero-visual picture,.hero-visual img{display:block;width:100%;height:100%}
 .hero-visual img{object-fit:cover;object-position:100% 62%}
 .hero--dawn .hero-visual img{object-fit:cover;object-position:100% 50%}
-.hero--trail .hero-visual img{object-position:var(--photo-position,55% 52%)}
+.hero--trail .hero-visual img{object-position:100% 74%}
 .hero--photo:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--dark-deep) 0%,#1b2225e6 23%,#1b2225b8 35%,#1b222566 46%,#1b22251a 60%,transparent 76%),linear-gradient(0deg,#1b222566,transparent 30%);pointer-events:none}
 .hero-graphic{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .hero-graphic .sun{right:6%;top:-4%;width:210px;opacity:.12;transform:rotate(-12deg)}
-.hero-graphic:before{content:'';position:absolute;bottom:0;left:0;right:0;height:40px;background:var(--accent);opacity:.55;clip-path:polygon(0 52%,24% 70%,43% 15%,62% 57%,82% 28%,100% 67%,100% 100%,0 100%)}
-.hero-graphic:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:28px;background:#faf9f5;clip-path:polygon(0 59%,24% 78%,43% 24%,62% 65%,82% 34%,100% 74%,100% 100%,0 100%)}
+.hero-graphic:before{content:'';position:absolute;bottom:0;left:0;right:0;height:58px;background:var(--accent);opacity:.55;clip-path:polygon(0 52%,24% 70%,43% 15%,62% 57%,82% 28%,100% 67%,100% 100%,0 100%)}
+.hero-graphic:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:42px;background:#faf9f5;clip-path:polygon(0 59%,24% 78%,43% 24%,62% 65%,82% 34%,100% 74%,100% 100%,0 100%)}
 .editorial-photo{margin:0;background:var(--dark-deep);overflow:hidden}
 .editorial-photo picture,.editorial-photo img{display:block;width:100%;height:auto}
 .community-photo{position:relative;margin:2.75rem 0 1.5rem;padding-bottom:.8rem;isolation:isolate}
@@ -359,37 +359,27 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
  .hero-graphic .sun{width:150px;top:-35px;right:-20px;opacity:.1}
  .hero-graphic:before{height:40px}.hero-graphic:after{height:30px}
 }
-/* Split hero. Interior pages share one 4:3 framed photograph inside the same
-   container as the navigation. Home is a full-bleed photograph. */
-.hero--photo{background:var(--dark-deep)}
-.hero--photo:before,.hero--photo .hero-graphic .sun{display:none}
-.hero--photo .hero-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:3.5rem;align-items:center;width:min(1110px,90%);max-width:none;margin-inline:auto;box-sizing:border-box;height:auto;min-height:0;padding:4.75rem 0 5rem}
-.hero--photo .hero-copy{width:auto;max-width:none;padding:0}
-.hero--photo h1{max-width:none}
-.hero--photo .hero-visual,.hero--group .hero-visual,.hero--small-photo .hero-visual,.hero--trail .hero-visual{position:relative;inset:auto;top:auto;right:auto;bottom:auto;left:auto;width:100%;height:auto;max-width:none;max-height:none;aspect-ratio:4/3;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px #00000038;transform:none;mask-image:none;z-index:1}
-.hero--photo .hero-visual img,.hero--trail .hero-visual img{width:100%;height:100%;object-fit:cover;object-position:var(--photo-position,50% 42%)}
-.hero--photo .hero-graphic:before{height:22px}
-.hero--photo .hero-graphic:after{height:14px}
-.hero--photo .hero-visual{grid-column:2;grid-row:1}
-.hero-photo-credit{position:static;grid-column:2;grid-row:1;align-self:end;justify-self:end;z-index:2;margin:0 .7rem .7rem 0;padding:.2rem .5rem;background:#1b2225d9;color:#fff;border-radius:4px}
-.hero--home .hero-layout{display:flex;align-items:center;min-height:clamp(420px,42vw,620px);padding:5rem 0 5.5rem}
-.hero--home .hero-copy{position:relative;z-index:2;width:min(40rem,52%)}
-.hero--home .hero-visual{position:absolute;inset:0 0 22px 0;width:100%;height:auto;aspect-ratio:auto;border-radius:0;box-shadow:none;z-index:0}
-.hero--home:before{content:'';display:block;position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#1b2225 0%,#1b2225f0 22%,#1b2225b8 42%,#1b222566 62%,#1b222500 84%)}
-@media(max-width:1040px){
- .hero--photo .hero-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:2.5rem}
-}
+/* Restore the shared photographic banner: image flush to the outer edges,
+   feathered into the copy, with no framed-photo or homepage-only treatment. */
+.hero--photo .hero-layout{position:static;display:flex;align-items:center;min-height:clamp(340px,32vw,460px);height:auto;padding:0;gap:0}
+.hero--photo .hero-copy{position:relative;z-index:2;width:44%;max-width:none;padding:2.5rem 0 3rem}
+.hero--photo h1{font-size:clamp(3.2rem,6.8vw,5.8rem);max-width:100%;line-height:1.01;letter-spacing:-.055em}
+.hero--photo .hero-visual{position:absolute;inset:0 0 0 auto;width:auto;max-width:100%;height:100%;aspect-ratio:var(--banner-aspect,var(--photo-aspect));border-radius:0;box-shadow:none;transform:none;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 24%);z-index:-3}
+.hero--photo .hero-visual img{width:100%;height:100%;object-fit:cover;object-position:var(--banner-position,var(--photo-position,50% 50%))}
+.hero--photo:before{display:block;inset:0;z-index:-1;background:linear-gradient(90deg,var(--dark-deep) 0%,#1b2225e6 23%,#1b2225b8 35%,#1b222566 46%,#1b22251a 60%,transparent 76%),linear-gradient(0deg,#1b222533,transparent 18%)}
+.hero--photo .hero-graphic .sun{display:block}
+.hero--photo .hero-graphic:before{height:40px}
+.hero--photo .hero-graphic:after{height:28px}
+.hero-photo-credit{position:absolute;right:3%;bottom:2.2rem;z-index:2;margin:0;padding:.25rem .5rem;background:#1b2225d9;color:white;font-size:.75rem;line-height:1.4}
+/* On collapsed layouts, keep the photograph above the text without a fade. */
 @media(max-width:800px){
- .hero--photo .hero-layout,.hero--home .hero-layout{display:flex;flex-direction:column;align-items:stretch;gap:1.75rem;width:min(1110px,90%);min-height:0;padding:2rem 0 2.75rem}
- .hero--photo .hero-copy,.hero--home .hero-copy{width:100%;max-width:none;order:1;padding:0}
- .hero--photo .hero-visual,.hero--home .hero-visual,.hero--group .hero-visual,.hero--trail .hero-visual{order:2;position:relative;inset:auto;width:100%;height:auto;max-width:none;max-height:none;aspect-ratio:4/3;border-radius:14px;box-shadow:0 12px 28px #0000002e;mask-image:none}
- .hero--home:before{display:none}
- .hero--photo h1{font-size:clamp(2.8rem,7.8vw,4rem);max-width:none}
- .hero--home .hero-visual{aspect-ratio:var(--photo-aspect,20/9)}
+ .hero--photo .hero-layout{display:flex;flex-direction:column;align-items:stretch;min-height:0;height:auto;padding:0;gap:0}
+ .hero--photo .hero-visual{order:-1;position:relative;inset:auto;align-self:center;width:100vw;max-width:none;height:auto;aspect-ratio:var(--mobile-banner-aspect,3/2);border-radius:0;box-shadow:none;transform:none;mask-image:none}
+ .hero--photo .hero-visual img{object-position:var(--mobile-banner-position,var(--banner-position,var(--photo-position,50% 50%)))}
+ .hero--photo .hero-copy{width:100%;padding:2rem 0 3rem}
+ .hero--photo h1{font-size:clamp(2.8rem,7.8vw,4rem);max-width:100%}
  .hero--photo:before{display:none}
- .hero-photo-credit{position:static;order:3;grid-column:auto;margin:.35rem 0 0;width:fit-content;align-self:flex-end}
- .hero--photo .hero-graphic:before{height:26px}
- .hero--photo .hero-graphic:after{height:16px}
+ .hero-photo-credit{position:relative;right:auto;bottom:auto;align-self:flex-end;margin:0 0 2.5rem;width:fit-content}
 }
 .community-photo--convergence img{aspect-ratio:auto;height:auto;object-fit:contain}
 `;
@@ -408,8 +398,14 @@ async function shell(r,inner,mapUrl=map,aoName=null,page={}) {
  // Explicit assignments prevent repeating photos or misidentifying an AO.
  const photo=Object.hasOwn(page,'photo')?page.photo:aoName?null:r?regionPhotos[r.slug]:pagePhotos[name];
  const image=photos[photo];
- const heroStyle=image?' style="--photo-aspect:'+image.width+'/'+image.height+';--photo-ratio:'+(image.width/image.height)+';--photo-position:'+image.position+';--photo-max:'+image.maxWidth+'px"':'';
- const heroFrame=image?Math.min(1120,Math.ceil((460-26)*image.width/image.height)):720;
+ const [cropTop,cropBottom]=image?.bannerCrop || [0,1];
+ const cropHeight=cropBottom-cropTop;
+ const bannerAspect=image?(image.width/image.height)/cropHeight:1;
+ const bannerPosition=cropHeight<1?'50% '+(100*cropTop/(1-cropHeight)).toFixed(2)+'%':image?.position || '50% 50%';
+ // The mobile frame never crops more than the reviewed desktop framing or
+ // cuts the sides off a wide group photograph.
+ const mobileAspect=image?Math.max(image.width/image.height,Math.min(1.5,bannerAspect)):1.5;
+ const heroStyle=image?' style="--photo-aspect:'+image.width+'/'+image.height+';--photo-ratio:'+(image.width/image.height)+';--photo-position:'+image.position+';--photo-max:'+image.maxWidth+'px;--banner-aspect:'+bannerAspect+';--banner-position:'+bannerPosition+';--mobile-banner-aspect:'+mobileAspect+'"':'';
  const activeNav=page.nav || (r?'regions':'');
  const navItem=(href,label,key)=>`<a href="${href}"${activeNav===key?' aria-current="page"':''}>${label}</a>`;
  const menu=regions.map(x=>`<a href="${pathFor(x)}"${x===r?' aria-current="page"':''}>${x.label}</a>`).join('');
@@ -441,8 +437,8 @@ async function shell(r,inner,mapUrl=map,aoName=null,page={}) {
  ${navItem('/workouts','Find a workout','workouts')}<details><summary${activeNav==='regions'?' aria-current="page"':''}>Regions</summary><div class="drop"><a class="drop-overview" href="/regions"${activeNav==='regions'&&!r?' aria-current="page"':''}>All regions<span aria-hidden="true">→</span></a><div class="drop-regions">${menu}</div></div></details>
  ${navItem('/start-here','First visit','start')}${navItem('/connect','Connect','connect')}${navItem('/resources','Resources','resources')}
  </nav></div></header>
- <main id="main"><div class="hero${image?' hero--photo'+(photo==='sasquatch-night'?' hero--home':'')+' hero--'+image.layout+(image.maxWidth<1000?' hero--small-photo':''):''}"${heroStyle}${image?' data-photo-id="'+esc(photo)+'"':''}>${image?'<div class="hero-graphic" aria-hidden="true"><i class="sun"></i></div>':'<div class="art" aria-hidden="true"><i class="sun"></i><i class="ridge back"></i><i class="ridge"></i></div>'}
- <div class="wrap${image?' hero-layout':''}"><div class="hero-copy"><div class="crumb">${crumb}</div><h1>${page.headingHTML||esc(name)}</h1>${page.intro?`<p class="hero-intro">${esc(page.intro)}</p>`:''}<div class="actions">${actions}</div></div>${image?`<div class="hero-visual">${photoPicture(photo,{priority:true,sizes:'(max-width: 800px) 100vw, '+heroFrame+'px'})}</div>${page.photoScope==='region'?`<p class="hero-photo-credit">Region photo · ${esc(page.photoSourceAO)} · ${esc(r.label)}</p>`:''}`:''}</div></div>
+ <main id="main"><div class="hero${image?' hero--photo hero--'+image.layout+(image.maxWidth<1000?' hero--small-photo':''):''}"${heroStyle}${image?' data-photo-id="'+esc(photo)+'"':''}>${image?'<div class="hero-graphic" aria-hidden="true"><i class="sun"></i></div>':'<div class="art" aria-hidden="true"><i class="sun"></i><i class="ridge back"></i><i class="ridge"></i></div>'}
+ <div class="wrap${image?' hero-layout':''}"><div class="hero-copy"><div class="crumb">${crumb}</div><h1>${page.headingHTML||esc(name)}</h1>${page.intro?`<p class="hero-intro">${esc(page.intro)}</p>`:''}<div class="actions">${actions}</div></div>${image?`<div class="hero-visual">${photoPicture(photo,{priority:true,sizes:'(max-width: 800px) 100vw, (max-width: 1440px) 76vw, 1120px'})}</div>${page.photoScope==='region'?`<p class="hero-photo-credit">Region photo · ${esc(page.photoSourceAO)} · ${esc(r.label)}</p>`:''}`:''}</div></div>
  <div class="wrap">${inner}</div></main>
  <footer><div class="wrap footer-grid"><div><a class="brand" href="/">F3 PHOENIX</a>
  <a href="mailto:f3phoenixaz@gmail.com">f3phoenixaz@gmail.com</a></div>
