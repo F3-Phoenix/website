@@ -8,6 +8,7 @@
   // This Worker does not import Node built-ins; the F3 client name is read from env.
   "compatibility_date": "2026-12-06",
   "workers_dev": true,
+  "preview_urls": false,
   "observability": {
     "enabled": true,
     "logs": {
