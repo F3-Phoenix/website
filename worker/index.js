@@ -348,22 +348,26 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
  .hero-graphic .sun{width:150px;top:-35px;right:-20px;opacity:.1}
  .hero-graphic:before{height:40px}.hero-graphic:after{height:30px}
 }
-/* Bound smaller originals to a sharp 2x display size. */
+/* Shared banner frame; crop each photograph around its focal point. */
 .hero-visual{width:min(64vw,var(--photo-max,1120px))}
+.hero--photo .hero-layout{height:580px;min-height:580px}
+.hero--photo .hero-copy{padding:3rem 0 4rem}
 .hero--photo .hero-visual img{object-position:var(--photo-position,50% 38%)}
 .hero-photo-credit{position:absolute;right:3%;bottom:2.8rem;z-index:2;margin:0;padding:.25rem .5rem;background:#1b2225d9;color:white;font-size:.75rem;line-height:1.4}
 @media(min-width:801px){
- .hero--group .hero-visual,.hero--small-photo .hero-visual{height:auto;aspect-ratio:var(--photo-aspect);inset:50% 0 auto auto;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent,black 8%),linear-gradient(180deg,transparent,black 4%,black 96%,transparent);mask-composite:intersect}
+ .hero--group .hero-visual,.hero--small-photo .hero-visual{height:100%;aspect-ratio:auto;inset:0 0 0 auto;transform:none;mask-image:linear-gradient(90deg,transparent,black 8%)}
 }
-/* Collapsed banners show the whole photo above the copy without a fade. */
+/* Collapsed banners retain a fixed photo frame without a fade. */
 @media(max-width:800px){
- .hero--photo .hero-layout{min-height:0;flex-direction:column;align-items:stretch}
- .hero--photo .hero-visual{width:min(100vw,var(--photo-max,1120px));height:auto;aspect-ratio:var(--photo-aspect);inset:0 0 auto auto;transform:none;mask-image:none}
- .hero--photo .hero-visual img{object-fit:contain;object-position:center}
- .hero--photo .hero-copy{width:100%;padding:calc(min(100vw,var(--photo-max,1120px)) / var(--photo-ratio) + 1.5rem) 0 3.5rem}
+ .hero--photo .hero-layout{height:640px;min-height:640px;flex-direction:column;align-items:stretch}
+ .hero--photo .hero-visual{width:100%;height:260px;aspect-ratio:auto;inset:0 0 auto auto;transform:none;mask-image:none}
+ .hero--photo .hero-visual img{object-fit:cover;object-position:var(--photo-position,50% 38%)}
+ .hero--photo .hero-copy{width:100%;padding:284px 0 2rem}
+ .hero--photo h1{font-size:clamp(2.8rem,7.8vw,4rem)}
  .hero--photo:before{display:none}
  .hero-photo-credit{position:relative;right:auto;bottom:auto;margin:-2rem 0 3rem;width:fit-content}
 }
+.community-photo--convergence img{aspect-ratio:auto;height:auto;object-fit:contain}
 `;
 async function shell(r,inner,mapUrl=map,aoName=null,page={}) {
  const brandLogo='/assets/f3-phoenix-white.png';
@@ -600,11 +604,11 @@ async function directory(home=false) {
  <iframe class="video" src="https://www.youtube.com/embed/SxP0wch90Pc" title="F3 Nation: There are forces that want you to fail, together we won't let them win." loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
  <div><blockquote class="credo">Leave no man behind, but leave no man where you find him.</blockquote>
  <p>We welcome men of all fitness levels and all physical abilities to our workouts. We have no requirement for membership other than you show up on time to the location and follow what the workout leader has planned. We will not leave any man behind!</p></div></section>
- <div class="community-photo">${photoFigure('community-court',{sizes:'(max-width: 1233px) 90vw, 1110px'})}</div>
+ <div class="community-photo community-photo--convergence">${photoFigure('convergence',{sizes:'(max-width: 1233px) 90vw, 1110px'})}</div>
  <section class="section"><div class="directory"><a class="tile" href="/start-here"><b>New to F3?</b><p>What to bring and what to expect at your first workout.</p><span>Plan your first workout</span></a>
  <a class="tile" href="/visiting"><b>Visiting Phoenix?</b><p>Find a local beatdown and connect with the PAX while you’re in town.</p><span>Plan your visit</span></a>
  <a class="tile" href="/resources"><b>PAX resources</b><p>Prepare for your Q, explore the Exicon, and find leadership resources.</p><span>Resources for PAX</span></a></div></section>`,
- map,null,{title:'F3 Phoenix Regions',photo:'sunrise',actions:'<a class="btn" href="/workouts">Find a workout</a><a class="button-text" href="#what-is-f3">What is F3?</a>'});
+ map,null,{title:'F3 Phoenix Regions',photo:'spartan-action',actions:'<a class="btn" href="/workouts">Find a workout</a><a class="button-text" href="#what-is-f3">What is F3?</a>'});
 }
 // F3 Nation publishes map pins and their region lookup as separate datasets.
 let markerCache;
@@ -900,7 +904,7 @@ function fontPreview() {
 const pages={
  '/start-here':{
   title:'Start here',
-  photo:'dawn',
+  photo:'arena-welcome',
   intro:'What to bring and what to expect at your first F3 workout.',
   actions:'<a class="btn" href="/workouts">Choose a workout</a><a class="button-text" href="#expect">What to expect</a>',
   body:`<section class="section" id="expect"><div class="two-up"><div class="reading"><h2>Before your first workout</h2>

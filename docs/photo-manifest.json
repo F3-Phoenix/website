@@ -1,44 +1,5 @@
 [
   {
-    "id": "F3P-192",
-    "name": "sunrise-beatdown",
-    "sourceRelativePath": "Unsorted/IMG_0727.jpeg",
-    "sourceSHA256": "2b2551258708a3c31b49117cbe8558149d72cf8dd3c1997e126a00a6706c5261",
-    "sourceDimensions": [
-      4032,
-      3024
-    ],
-    "status": "selected for preview release",
-    "colorSpace": "sRGB",
-    "metadata": "source EXIF/GPS removed",
-    "contentEdits": "none; downsampling and format encoding only",
-    "exports": [
-      {
-        "path": "/assets/photos/sunrise-beatdown-640.webp",
-        "width": 640,
-        "bytes": 55118
-      },
-      {
-        "path": "/assets/photos/sunrise-beatdown-1280.webp",
-        "width": 1280,
-        "bytes": 220876
-      },
-      {
-        "path": "/assets/photos/sunrise-beatdown-1920.webp",
-        "width": 1920,
-        "bytes": 447628
-      },
-      {
-        "path": "/assets/photos/sunrise-beatdown-2560.webp",
-        "width": 2560,
-        "bytes": 680986
-      }
-    ],
-    "placements": [
-      "Page: F3 Phoenix Regions"
-    ]
-  },
-  {
     "id": "F3P-147",
     "name": "phoenix-convergence",
     "sourceRelativePath": "Unsorted/Convergence at the Ranch.JPG",
@@ -64,46 +25,7 @@
       }
     ],
     "placements": [
-      "AO 32258: ao photo"
-    ]
-  },
-  {
-    "id": "F3P-255",
-    "name": "pax-at-dawn",
-    "sourceRelativePath": "Unsorted/IMG_3011.jpg",
-    "sourceSHA256": "8ebd83271d9de99cd905c5981c71b29a5cef85fb4a7a5a52b7d0f1faff458558",
-    "sourceDimensions": [
-      3413,
-      1919
-    ],
-    "status": "selected for preview release",
-    "colorSpace": "sRGB",
-    "metadata": "source EXIF/GPS removed",
-    "contentEdits": "none; downsampling and format encoding only",
-    "exports": [
-      {
-        "path": "/assets/photos/pax-at-dawn-640.webp",
-        "width": 640,
-        "bytes": 30136
-      },
-      {
-        "path": "/assets/photos/pax-at-dawn-1280.webp",
-        "width": 1280,
-        "bytes": 102386
-      },
-      {
-        "path": "/assets/photos/pax-at-dawn-1920.webp",
-        "width": 1920,
-        "bytes": 238508
-      },
-      {
-        "path": "/assets/photos/pax-at-dawn-2560.webp",
-        "width": 2560,
-        "bytes": 441824
-      }
-    ],
-    "placements": [
-      "Page: Start here"
+      "Supporting photo: /"
     ]
   },
   {
@@ -146,45 +68,6 @@
     ]
   },
   {
-    "id": "F3P-383",
-    "name": "coffeeteria",
-    "sourceRelativePath": "Unsorted/The Mark Header Image.jpg",
-    "sourceSHA256": "b53f0f813a09ffe7a5e196d4fde63015411c5de422fd1c15d7bfba11a75da8ef",
-    "sourceDimensions": [
-      4032,
-      3024
-    ],
-    "status": "selected for preview release",
-    "colorSpace": "sRGB",
-    "metadata": "source EXIF/GPS removed",
-    "contentEdits": "none; downsampling and format encoding only",
-    "exports": [
-      {
-        "path": "/assets/photos/coffeeteria-640.webp",
-        "width": 640,
-        "bytes": 38178
-      },
-      {
-        "path": "/assets/photos/coffeeteria-1120.webp",
-        "width": 1120,
-        "bytes": 93060
-      },
-      {
-        "path": "/assets/photos/coffeeteria-1600.webp",
-        "width": 1600,
-        "bytes": 163740
-      },
-      {
-        "path": "/assets/photos/coffeeteria-2240.webp",
-        "width": 2240,
-        "bytes": 324704
-      }
-    ],
-    "placements": [
-      "AO 51056: region photo from The Mark"
-    ]
-  },
-  {
     "id": "F3P-328",
     "name": "pax-and-gifts",
     "sourceRelativePath": "Unsorted/IMG_4480.jpg",
@@ -216,40 +99,6 @@
     ],
     "placements": [
       "Supporting photo: /community"
-    ]
-  },
-  {
-    "id": "F3P-155",
-    "name": "community-court",
-    "sourceRelativePath": "Unsorted/F08PFL908AU.jpg",
-    "sourceSHA256": "7113eef767c7aadcf858576b67f0d3f0a2ee89ae231c4d23e11c75088e54f76b",
-    "sourceDimensions": [
-      4032,
-      3024
-    ],
-    "status": "selected for preview release",
-    "colorSpace": "sRGB",
-    "metadata": "source EXIF/GPS removed",
-    "contentEdits": "none; downsampling and format encoding only",
-    "exports": [
-      {
-        "path": "/assets/photos/community-court-640.webp",
-        "width": 640,
-        "bytes": 57972
-      },
-      {
-        "path": "/assets/photos/community-court-1280.webp",
-        "width": 1280,
-        "bytes": 178770
-      },
-      {
-        "path": "/assets/photos/community-court-2240.webp",
-        "width": 2240,
-        "bytes": 398528
-      }
-    ],
-    "placements": [
-      "Supporting photo: /"
     ]
   },
   {
@@ -318,40 +167,6 @@
     ],
     "placements": [
       "Page: Find a workout"
-    ]
-  },
-  {
-    "id": "F3P-380",
-    "name": "family-training",
-    "sourceRelativePath": "Unsorted/Spider Man Training 10-18-25.JPG",
-    "sourceSHA256": "bdf0cce73c254adfc8c58f4c31cb9b3fb669c9fff6d8eac116cc0416bb660086",
-    "sourceDimensions": [
-      3088,
-      2320
-    ],
-    "status": "selected for preview release",
-    "colorSpace": "sRGB",
-    "metadata": "source EXIF/GPS removed",
-    "contentEdits": "none; downsampling and format encoding only",
-    "exports": [
-      {
-        "path": "/assets/photos/family-training-640.webp",
-        "width": 640,
-        "bytes": 38434
-      },
-      {
-        "path": "/assets/photos/family-training-1280.webp",
-        "width": 1280,
-        "bytes": 90120
-      },
-      {
-        "path": "/assets/photos/family-training-2240.webp",
-        "width": 2240,
-        "bytes": 233514
-      }
-    ],
-    "placements": [
-      "Page: Connect"
     ]
   },
   {
@@ -1957,6 +1772,276 @@
     ],
     "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/440851.jpg",
     "apiEventId": 440851,
+    "sourceType": "F3 Nation backblast attachment"
+  },
+  {
+    "id": "API-603632",
+    "name": "backblast-603632",
+    "sourceRelativePath": "F3 Nation backblast 603632",
+    "sourceSHA256": "5435e27301cf26bad6dc4ef07a38b42b09bbb76779e4ff9f8070fa9febce3bb4",
+    "sourceDimensions": [
+      2240,
+      1680
+    ],
+    "status": "selected for preview release",
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "exports": [
+      {
+        "path": "/assets/photos/backblast-603632-640.webp",
+        "width": 640,
+        "bytes": 51364
+      },
+      {
+        "path": "/assets/photos/backblast-603632-1280.webp",
+        "width": 1280,
+        "bytes": 200752
+      },
+      {
+        "path": "/assets/photos/backblast-603632-2240.webp",
+        "width": 2240,
+        "bytes": 589336
+      }
+    ],
+    "placements": [
+      "Region: crown-valley"
+    ],
+    "originalSourceDimensions": [
+      5712,
+      4284
+    ],
+    "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/603632.jpg",
+    "apiEventId": 603632,
+    "sourceType": "F3 Nation backblast attachment"
+  },
+  {
+    "id": "API-830105",
+    "name": "backblast-830105",
+    "sourceRelativePath": "F3 Nation backblast 830105",
+    "sourceSHA256": "84f5fdc002b52ebe6bd3b54a395f89b9c2a554b3c5fee6c52146b1db6dace161",
+    "sourceDimensions": [
+      2240,
+      1680
+    ],
+    "status": "selected for preview release",
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "exports": [
+      {
+        "path": "/assets/photos/backblast-830105-640.webp",
+        "width": 640,
+        "bytes": 38766
+      },
+      {
+        "path": "/assets/photos/backblast-830105-1280.webp",
+        "width": 1280,
+        "bytes": 104038
+      },
+      {
+        "path": "/assets/photos/backblast-830105-2240.webp",
+        "width": 2240,
+        "bytes": 254254
+      }
+    ],
+    "placements": [
+      "AO 51056: ao photo"
+    ],
+    "originalSourceDimensions": [
+      4032,
+      3024
+    ],
+    "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/830105.jpg",
+    "apiEventId": 830105,
+    "sourceType": "F3 Nation backblast attachment"
+  },
+  {
+    "id": "API-603944",
+    "name": "backblast-603944",
+    "sourceRelativePath": "F3 Nation backblast 603944",
+    "sourceSHA256": "1c4f7d9996ac3c2a6d2a5a6d5cf142ac214691b50af38d7f284b1a908adaeffe",
+    "sourceDimensions": [
+      2240,
+      1680
+    ],
+    "status": "selected for preview release",
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "exports": [
+      {
+        "path": "/assets/photos/backblast-603944-640.webp",
+        "width": 640,
+        "bytes": 47714
+      },
+      {
+        "path": "/assets/photos/backblast-603944-1280.webp",
+        "width": 1280,
+        "bytes": 154274
+      },
+      {
+        "path": "/assets/photos/backblast-603944-2240.webp",
+        "width": 2240,
+        "bytes": 426940
+      }
+    ],
+    "placements": [
+      "AO 50333: region photo from The Breakfast Club"
+    ],
+    "originalSourceDimensions": [
+      4032,
+      3024
+    ],
+    "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/603944.jpg",
+    "apiEventId": 603944,
+    "sourceType": "F3 Nation backblast attachment"
+  },
+  {
+    "id": "API-442200",
+    "name": "backblast-442200",
+    "sourceRelativePath": "F3 Nation backblast 442200",
+    "sourceSHA256": "a1112b9579fe4ae4d2bc1f74b5360076c40214923ebb688517d66578caf00dd9",
+    "sourceDimensions": [
+      2240,
+      1680
+    ],
+    "status": "selected for preview release",
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "exports": [
+      {
+        "path": "/assets/photos/backblast-442200-640.webp",
+        "width": 640,
+        "bytes": 46596
+      },
+      {
+        "path": "/assets/photos/backblast-442200-1280.webp",
+        "width": 1280,
+        "bytes": 145776
+      },
+      {
+        "path": "/assets/photos/backblast-442200-2240.webp",
+        "width": 2240,
+        "bytes": 367454
+      }
+    ],
+    "placements": [
+      "Page: Connect"
+    ],
+    "originalSourceDimensions": [
+      4000,
+      3000
+    ],
+    "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/442200.jpg",
+    "apiEventId": 442200,
+    "sourceType": "F3 Nation backblast attachment"
+  },
+  {
+    "id": "F3P-115",
+    "name": "arena-welcome",
+    "sourceRelativePath": "The Forge - The Arena/-8252080501730581203.jpg",
+    "sourceSHA256": "36a4cee6a701a6c0920e6773d5cd2b77ca432bee211a191a01200784778aaefa",
+    "sourceDimensions": [
+      1600,
+      1200
+    ],
+    "status": "selected for preview release",
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "exports": [
+      {
+        "path": "/assets/photos/arena-welcome-640.webp",
+        "width": 640,
+        "bytes": 39990
+      },
+      {
+        "path": "/assets/photos/arena-welcome-1280.webp",
+        "width": 1280,
+        "bytes": 114840
+      },
+      {
+        "path": "/assets/photos/arena-welcome-1600.webp",
+        "width": 1600,
+        "bytes": 154292
+      }
+    ],
+    "placements": [
+      "Page: Start here"
+    ]
+  },
+  {
+    "id": "F3P-060",
+    "name": "spartan-action",
+    "sourceRelativePath": "Spartan/5-15-24 Cinful Cindy.heic",
+    "sourceSHA256": "c2dcd7b97749c888f74d7ce052e237028fd6d61fd7739996a32f608208899b2b",
+    "sourceDimensions": [
+      2298,
+      1723
+    ],
+    "status": "selected for preview release",
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "exports": [
+      {
+        "path": "/assets/photos/spartan-action-640.webp",
+        "width": 640,
+        "bytes": 40598
+      },
+      {
+        "path": "/assets/photos/spartan-action-1280.webp",
+        "width": 1280,
+        "bytes": 103720
+      },
+      {
+        "path": "/assets/photos/spartan-action-2240.webp",
+        "width": 2240,
+        "bytes": 276112
+      }
+    ],
+    "placements": [
+      "Page: F3 Phoenix Regions"
+    ],
+    "sourceFormatConversion": "HEIC decoded to a full-resolution JPEG before web export"
+  },
+  {
+    "id": "API-601334",
+    "name": "ranch-pax",
+    "sourceRelativePath": "F3 Nation backblast 601334",
+    "sourceSHA256": "5a9129a4337a1bb3053c03b84a31e459a52d5a503925951591cc80ffd72a93dd",
+    "sourceDimensions": [
+      4032,
+      3024
+    ],
+    "status": "selected for preview release",
+    "colorSpace": "sRGB",
+    "metadata": "source EXIF/GPS removed",
+    "contentEdits": "none; downsampling and format encoding only",
+    "exports": [
+      {
+        "path": "/assets/photos/ranch-pax-640.webp",
+        "width": 640,
+        "bytes": 41696
+      },
+      {
+        "path": "/assets/photos/ranch-pax-1280.webp",
+        "width": 1280,
+        "bytes": 116490
+      },
+      {
+        "path": "/assets/photos/ranch-pax-2240.webp",
+        "width": 2240,
+        "bytes": 255774
+      }
+    ],
+    "placements": [
+      "AO 32258: ao photo"
+    ],
+    "sourceURL": "https://storage.googleapis.com/f3-public-images/event_instance_images/601334.jpg",
+    "apiEventId": 601334,
     "sourceType": "F3 Nation backblast attachment"
   }
 ]

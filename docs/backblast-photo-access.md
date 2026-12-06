@@ -1,6 +1,6 @@
 # F3 Nation backblast photo access
 
-Live read-only test: December 5, 2026. Scope: Phoenix region 42465 and Vanguard region 42466. Crown Valley was not queried.
+Live read-only test: December 5, 2026. Initial scope: Phoenix region 42465 and Vanguard region 42466. A subsequent read-only public-event photo review also covered Crown Valley for its requested region and Offroad banners. Public-event attachments were accessible without Crown Valley administrator rights; no records were changed.
 
 The regional API key authenticated successfully. Between September 5 and December 5, Phoenix returned 403 event instances and 217 public-event photo attachments; Vanguard returned 134 instances and 92 attachments. Attachment counts are not counts of unique or approved photographs.
 
