@@ -118,6 +118,32 @@ const termHelpScript=String.raw`
  window.addEventListener('resize',position);
  window.addEventListener('scroll',position,true);
 })();`;
+const faqNavigationScript=String.raw`
+(() => {
+ function revealFAQ() {
+  let id;
+  try { id=decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+  const answer=document.getElementById(id);
+  if(!answer?.matches('details.faq-item')) return;
+  answer.open=true;
+  requestAnimationFrame(()=>{
+   answer.scrollIntoView({block:'start'});
+   answer.querySelector('summary')?.focus({preventScroll:true});
+  });
+ }
+ window.addEventListener('hashchange',revealFAQ);
+ window.addEventListener('pageshow',revealFAQ);
+ document.addEventListener('click',event=>{
+  if(event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link=event.target.closest?.('a[href]');
+  if(!link || link.hasAttribute('download') || (link.target && link.target!=='_self')) return;
+  const url=new URL(link.href,window.location.href);
+  // Clicking the same fragment again does not fire hashchange.
+  if(url.origin===window.location.origin && url.pathname===window.location.pathname &&
+     url.search===window.location.search && url.hash===window.location.hash) revealFAQ();
+ });
+ revealFAQ();
+})();`;
 function https(value) {
   try { const url = new URL(value); return url.protocol === 'https:' ? esc(url.href) : ''; } catch { return ''; }
 }
@@ -246,7 +272,7 @@ h3{font-size:1.25rem;line-height:1.3}
 .workout-note p{margin-top:0}
 .card-schedule .schedule-detail{display:block;font-size:.9rem;color:#52615a}
 .form-tools{display:flex;justify-content:flex-end;margin-bottom:1rem}
-.faq-item{border-top:1px solid #d3d9d2}
+.faq-item{border-top:1px solid #d3d9d2;scroll-margin-top:1.5rem}
 .faq-item:first-of-type{margin-top:1.25rem}
 .faq-item summary{padding:1rem 0;font-weight:650}
 .faq-item p{margin:0 0 1rem}
@@ -446,7 +472,7 @@ async function shell(r,inner,mapUrl=map,aoName=null,page={}) {
  <a href="mailto:f3phoenixaz@gmail.com">f3phoenixaz@gmail.com</a></div>
  <div><strong>Get connected</strong><a href="/connect/new">FNG Form</a><a href="/connect/slack">Request Slack access</a><a href="/visiting">Visiting Phoenix</a></div>
  <div><strong>Regions and resources</strong><a href="/regions">Explore the five regions</a><a href="/community">Fellowship &amp; Faith</a><a href="/resources/q-101">Lead a workout</a></div>
- <div><strong>Social links</strong><a href="https://www.facebook.com/f3phoenixaz">Facebook</a><a href="https://www.instagram.com/f3phoenixaz">Instagram</a><a href="https://x.com/f3phoenixaz">X</a><a href="https://f3nation.com/">F3 Nation</a></div></div></footer><script>${termHelpScript}</script></body></html>`;
+ <div><strong>Social links</strong><a href="https://www.facebook.com/f3phoenixaz">Facebook</a><a href="https://www.instagram.com/f3phoenixaz">Instagram</a><a href="https://x.com/f3phoenixaz">X</a><a href="https://f3nation.com/">F3 Nation</a></div></div></footer><script>${termHelpScript}\n${faqNavigationScript}</script></body></html>`;
 }
 function avatar(p) {
  const url = https(p.avatarUrl);
@@ -967,9 +993,10 @@ const pages={
   <p>Wear weather-appropriate workout clothes and good shoes. Bring water. Gloves can help with exercises on rough surfaces. Arrive a few minutes early and introduce yourself as a first-timer.</p>
   <p>Questions before you come? <a href="/regions">Choose a region</a> and contact its ${term('SLT')}, or <a href="mailto:f3phoenixaz@gmail.com">email F3 Phoenix</a>.</p>
   <p><a href="https://f3nation.com/disclaimer-notice">Read the F3 disclaimer</a></p></div>
-  <div class="reading"><h2>During the workout</h2>
-  <p>A fellow participant leads the workout. Exercises change from day to day. Modify movements and repetitions as needed, and let the leader know if you need help.</p>
-  <p>You may hear “${term('FNG')},” meaning Friendly New Guy. At the end, the group gathers for a ${term('COT','Circle of Trust')} and gives you an F3 nickname.</p>
+  <div class="reading" id="faq-workout-type"><h2>During the workout</h2>
+  <p>It depends on the ${term('AO')} and the day’s ${term('Q')}. Bootcamp beatdowns commonly combine bodyweight exercises with running or movement between exercises. Other AOs focus on running, ${term('rucking')}, or sports. Check the <a href="/workouts">map</a> for the workout type and the AO’s notes for what to expect or bring.</p>
+  <p>Bootcamp beatdowns typically begin with a warmup to get you moving before the main workout. The ${term('Q')} explains the exercises and leads the group. Modify movements and repetitions as needed, and let the Q know if you need help.</p>
+  <p>Every beatdown ends with a ${term('COT','Circle of Trust')}, a closing gathering for announcements, encouragement, and reflection. If you’re an ${term('FNG')}, the PAX will give you an F3 nickname.</p>
   <p>Stick around for coffee or conversation afterward if you can. We call it coffeeteria.</p></div></div></section>
   <section class="section" id="faq" aria-labelledby="faq-heading"><h2 id="faq-heading">Frequently asked questions</h2>
   <details class="faq-item" id="faq-fitness"><summary>Do I need to be in shape? Will I get left behind?</summary>
@@ -979,8 +1006,6 @@ const pages={
   <p>Yes. F3 beatdowns are free, with no workout fees or membership dues. Free of charge is one of our five core principles.</p></details>
   <details class="faq-item" id="faq-signup"><summary>Do I have to sign up before I come?</summary>
   <p>No. Find an ${term('AO')} on the map and show up a few minutes early. Introduce yourself as an ${term('FNG')} so the ${term('PAX')} can welcome you and explain what’s ahead. Complete the <a href="/connect/new">FNG Form</a> after your first beatdown, once you have your F3 name.</p></details>
-  <details class="faq-item" id="faq-workout-type"><summary>What kind of workout should I expect?</summary>
-  <p>It depends on the ${term('AO')} and the day’s ${term('Q')}. Bootcamp beatdowns commonly combine bodyweight exercises with running or movement between exercises. Other AOs focus on running, ${term('rucking')}, or sports. Check the <a href="/workouts">map</a> for the workout type and the AO’s notes for what to expect or bring.</p></details>
   <details class="faq-item" id="faq-q"><summary>Who leads the workouts?</summary>
   <p>The ${term('PAX')} take turns leading. The man leading that day’s beatdown is the ${term('Q')}. He plans the workout, explains the exercises, and leads the PAX through it. Peer led is one of our five core principles.</p></details>
   <details class="faq-item" id="faq-faith"><summary>Do I have to be religious or belong to a church?</summary>
@@ -1023,7 +1048,7 @@ const pages={
   crumb:'<a href="/connect">Connect</a>',
   intro:'Information for F3 members visiting the Phoenix area.',
   actions:'<a class="btn" href="/workouts">Find a local workout</a><a class="button-text" href="/connect/slack">Request Slack access</a>',
-  body:`<section class="section"><div class="two-up"><div class="reading"><h2>Find a workout near your stay</h2><p>The metro spans five F3 regions. Use the F3 Nation map to find a workout near where you’re staying. Select a location for its schedule and meeting details.</p>
+  body:`<section class="section"><div class="two-up"><div class="reading"><h2>Find a workout near your stay</h2><p>The metro spans five F3 regions. Use the <a href="/workouts">F3 Nation map</a> to find a workout near where you’re staying. Select a location for its schedule and meeting details.</p>
   <p>Check the current schedule and instructions before heading out. Reach out to the regional ${term('SLT')} if you need help confirming a workout.</p></div>
   <div class="reading"><h2>Want to ${term('Q')} while you’re here?</h2><p>Open the ${term('AO')} page to see its ${term('Site Q')}. Contact the regional SLT or request Slack access to connect and arrange your visit.</p><p><a href="/regions">Meet the regional SLT</a></p></div></div></section>`
  },
