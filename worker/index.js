@@ -364,8 +364,8 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
 .hero--photo .hero-layout{position:static;display:flex;align-items:center;min-height:clamp(340px,32vw,460px);height:auto;padding:0;gap:0}
 .hero--photo .hero-copy{position:relative;z-index:2;width:44%;max-width:none;padding:2.5rem 0 3rem}
 .hero--photo h1{font-size:clamp(3.2rem,6.8vw,5.8rem);max-width:100%;line-height:1.01;letter-spacing:-.055em}
-.hero--photo .hero-visual{position:absolute;inset:0 0 0 auto;width:auto;max-width:100%;height:100%;aspect-ratio:var(--banner-aspect,var(--photo-aspect));border-radius:0;box-shadow:none;transform:none;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 24%);z-index:-3}
-.hero--photo .hero-visual img{width:100%;height:100%;object-fit:cover;object-position:var(--banner-position,var(--photo-position,50% 50%))}
+.hero--photo .hero-visual{position:absolute;inset:0 0 0 auto;width:var(--desktop-photo-width,auto);max-width:100%;height:100%;aspect-ratio:var(--banner-aspect,var(--photo-aspect));border-radius:0;box-shadow:none;transform:none;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 24%);z-index:-3}
+.hero--photo .hero-visual img{width:100%;height:100%;object-fit:cover;object-position:var(--desktop-photo-position,var(--banner-position,var(--photo-position,50% 50%)))}
 .hero--photo:before{display:block;inset:0;z-index:-1;background:linear-gradient(90deg,var(--dark-deep) 0%,#1b2225e6 23%,#1b2225b8 35%,#1b222566 46%,#1b22251a 60%,transparent 76%),linear-gradient(0deg,#1b222533,transparent 18%)}
 .hero--photo .hero-graphic .sun{display:block}
 .hero--photo .hero-graphic:before{height:40px}
@@ -405,7 +405,9 @@ async function shell(r,inner,mapUrl=map,aoName=null,page={}) {
  // The mobile frame never crops more than the reviewed desktop framing or
  // cuts the sides off a wide group photograph.
  const mobileAspect=image?Math.max(image.width/image.height,Math.min(1.5,bannerAspect)):1.5;
- const heroStyle=image?' style="--photo-aspect:'+image.width+'/'+image.height+';--photo-ratio:'+(image.width/image.height)+';--photo-position:'+image.position+';--photo-max:'+image.maxWidth+'px;--banner-aspect:'+bannerAspect+';--banner-position:'+bannerPosition+';--mobile-banner-aspect:'+mobileAspect+'"':'';
+ const desktopWidth=image?.desktopWidth?'min('+image.desktopWidth+'vw,'+(image.desktopMax||1120)+'px)':'auto';
+ const desktopPosition=image?.desktopFocus!=null?'50% '+image.desktopFocus+'%':bannerPosition;
+ const heroStyle=image?' style="--photo-aspect:'+image.width+'/'+image.height+';--photo-ratio:'+(image.width/image.height)+';--photo-position:'+image.position+';--photo-max:'+image.maxWidth+'px;--banner-aspect:'+bannerAspect+';--banner-position:'+bannerPosition+';--mobile-banner-aspect:'+mobileAspect+';--desktop-photo-width:'+desktopWidth+';--desktop-photo-position:'+desktopPosition+'"':'';
  const activeNav=page.nav || (r?'regions':'');
  const navItem=(href,label,key)=>`<a href="${href}"${activeNav===key?' aria-current="page"':''}>${label}</a>`;
  const menu=regions.map(x=>`<a href="${pathFor(x)}"${x===r?' aria-current="page"':''}>${x.label}</a>`).join('');

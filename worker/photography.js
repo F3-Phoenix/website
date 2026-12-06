@@ -98,7 +98,9 @@ export const photos = {
     "bannerCrop": [
       0.15,
       1
-    ]
+    ],
+    "desktopWidth": 70,
+    "desktopFocus": 70.4
   },
   "trail-runners": {
     "file": "trail-runners",
@@ -148,7 +150,9 @@ export const photos = {
     "alt": "PAX raising their fists together at First Tree.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "desktopWidth": 64,
+    "desktopFocus": 20
   },
   "union-coupons": {
     "file": "union-coupons",
@@ -166,7 +170,9 @@ export const photos = {
     "bannerCrop": [
       0.02,
       0.92
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 31.4
   },
   "desert-horizon": {
     "file": "desert-horizon",
@@ -180,7 +186,9 @@ export const photos = {
     "alt": "A desert trail beneath a textured sunrise sky.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "desktopWidth": 70,
+    "desktopFocus": 50
   },
   "crossing-tree": {
     "file": "crossing-tree",
@@ -212,7 +220,9 @@ export const photos = {
     "alt": "PAX gathered with The Mark flag.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "arena-pax": {
     "file": "arena-pax",
@@ -230,7 +240,9 @@ export const photos = {
     "bannerCrop": [
       0.15,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "dog-house-dawn": {
     "file": "dog-house-dawn",
@@ -248,7 +260,9 @@ export const photos = {
     "bannerCrop": [
       0.15,
       0.94
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "first-tree-night": {
     "file": "first-tree-night",
@@ -262,7 +276,9 @@ export const photos = {
     "alt": "PAX gathered together at First Tree at night.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "desktopWidth": 64,
+    "desktopFocus": 3.6
   },
   "splash-zone-pax": {
     "file": "splash-zone-pax",
@@ -298,7 +314,9 @@ export const photos = {
     "bannerCrop": [
       0.12,
       0.94
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "perch-pax": {
     "file": "perch-pax",
@@ -312,7 +330,9 @@ export const photos = {
     "alt": "PAX gathered at The Perch.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "desktopWidth": 64,
+    "desktopFocus": 6.2
   },
   "union-pax": {
     "file": "union-pax",
@@ -330,7 +350,9 @@ export const photos = {
     "bannerCrop": [
       0.2,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "perch-fellowship": {
     "file": "perch-fellowship",
@@ -357,24 +379,9 @@ export const photos = {
     "alt": "PAX gathered at Half Off.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
-  },
-  "breakfast-club-pax": {
-    "file": "breakfast-club-pax",
-    "width": 1280,
-    "height": 859,
-    "variants": [
-      640,
-      1280
-    ],
-    "alt": "PAX gathered with flags at The Breakfast Club.",
-    "layout": "group",
-    "position": "50% 38%",
     "maxWidth": 1120,
-    "bannerCrop": [
-      0.05,
-      1
-    ]
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "boneyard-pax": {
     "file": "boneyard-recent-pax",
@@ -392,7 +399,9 @@ export const photos = {
     "bannerCrop": [
       0.13,
       0.98
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "api-601755": {
     "file": "backblast-601755",
@@ -428,7 +437,9 @@ export const photos = {
     "bannerCrop": [
       0.05,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "api-2233846": {
     "file": "backblast-2233846",
@@ -446,7 +457,9 @@ export const photos = {
     "bannerCrop": [
       0.03,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 12
   },
   "api-440330": {
     "file": "backblast-440330",
@@ -460,7 +473,9 @@ export const photos = {
     "alt": "PAX gathered at Fury Road.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "api-438764": {
     "file": "backblast-438764",
@@ -478,7 +493,9 @@ export const photos = {
     "bannerCrop": [
       0.1,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "api-438661": {
     "file": "backblast-438661",
@@ -492,7 +509,9 @@ export const photos = {
     "alt": "PAX gathered at The Shadow.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "api-601233": {
     "file": "backblast-601233",
@@ -510,7 +529,9 @@ export const photos = {
     "bannerCrop": [
       0.2,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "api-601436": {
     "file": "backblast-601436",
@@ -528,7 +549,9 @@ export const photos = {
     "bannerCrop": [
       0.15,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "api-601651": {
     "file": "backblast-601651",
@@ -542,7 +565,9 @@ export const photos = {
     "alt": "PAX gathered at Camelback.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "desktopWidth": 64,
+    "desktopFocus": 0
   },
   "api-601860": {
     "file": "backblast-601860",
@@ -560,7 +585,9 @@ export const photos = {
     "bannerCrop": [
       0.2,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "api-439703": {
     "file": "backblast-439703",
@@ -578,7 +605,9 @@ export const photos = {
     "bannerCrop": [
       0.12,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "api-601963": {
     "file": "backblast-601963",
@@ -592,7 +621,9 @@ export const photos = {
     "alt": "PAX gathered at The Royale.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "api-602069": {
     "file": "backblast-602069",
@@ -628,7 +659,9 @@ export const photos = {
     "bannerCrop": [
       0.13,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "api-602382": {
     "file": "backblast-602382",
@@ -646,7 +679,9 @@ export const photos = {
     "bannerCrop": [
       0.18,
       0.85
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 37
   },
   "api-602277": {
     "file": "backblast-602277",
@@ -660,7 +695,9 @@ export const photos = {
     "alt": "PAX gathered at Rawhide.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
+    "maxWidth": 1120,
+    "desktopWidth": 64,
+    "desktopFocus": 35.4
   },
   "api-602486": {
     "file": "backblast-602486",
@@ -674,39 +711,9 @@ export const photos = {
     "alt": "PAX gathered at Roadrunner.",
     "layout": "group",
     "position": "50% 38%",
-    "maxWidth": 1120
-  },
-  "api-602581": {
-    "file": "backblast-602581",
-    "width": 4032,
-    "height": 3024,
-    "variants": [
-      640,
-      1280,
-      2240
-    ],
-    "alt": "PAX gathered at Telegraph Tuesdays.",
-    "layout": "group",
-    "position": "50% 38%",
-    "maxWidth": 1120
-  },
-  "api-602694": {
-    "file": "backblast-602694",
-    "width": 1740,
-    "height": 2320,
-    "variants": [
-      640,
-      1280,
-      1740
-    ],
-    "alt": "PAX gathered at Duck Pond.",
-    "layout": "group",
-    "position": "50% 50%",
     "maxWidth": 1120,
-    "bannerCrop": [
-      0.15,
-      0.93
-    ]
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "api-2151138": {
     "file": "backblast-2151138",
@@ -724,7 +731,9 @@ export const photos = {
     "bannerCrop": [
       0.2,
       0.96
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "api-602785": {
     "file": "backblast-602785",
@@ -742,7 +751,9 @@ export const photos = {
     "bannerCrop": [
       0.06,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "api-440847": {
     "file": "backblast-440847",
@@ -760,7 +771,9 @@ export const photos = {
     "bannerCrop": [
       0.2,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 70.5
   },
   "api-440957": {
     "file": "backblast-440957",
@@ -778,7 +791,9 @@ export const photos = {
     "bannerCrop": [
       0.22,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 52.2
   },
   "api-442317": {
     "file": "backblast-442317",
@@ -796,43 +811,9 @@ export const photos = {
     "bannerCrop": [
       0.2,
       1
-    ]
-  },
-  "api-440956": {
-    "file": "backblast-440956",
-    "width": 3024,
-    "height": 4032,
-    "variants": [
-      640,
-      1280,
-      2240
     ],
-    "alt": "PAX gathered at Bedrock.",
-    "layout": "group",
-    "position": "50% 62%",
-    "maxWidth": 1120,
-    "bannerCrop": [
-      0.2,
-      1
-    ]
-  },
-  "api-440851": {
-    "file": "backblast-440851",
-    "width": 3024,
-    "height": 4032,
-    "variants": [
-      640,
-      1280,
-      2240
-    ],
-    "alt": "PAX gathered at Arrowhead.",
-    "layout": "group",
-    "position": "50% 58%",
-    "maxWidth": 1120,
-    "bannerCrop": [
-      0.29,
-      1
-    ]
+    "desktopWidth": 64,
+    "desktopFocus": 63.8
   },
   "api-603632": {
     "file": "backblast-603632",
@@ -868,7 +849,9 @@ export const photos = {
     "bannerCrop": [
       0.11,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 46.5
   },
   "api-603944": {
     "file": "backblast-603944",
@@ -886,7 +869,9 @@ export const photos = {
     "bannerCrop": [
       0.12,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 65.8
   },
   "api-442200": {
     "file": "backblast-442200",
@@ -923,7 +908,9 @@ export const photos = {
     "bannerCrop": [
       0.12,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 50
   },
   "sasquatch-night": {
     "file": "sasquatch-night",
@@ -956,7 +943,108 @@ export const photos = {
     "bannerCrop": [
       0.2,
       1
-    ]
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 60.9
+  },
+  "api-442304": {
+    "file": "backblast-442304",
+    "width": 4000,
+    "height": 3000,
+    "variants": [
+      640,
+      1920
+    ],
+    "alt": "PAX gathered on a court at RocketTown.",
+    "layout": "group",
+    "position": "50% 50%",
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0,
+      1
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 52,
+    "desktopMax": 880
+  },
+  "api-440953": {
+    "file": "backblast-440953",
+    "width": 4032,
+    "height": 3024,
+    "variants": [
+      640,
+      1920
+    ],
+    "alt": "PAX gathered with the flag at Bedrock.",
+    "layout": "group",
+    "position": "50% 50%",
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0,
+      1
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 65
+  },
+  "api-602693": {
+    "file": "backblast-602693",
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      640,
+      1448
+    ],
+    "alt": "PAX gathered in pilgrim hats at Duck Pond.",
+    "layout": "group",
+    "position": "50% 50%",
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0,
+      1
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 55,
+    "desktopMax": 1000
+  },
+  "api-603943": {
+    "file": "backblast-603943",
+    "width": 4032,
+    "height": 3024,
+    "variants": [
+      640,
+      1920
+    ],
+    "alt": "Three PAX gathered after a Breakfast Club beatdown.",
+    "layout": "group",
+    "position": "50% 50%",
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0,
+      1
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 20,
+    "desktopMax": 1000
+  },
+  "api-601336": {
+    "file": "backblast-601336",
+    "width": 4032,
+    "height": 3024,
+    "variants": [
+      640,
+      1920
+    ],
+    "alt": "PAX and children gathered at a desert overlook at sunset.",
+    "layout": "group",
+    "position": "50% 50%",
+    "maxWidth": 1120,
+    "bannerCrop": [
+      0,
+      1
+    ],
+    "desktopWidth": 64,
+    "desktopFocus": 72,
+    "desktopMax": 1000
   }
 };
 export const pagePhotos = {
@@ -1046,9 +1134,9 @@ export const aoPhotos = {
     "scope": "ao"
   },
   "42790": {
-    "photo": "api-440851",
+    "photo": "api-442304",
     "scope": "region",
-    "sourceAO": "Arrowhead"
+    "sourceAO": "RocketTown"
   },
   "42991": {
     "photo": "api-602173",
@@ -1083,8 +1171,9 @@ export const aoPhotos = {
     "scope": "ao"
   },
   "49308": {
-    "photo": "api-602581",
-    "scope": "ao"
+    "photo": "api-601336",
+    "scope": "region",
+    "sourceAO": "The Ranch"
   },
   "49596": {
     "photo": "boneyard-pax",
@@ -1095,11 +1184,11 @@ export const aoPhotos = {
     "scope": "ao"
   },
   "49632": {
-    "photo": "api-602694",
+    "photo": "api-602693",
     "scope": "ao"
   },
   "49779": {
-    "photo": "breakfast-club-pax",
+    "photo": "api-603943",
     "scope": "ao"
   },
   "49780": {
@@ -1107,7 +1196,7 @@ export const aoPhotos = {
     "scope": "ao"
   },
   "49799": {
-    "photo": "api-440956",
+    "photo": "api-440953",
     "scope": "region",
     "sourceAO": "Bedrock"
   },
@@ -1133,5 +1222,4 @@ export const aoPhotos = {
     "scope": "ao"
   }
 };
-// bannerCrop is the reviewed top/bottom fraction of the original photograph.
-// It trims empty sky/ground; the image itself remains unchanged.
+// desktopWidth widens selected banners; desktopFocus balances sky/feet around faces.
