@@ -175,7 +175,7 @@ function roles(rows,r) {
   });
 }
 const css = `
-*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#202b2b;font:1rem/1.55 'Avenir Next',system-ui,sans-serif}a{color:inherit;text-underline-offset:.22em}a:focus-visible,summary:focus-visible{outline:3px solid #2280a3;outline-offset:4px}.wrap{width:min(1110px,90%);margin:auto}header{background:#142a2d;color:white;border-bottom:1px solid #557070;position:relative;z-index:2}header .wrap,footer .wrap,.head{display:flex;align-items:center;justify-content:space-between;gap:1rem}header .wrap{min-height:72px}.brand{display:flex;align-items:center;gap:.7rem;font-weight:800;letter-spacing:.07em;text-decoration:none}.brand-logo{width:62px;height:62px;object-fit:contain;display:block}.links{display:flex;align-items:center;gap:1.4rem}.links a{text-decoration:none}.links>a[aria-current="page"],.links>details>summary[aria-current]{color:var(--accent-light);font-weight:750;text-decoration:underline;text-underline-offset:.28em}summary{cursor:pointer}details{position:relative}.drop{position:absolute;right:0;background:white;color:#182c2e;min-width:228px;padding:.5rem;box-shadow:0 12px 36px #182a2e38;border-radius:6px}.drop a{display:block;padding:.6rem .8rem}.drop a:hover,.drop a[aria-current]{background:#edf1ed}.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(102deg,#203b40 12%,#465950 54%,#de9864 100%);color:white;padding:clamp(3rem,6vw,5.4rem) 0 4.1rem}.art{position:absolute;inset:0;z-index:-1;overflow:hidden}.sun{position:absolute;right:13%;top:12%;width:clamp(90px,12vw,150px);aspect-ratio:1;border-radius:100%;background:repeating-linear-gradient(to bottom,#ffd39a 0 9px,transparent 9px 11px);opacity:.9}.ridge{position:absolute;inset:30% -1% -1%;background:#293d3c;clip-path:polygon(0 100%,0 95%,24% 87%,37% 95%,47% 76%,54% 82%,63% 48%,68% 67%,78% 30%,80% 35%,84% 12%,91% 48%,94% 41%,100% 62%,100% 100%)}.ridge.back{transform:translate(4%,-19%) scaleX(1.2);background:#737868;opacity:.8}.hero .wrap{position:relative}.crumb,.kicker{font-weight:730;font-size:.86rem;letter-spacing:.13em;text-transform:uppercase}.crumb{color:#ffe1b8}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.8rem,7vw,6rem);line-height:1.02;letter-spacing:-.065em;max-width:80%;margin:.6rem 0 1.2rem}h2{font-size:clamp(1.65rem,3.5vw,2.55rem);letter-spacing:-.045em;line-height:1.15}.btn{display:inline-block;background:#ffd39a;color:#1c3032;font-weight:bold;border-radius:.25rem;text-decoration:none;padding:.62rem 1.1rem}.section{padding:2.5rem 0;border-bottom:1px solid #d3d9d2}.head{align-items:baseline;flex-wrap:wrap;margin-bottom:1.35rem}.kicker{color:#76512b;margin-bottom:.45rem}.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:.85rem}.tile{background:white;border:1px solid #cfd6cf;border-top:4px solid #51756b;padding:1.3rem 1.35rem;display:grid;gap:.9rem;align-content:space-between;text-decoration:none;border-radius:.25rem}.tile:hover{border-color:#b56336}.tile b{font-size:1.55rem;letter-spacing:-.05em}.tile small{color:#515f58;font-size:.94rem}.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:.8rem}.leader{display:flex;align-items:center;gap:.85rem;padding:.85rem;background:#fff;border:1px solid #d7dcd5;border-radius:6px;overflow-wrap:anywhere}.leader img,.initial{width:46px;height:46px;flex:none;border-radius:50%;object-fit:cover}.initial{display:grid;place-items:center;color:#2f554e;background:#dce8e0;font-weight:bold}.leader small{display:block;color:#52665e}.places{columns:3 200px;padding-left:1.3rem}.places li{break-inside:avoid;padding:.2rem .5rem}.intro{max-width:72ch;font-size:1.1rem}.note,footer{color:#52615a}.map{width:100%;height:720px;border:1px solid #cfd6cf;border-radius:6px}footer{padding:2rem 0}.ao-cards{margin-bottom:1.5rem}.card-schedule{display:grid;gap:.35rem}.card-schedule strong{font-weight:500}.prose{white-space:pre-wrap;overflow-wrap:anywhere}.schedule{display:grid;gap:.6rem;margin:1rem 0}.location{margin:1.5rem 0}.arrival{margin:1.5rem 0}.arrival p{margin:.8rem 0}.ao-details.with-site-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:start}.site-qs{display:grid;grid-template-columns:repeat(var(--site-q-columns),220px);gap:1rem;justify-content:end;direction:rtl}.site-q-card{direction:ltr}.site-q-card{aspect-ratio:1;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;text-align:center;padding:1.25rem;background:white;border:1px solid #cfd6cf;border-top:4px solid #51756b;border-radius:4px;overflow-wrap:anywhere}.site-q-card h3{font-size:1rem;color:#52665e}.site-q-card img,.site-q-card .initial{width:84px;height:84px;object-fit:cover;border-radius:4px}.site-q-card .initial{font-size:2rem}.site-q-card strong{font-size:1.2rem;line-height:1.25}.events{padding-left:1.3rem}.events li{margin:.5rem 0}@media(max-width:900px){.ao-details.with-site-q{grid-template-columns:minmax(0,1fr)}.site-qs{justify-self:end;max-width:100%;width:calc(var(--site-q-columns)*220px + (var(--site-q-columns) - 1)*1rem);grid-template-columns:repeat(var(--site-q-columns),minmax(0,1fr))}}@media(max-width:600px){.site-q-card{min-width:0;width:100%;aspect-ratio:auto;min-height:200px;padding:.85rem}.site-q-card strong{font-size:1.05rem}header .maplink{display:none}h1{max-width:94%}.hero{padding:3rem 0}.hero .art{opacity:.65}.links{gap:.7rem}.section{padding:1.8rem 0}.places{columns:2 135px}}
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#202b2b;font:1rem/1.55 'Avenir Next',system-ui,sans-serif}a{color:inherit;text-underline-offset:.22em}a:focus-visible,summary:focus-visible{outline:3px solid #2280a3;outline-offset:4px}.wrap{width:min(1110px,90%);margin:auto}header{background:#142a2d;color:white;border-bottom:1px solid #557070;position:relative;z-index:2}header .wrap,footer .wrap,.head{display:flex;align-items:center;justify-content:space-between;gap:1rem}header .wrap{min-height:72px}.brand{display:flex;align-items:center;gap:.7rem;font-weight:800;letter-spacing:.07em;text-decoration:none}.brand-logo{width:62px;height:62px;object-fit:contain;display:block}.links{display:flex;align-items:center;gap:1.4rem}.links a{text-decoration:none}.links>a[aria-current="page"],.links>details>summary[aria-current]{color:var(--accent-light);font-weight:750;text-decoration:underline;text-underline-offset:.28em}summary{cursor:pointer}details{position:relative}.drop{position:absolute;right:0;background:white;color:#182c2e;min-width:228px;padding:.5rem;box-shadow:0 12px 36px #182a2e38;border-radius:6px}.drop a{display:block;padding:.6rem .8rem}.drop a:hover,.drop a[aria-current]{background:#edf1ed}.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(102deg,#203b40 12%,#465950 54%,#de9864 100%);color:white;padding:clamp(3rem,6vw,5.4rem) 0 4.1rem}.art{position:absolute;inset:0;z-index:-1;overflow:hidden}.ridge{position:absolute;inset:30% -1% -1%;background:#293d3c;clip-path:polygon(0 100%,0 95%,24% 87%,37% 95%,47% 76%,54% 82%,63% 48%,68% 67%,78% 30%,80% 35%,84% 12%,91% 48%,94% 41%,100% 62%,100% 100%)}.ridge.back{transform:translate(4%,-19%) scaleX(1.2);background:#737868;opacity:.8}.hero .wrap{position:relative}.crumb,.kicker{font-weight:730;font-size:.86rem;letter-spacing:.13em;text-transform:uppercase}.crumb{color:#ffe1b8}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.8rem,7vw,6rem);line-height:1.02;letter-spacing:-.065em;max-width:80%;margin:.6rem 0 1.2rem}h2{font-size:clamp(1.65rem,3.5vw,2.55rem);letter-spacing:-.045em;line-height:1.15}.btn{display:inline-block;background:#ffd39a;color:#1c3032;font-weight:bold;border-radius:.25rem;text-decoration:none;padding:.62rem 1.1rem}.section{padding:2.5rem 0;border-bottom:1px solid #d3d9d2}.head{align-items:baseline;flex-wrap:wrap;margin-bottom:1.35rem}.kicker{color:#76512b;margin-bottom:.45rem}.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:.85rem}.tile{background:white;border:1px solid #cfd6cf;border-top:4px solid #51756b;padding:1.3rem 1.35rem;display:grid;gap:.9rem;align-content:space-between;text-decoration:none;border-radius:.25rem}.tile:hover{border-color:#b56336}.tile b{font-size:1.55rem;letter-spacing:-.05em}.tile small{color:#515f58;font-size:.94rem}.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:.8rem}.leader{display:flex;align-items:center;gap:.85rem;padding:.85rem;background:#fff;border:1px solid #d7dcd5;border-radius:6px;overflow-wrap:anywhere}.leader img,.initial{width:46px;height:46px;flex:none;border-radius:50%;object-fit:cover}.initial{display:grid;place-items:center;color:#2f554e;background:#dce8e0;font-weight:bold}.leader small{display:block;color:#52665e}.places{columns:3 200px;padding-left:1.3rem}.places li{break-inside:avoid;padding:.2rem .5rem}.intro{max-width:72ch;font-size:1.1rem}.note,footer{color:#52615a}.map{width:100%;height:720px;border:1px solid #cfd6cf;border-radius:6px}footer{padding:2rem 0}.ao-cards{margin-bottom:1.5rem}.card-schedule{display:grid;gap:.35rem}.card-schedule strong{font-weight:500}.prose{white-space:pre-wrap;overflow-wrap:anywhere}.schedule{display:grid;gap:.6rem;margin:1rem 0}.location{margin:1.5rem 0}.arrival{margin:1.5rem 0}.arrival p{margin:.8rem 0}.ao-details.with-site-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:start}.site-qs{display:grid;grid-template-columns:repeat(var(--site-q-columns),220px);gap:1rem;justify-content:end;direction:rtl}.site-q-card{direction:ltr}.site-q-card{aspect-ratio:1;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;text-align:center;padding:1.25rem;background:white;border:1px solid #cfd6cf;border-top:4px solid #51756b;border-radius:4px;overflow-wrap:anywhere}.site-q-card h3{font-size:1rem;color:#52665e}.site-q-card img,.site-q-card .initial{width:84px;height:84px;object-fit:cover;border-radius:4px}.site-q-card .initial{font-size:2rem}.site-q-card strong{font-size:1.2rem;line-height:1.25}.events{padding-left:1.3rem}.events li{margin:.5rem 0}@media(max-width:900px){.ao-details.with-site-q{grid-template-columns:minmax(0,1fr)}.site-qs{justify-self:end;max-width:100%;width:calc(var(--site-q-columns)*220px + (var(--site-q-columns) - 1)*1rem);grid-template-columns:repeat(var(--site-q-columns),minmax(0,1fr))}}@media(max-width:600px){.site-q-card{min-width:0;width:100%;aspect-ratio:auto;min-height:200px;padding:.85rem}.site-q-card strong{font-size:1.05rem}header .maplink{display:none}h1{max-width:94%}.hero{padding:3rem 0}.hero .art{opacity:.65}.links{gap:.7rem}.section{padding:1.8rem 0}.places{columns:2 135px}}
 /* Shared navigation and long-form pages */
 .drop .drop-overview{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.9rem;font-weight:750;background:#edf1ed;border-radius:4px;margin-bottom:.5rem}
 .drop-regions{border-top:1px solid #cfd6cf;padding-top:.4rem}
@@ -325,7 +325,7 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
 .hero--trail .hero-visual img{object-position:100% 74%}
 .hero--photo:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--dark-deep) 0%,#1b2225e6 23%,#1b2225b8 35%,#1b222566 46%,#1b22251a 60%,transparent 76%),linear-gradient(0deg,#1b222566,transparent 30%);pointer-events:none}
 .hero-graphic{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.hero-graphic .sun{right:6%;top:-4%;width:210px;opacity:.12;transform:rotate(-12deg)}
+
 .hero-graphic:before{content:'';position:absolute;bottom:0;left:0;right:0;height:58px;background:var(--accent);opacity:.55;clip-path:polygon(0 52%,24% 70%,43% 15%,62% 57%,82% 28%,100% 67%,100% 100%,0 100%)}
 .hero-graphic:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:42px;background:#faf9f5;clip-path:polygon(0 59%,24% 78%,43% 24%,62% 65%,82% 34%,100% 74%,100% 100%,0 100%)}
 .editorial-photo{margin:0;background:var(--dark-deep);overflow:hidden}
@@ -382,7 +382,7 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
  .hero--trail .hero-visual{height:auto;aspect-ratio:3/2}
  .hero--trail .hero-copy{padding-top:62vw}
  .hero--trail:before{background:linear-gradient(180deg,#1b22250d 0,#1b22251a 30vw,#1b2225eb 60vw,var(--dark-deep) 68vw)}
- .hero-graphic .sun{width:150px;top:-35px;right:-20px;opacity:.1}
+
  .hero-graphic:before{height:40px}.hero-graphic:after{height:30px}
 }
 /* Restore the shared photographic banner: image flush to the outer edges,
@@ -393,7 +393,7 @@ header{background:var(--dark-deep);border-bottom:1px solid #ffffff25}
 .hero--photo .hero-visual{position:absolute;inset:0 0 0 auto;width:var(--desktop-photo-width,auto);max-width:100%;height:100%;aspect-ratio:var(--banner-aspect,var(--photo-aspect));border-radius:0;box-shadow:none;transform:none;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 24%);z-index:-3}
 .hero--photo .hero-visual img{width:100%;height:100%;object-fit:cover;object-position:var(--desktop-photo-position,var(--banner-position,var(--photo-position,50% 50%)))}
 .hero--photo:before{display:block;inset:0;z-index:-1;background:linear-gradient(90deg,var(--dark-deep) 0%,#1b2225e6 23%,#1b2225b8 35%,#1b222566 46%,#1b22251a 60%,transparent 76%),linear-gradient(0deg,#1b222533,transparent 18%)}
-.hero--photo .hero-graphic .sun{display:block}
+
 .hero--photo .hero-graphic:before{height:40px}
 .hero--photo .hero-graphic:after{height:28px}
 .hero-photo-credit{position:absolute;right:3%;bottom:2.2rem;z-index:2;margin:0;padding:.25rem .5rem;background:#1b2225d9;color:white;font-size:.75rem;line-height:1.4}
@@ -437,7 +437,7 @@ async function shell(r,inner,mapUrl=map,aoName=null,page={}) {
  const activeNav=page.nav || (r?'regions':'');
  const navItem=(href,label,key)=>`<a href="${href}"${activeNav===key?' aria-current="page"':''}>${label}</a>`;
  const menu=regions.map(x=>`<a href="${pathFor(x)}"${x===r?' aria-current="page"':''}>${x.label}</a>`).join('');
- const crumb=page.crumb || (aoName?`<a href="${pathFor(r)}">${esc(r.label)}</a>`:r?'<a href="/regions">Regions</a>':'Phoenix metro');
+ const crumb=page.crumb?.startsWith('<a ')?page.crumb:(aoName?`<a href="${pathFor(r)}">${esc(r.label)}</a>`:r?'<a href="/regions">Regions</a>':'');
  const actions=page.actions || (r?`<a class="btn" href="#workouts">Find a workout</a>`:'<a class="btn" href="/workouts">Find a workout</a><a class="button-text" href="/start-here">Your first visit</a>');
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${esc(fullTitle)}</title>
@@ -465,8 +465,8 @@ async function shell(r,inner,mapUrl=map,aoName=null,page={}) {
  ${navItem('/workouts','Find a workout','workouts')}<details><summary${activeNav==='regions'?' aria-current="page"':''}>Regions</summary><div class="drop"><a class="drop-overview" href="/regions"${activeNav==='regions'&&!r?' aria-current="page"':''}>All regions<span aria-hidden="true">→</span></a><div class="drop-regions">${menu}</div></div></details>
  ${navItem('/start-here','First visit','start')}${navItem('/connect','Connect','connect')}${navItem('/resources','Resources','resources')}
  </nav></div></header>
- <main id="main"><div class="hero${image?' hero--photo hero--'+image.layout+(image.maxWidth<1000?' hero--small-photo':''):''}"${heroStyle}${image?' data-photo-id="'+esc(photo)+'"':''}>${image?'<div class="hero-graphic" aria-hidden="true"><i class="sun"></i></div>':'<div class="art" aria-hidden="true"><i class="sun"></i><i class="ridge back"></i><i class="ridge"></i></div>'}
- <div class="wrap${image?' hero-layout':''}"><div class="hero-copy"><div class="crumb">${crumb}</div><h1>${page.headingHTML||esc(name)}</h1>${page.intro?`<p class="hero-intro">${esc(page.intro)}</p>`:''}<div class="actions">${actions}</div></div>${image?`<div class="hero-visual">${photoPicture(photo,{priority:true,sizes:'(max-width: 800px) 100vw, (max-width: 1440px) 76vw, 1120px'})}</div>${page.photoScope==='region'?`<p class="hero-photo-credit">Region photo · ${esc(page.photoSourceAO)} · ${esc(r.label)}</p>`:''}`:''}</div></div>
+ <main id="main"><div class="hero${image?' hero--photo hero--'+image.layout+(image.maxWidth<1000?' hero--small-photo':''):''}"${heroStyle}${image?' data-photo-id="'+esc(photo)+'"':''}>${image?'<div class="hero-graphic" aria-hidden="true"></div>':'<div class="art" aria-hidden="true"><i class="ridge back"></i><i class="ridge"></i></div>'}
+ <div class="wrap${image?' hero-layout':''}"><div class="hero-copy">${crumb?`<div class="crumb">${crumb}</div>`:''}<h1>${page.headingHTML||esc(name)}</h1>${page.intro?`<p class="hero-intro">${esc(page.intro)}</p>`:''}<div class="actions">${actions}</div></div>${image?`<div class="hero-visual">${photoPicture(photo,{priority:true,sizes:'(max-width: 800px) 100vw, (max-width: 1440px) 76vw, 1120px'})}</div>${page.photoScope==='region'?`<p class="hero-photo-credit">Region photo · ${esc(page.photoSourceAO)} · ${esc(r.label)}</p>`:''}`:''}</div></div>
  <div class="wrap">${inner}</div></main>
  <footer><div class="wrap footer-grid"><div><a class="brand" href="/">F3 PHOENIX</a>
  <a href="mailto:f3phoenixaz@gmail.com">f3phoenixaz@gmail.com</a></div>
@@ -654,7 +654,7 @@ async function directory(home=false, client=f3Client()) {
  }
  const directory=`<section class="section" id="regions"><div class="head"><div><h2>Choose a region</h2></div><a href="/workouts">View metro workout map</a></div>
  <p class="section-intro">Select a region for its ${term('AO','AOs')} and ${term('SLT')}. The cities listed reflect current workout locations.</p>${regionCards(catalog)}</section>`;
- if(!home) return shell(null,directory,map,null,{title:'Regions',nav:'regions',crumb:'Regions',intro:'F3 Phoenix includes five regions. Use the F3 Nation map to find workouts across the metro area.'});
+ if(!home) return shell(null,directory,map,null,{title:'Regions',nav:'regions',intro:'F3 Phoenix includes five regions. Use the F3 Nation map to find workouts across the metro area.'});
  return shell(null,`
  ${regionChooser(catalog)}
  <section class="section home-intro" id="what-is-f3" aria-labelledby="about-heading">
@@ -686,7 +686,7 @@ async function directory(home=false, client=f3Client()) {
  <section class="section"><div class="directory"><a class="tile" href="/start-here"><b>New to F3?</b><p>What to bring and what to expect at your first workout.</p><span>Plan your first workout</span></a>
  <a class="tile" href="/visiting"><b>Visiting Phoenix?</b><p>Find a local beatdown and connect with the PAX while you’re in town.</p><span>Plan your visit</span></a>
  <a class="tile" href="/resources"><b>PAX resources</b><p>Prepare for your Q, explore the Exicon, and find leadership resources.</p><span>Resources for PAX</span></a></div></section>`,
- map,null,{title:'F3 Phoenix Regions',crumb:'Phoenix metro',photo:'sasquatch-night',actions:'<a class="btn" href="/workouts">Find a workout</a><a class="button-text" href="#what-is-f3">What is F3?</a>'});
+ map,null,{title:'F3 Phoenix Regions',photo:'sasquatch-night',actions:'<a class="btn" href="/workouts">Find a workout</a><a class="button-text" href="#what-is-f3">What is F3?</a>'});
 }
 // F3 Nation publishes map pins and their region lookup as separate datasets.
 let markerCache;
@@ -938,7 +938,7 @@ async function workoutFinder(client=f3Client()) {
  return shell(null,`<section class="section" id="workout-map" aria-labelledby="workout-map-heading">
  <div class="head"><h2 id="workout-map-heading">F3 Nation workout map</h2><a href="${esc(metroMap)}" target="_blank" rel="noopener">Open full-screen map</a></div>
  <iframe class="map workout-map" src="${esc(metroMap)}" title="Phoenix metro F3 Nation workout map" allow="geolocation"></iframe>
- </section>`,metroMap,null,{title:'Find a workout',nav:'workouts',crumb:'Find a workout',intro:'Find current workout locations and schedules on the F3 Nation map.',actions:'<a class="btn" href="#workout-map">View workout map</a><a class="button-text" href="/regions">Explore regions</a>'});
+ </section>`,metroMap,null,{title:'Find a workout',nav:'workouts',intro:'Find current workout locations and schedules on the F3 Nation map.',actions:'<a class="btn" href="#workout-map">View workout map</a><a class="button-text" href="/regions">Explore regions</a>'});
 }
 
 const fngForm='https://docs.google.com/forms/d/e/1FAIpQLScamW8aCbebODd-V8r0KTZ_-GemYrf7MzUE7rFglv4hh31M7A/viewform';
@@ -976,14 +976,13 @@ function fontPreview() {
    status.textContent=fonts.length?'Font loaded':'Font unavailable — fallback shown';
   }).catch(()=>{status.textContent='Font unavailable — fallback shown';});
  }
- </script>`,map,null,{title:'Stencil font comparison',crumb:'Preview',intro:'Compare four stencil fonts in the Phoenix color palette.',actions:'<a class="btn" href="#font-sample-input">Compare fonts</a><a class="button-text" href="/">Back to the homepage</a>'});
+ </script>`,map,null,{title:'Stencil font comparison',intro:'Compare four stencil fonts in the Phoenix color palette.',actions:'<a class="btn" href="#font-sample-input">Compare fonts</a><a class="button-text" href="/">Back to the homepage</a>'});
 }
 
 const pages={
  '/start-here':{
   title:'Start here',
   nav:'start',
-  crumb:'First visit',
   photo:'daylight-flags',
   intro:'What to bring and what to expect at your first F3 workout.',
   actions:'<a class="btn" href="/workouts">Choose a workout</a><a class="button-text" href="#expect">What to expect</a>',
@@ -1034,7 +1033,6 @@ const pages={
  '/connect':{
   title:'Connect',
   nav:'connect',
-  crumb:'Connect',
   intro:'Forms and contact information for new participants and existing F3 members.',
   actions:'<a class="btn" href="/regions">Find your region</a>',
   body:`<section class="section"><div class="two-up"><a class="tile" href="/connect/new"><b>Just completed your first workout?</b><p>Use the FNG Form to share your F3 name and get connected on Slack.</p><span>FNG Form</span></a>
@@ -1054,7 +1052,6 @@ const pages={
  },
  '/community':{
   title:'Fellowship and Faith',
-  crumb:'Fellowship and Faith',
   description:'Fellowship and faith beyond the workout, including coffeeteria, family events, and service in Phoenix.',
   photo:'trail',
   intro:'',
@@ -1074,7 +1071,6 @@ const pages={
  '/resources':{
   title:'PAX resources',
   nav:'resources',
-  crumb:'Resources',
   intro:'Workout preparation, F3 terminology, and leadership resources.',
   actions:'<a class="btn" href="/resources/q-101">Prepare for your Q</a>',
   body:`<section class="section"><div class="directory">
@@ -1217,7 +1213,7 @@ export default {async fetch(request, env) {
  else if(path==='/connect/new' || path==='/connect/slack') html=await formPage(path.split('/').at(-1));
  else if(region) html=await regionPage(region, client);
  else if(aoRegion) html=await aoPage(aoRegion,Number(match[2]), client);
- if(!html) return finish(await shell(null,'<section class="section"><p>This page could not be found. <a href="/workouts">Find a workout</a> or <a href="/regions">choose a region</a>.</p></section>',map,null,{title:'Page not found',crumb:'Page not found',description:'The requested page could not be found on F3 Phoenix.'}), request, 404);
+ if(!html) return finish(await shell(null,'<section class="section"><p>This page could not be found. <a href="/workouts">Find a workout</a> or <a href="/regions">choose a region</a>.</p></section>',map,null,{title:'Page not found',description:'The requested page could not be found on F3 Phoenix.'}), request, 404);
  if(requestURL.searchParams.get('look')==='green') html=html.replace('<html lang="en">','<html lang="en" data-look="green">');
  return finish(html, request);
 }};
