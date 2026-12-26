@@ -147,11 +147,11 @@ const faqNavigationScript=String.raw`
 function https(value) {
   try { const url = new URL(value); return url.protocol === 'https:' ? esc(url.href) : ''; } catch { return ''; }
 }
-const defaultF3Client='f3phoenix-region-preview';
+const defaultF3Client='f3phoenix-web';
 // F3 Nation requires a Client header on every request. It is an application name
 // for their logs, not a registered credential or API key. Production Workers set
 // F3_API_CLIENT (see wrangler.jsonc). Local Node can set the same variable.
-// When it is unset, keep the preview name.
+// When it is unset, use the same production name.
 function f3Client(env) {
  const fromBinding=typeof env?.F3_API_CLIENT==='string'?env.F3_API_CLIENT.trim():'';
  if(fromBinding) return fromBinding;

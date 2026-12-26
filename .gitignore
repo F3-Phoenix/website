@@ -2,7 +2,6 @@ dist/
 site.tar.gz
 node_modules/
 .wrangler/
-.vercel/
 .env
 .env.*
 !.env.example

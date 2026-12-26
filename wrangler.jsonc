@@ -4,7 +4,7 @@
   "name": "f3phoenix-web",
   "account_id": "96a1fadc8cb8e93828603c3f6fe5fe7c",
   "main": "worker/index.js",
-  // Today's date. Node.js compatibility is on by default for dates on or after 2026-08-04.
+  // Node.js compatibility is on by default for dates on or after 2026-08-04.
   // This Worker does not import Node built-ins; the F3 client name is read from env.
   "compatibility_date": "2026-12-06",
   "workers_dev": true,

@@ -1,14 +1,16 @@
 # Deploy f3phoenix.com on Cloudflare Workers
 
-https://www.f3phoenix.com/ is live in production on the Worker `f3phoenix-web` (account `96a1fadc8cb8e93828603c3f6fe5fe7c`, zone `f3phoenix.com`, Free Website plan). Cloudflare Workers Builds deploys that Worker automatically on pushes to `main`.
+[https://www.f3phoenix.com/](https://www.f3phoenix.com/) is live on the Cloudflare Worker `f3phoenix-web` (account `96a1fadc8cb8e93828603c3f6fe5fe7c`, zone `f3phoenix.com`, Free Website plan). You usually do not need to deploy by hand: Cloudflare Workers Builds publishes `main` automatically after a merge.
 
-The old Vercel preview at https://f3-phoenix-region-preview.vercel.app/ is retired. It redirects (308) to https://www.f3phoenix.com/.
+The old Vercel preview at `https://f3-phoenix-region-preview.vercel.app/` is retired and redirects (308) to the live site.
 
 No API token belongs in Git. `F3_API_CLIENT` is an application name, not a credential.
 
+If you are making an ordinary content change, use the [README](../README.md) for local preview and pull-request steps. This page is the production deploy reference.
+
 ## Workers Builds settings
 
-In the Cloudflare dashboard: Workers & Pages → `f3phoenix-web` → Settings → Builds. The connected repository is `F3-Phoenix/website`. The Worker name must be `f3phoenix-web`, matching `wrangler.jsonc`.
+In the Cloudflare dashboard: Workers & Pages → `f3phoenix-web` → Settings → Builds. The connected repository is `F3-Phoenix/website`. The Worker name must stay `f3phoenix-web`, matching `wrangler.jsonc`.
 
 | Setting | Value |
 | --- | --- |
@@ -65,9 +67,11 @@ Use Cloudflare's Worker deployments to roll `f3phoenix-web` back to a previous v
 ## Local commands
 
 ```sh
-npm ci
-npm run cf:dry-run
+npm install
 npm run cf:dev
+npm run build
+npm run validate
+npm run cf:dry-run
 ```
 
 `cf:dev` builds, then starts Wrangler on port 8787. `deploy:cf` builds, validates, and deploys. Prefer Workers Builds for production deploys from `main`.
@@ -76,7 +80,7 @@ npm run cf:dev
 
 Public reads of `https://api.f3nation.com/v1/` require a `Client` header and no API key. The API docs say the value identifies the application (`gloom-scheduler`, a site URL, and similar). It is not an allowlist. Requests with `f3phoenix-web`, `f3phoenix-region-preview`, and an unregistered name all returned the same public Phoenix org record.
 
-Production sends `f3phoenix-web`.
+Production sends `f3phoenix-web`. If `F3_API_CLIENT` is unset, the Worker uses that same name.
 
 ## Workers limits
 
