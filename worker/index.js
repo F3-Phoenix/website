@@ -150,8 +150,8 @@ function https(value) {
 const defaultF3Client='f3phoenix-region-preview';
 // F3 Nation requires a Client header on every request. It is an application name
 // for their logs, not a registered credential or API key. Production Workers set
-// F3_API_CLIENT (see wrangler.jsonc). Vercel and local Node can set the same
-// variable. When it is unset, keep the preview name so the Vercel preview is unchanged.
+// F3_API_CLIENT (see wrangler.jsonc). Local Node can set the same variable.
+// When it is unset, keep the preview name.
 function f3Client(env) {
  const fromBinding=typeof env?.F3_API_CLIENT==='string'?env.F3_API_CLIENT.trim():'';
  if(fromBinding) return fromBinding;
@@ -1080,7 +1080,7 @@ const pages={
   <a class="tile" href="https://f3nation.com/q-source"><b>QSource</b><p>Explore F3’s framework for leadership.</p><span>Open QSource</span></a>
   <a class="tile" href="/community"><b>Fellowship &amp; Faith</b><p>Connect with the community beyond the workout.</p><span>Fellowship and Faith</span></a>
   <a class="tile" href="/visiting"><b>Visiting PAX</b><p>Get connected while you’re downrange in Phoenix.</p><span>Plan your visit</span></a></div></section>
-  <section class="section reading"><h2>First time?</h2><p>Start with the <a href="/start-here">first-visit guide</a> and read the <a href="https://f3nation.com/disclaimer-notice">F3 disclaimer</a>. If you’re still hesitating, F3 Nation has <a href="https://f3nation.com/top-five-eh-excuses/">a few thoughts on common excuses</a>.</p>
+  <section class="section reading"><h2>First time?</h2><p>Start with the <a href="/start-here">first-visit guide</a> and read the <a href="https://f3nation.com/disclaimer-notice">F3 disclaimer</a>.</p>
   <p><a href="https://map.f3nation.com/">F3 Nation map</a> · <a href="https://f3near.me/nearby">F3 Near Me</a></p></section>`
  },
  '/resources/q-101':{
@@ -1118,9 +1118,9 @@ function formPage(kind) {
  map,null,{title:isNew?'FNG Form':'Slack access request',nav:'connect',crumb:'<a href="/connect">Connect</a>',headingHTML:isNew?`${term('FNG')} Form`:null,intro:isNew?'Complete this after your first workout, once you have your F3 name.':'Already an F3 member? Request access for your visit or move to the Phoenix area.',actions:'<a class="button-text" href="/connect">All connection options</a>'});
 }
 
-// Permanent moves from the current f3phoenix.com Google Site, plus earlier aliases
-// of those same pages. The Worker handles these for both Cloudflare and the Vercel
-// adapter. A static _redirects file would not run, because every page is rendered here.
+// Permanent moves from the former f3phoenix.com Google Site, plus earlier aliases
+// of those same pages. The Worker handles these redirects. A static _redirects
+// file would not run, because every page is rendered here.
 // Requests to the apex host are redirected to www before these aliases run.
 function apexRedirect(request) {
  const url=new URL(request.url);

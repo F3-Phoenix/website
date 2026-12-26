@@ -41,8 +41,8 @@
   "vars": {
     "F3_API_CLIENT": "f3phoenix-web"
   },
-  // Custom domains. Cloudflare will refuse to attach these until the existing
-  // unproxied apex A and www CNAME are deleted. See docs/deploy-cloudflare.md.
+  // Custom domains for www.f3phoenix.com and f3phoenix.com.
+  // See docs/deploy-cloudflare.md.
   "routes": [
     {
       "pattern": "www.f3phoenix.com",
