@@ -1,36 +1,79 @@
 # F3 Phoenix website
 
-This repository is the source for the F3 Phoenix website at [https://www.f3phoenix.com/](https://www.f3phoenix.com/). The site helps men in the Phoenix metro find a free, peer-led F3 workout, learn what a first visit is like, and connect with a local region.
+Welcome. This repo is the source for [www.f3phoenix.com](https://www.f3phoenix.com/), the F3 Phoenix megaregion site. It helps men around the Phoenix metro find a free, peer-led F3 workout, see what a first visit looks like, and connect with their local region.
 
-Production runs on the Cloudflare Worker `f3phoenix-web`. When a change lands on `main`, Cloudflare Workers Builds rebuilds and deploys the site automatically.
+If you are an F3 PAX member or a web developer opening this for the first time, you are in the right place. The live site is already up; most changes are a branch, a local preview, and a pull request.
 
-The old Vercel preview at `https://f3-phoenix-region-preview.vercel.app/` is retired. It now redirects to the live site.
+## How the site works
 
-## What’s in the repo
+Pages are rendered on the fly by a Cloudflare Worker named `f3phoenix-web`. Schedules, workout locations, region write-ups, and leadership come from the public [F3 Nation API](https://api.f3nation.com/docs) at `https://api.f3nation.com/v1/`. When a region updates an AO, a Q assignment, or a weekly schedule in F3 Nation, the website picks that up on the next request. Those updates land on the site automatically.
 
-| Path | What it’s for |
+The Worker lives in `worker/index.js`. That file is where routing, page HTML, styles, and the API calls all sit together.
+
+### What we pull from F3 Nation
+
+These are the public reads the Worker actually calls:
+
+- **Region info, descriptions, and official region logos** — `org/id/{id}?orgType=region`
+- **AO (workout location) details** — `org/id/{id}?orgType=ao`
+- **Regional leadership and Site Qs** — `org-chart/{id}` (region pages use the region id; AO pages use the AO id)
+- **Workout schedules, map coordinates, locations, meeting notes, and upcoming events** — the `map/location/*` family:
+  - `map/location/aos-in-region?regionId={id}` — which AOs belong to a region
+  - `map/location/events-and-locations` — map pins, coordinates, and workout schedules
+  - `map/location/location-id-to-region-name-lookup` — which region a map location belongs to
+  - `map/location/location-workout?locationId={id}` — location names, addresses, meeting notes, and workout details
+  - `map/location/upcoming-instances` — upcoming dated events
+
+Our five Phoenix regions map to three F3 Nation organization IDs:
+
+| Phoenix region | F3 Nation org ID |
 | --- | --- |
-| `worker/` | Page rendering, styles, browser interactions, public F3 Nation API calls, and routing |
-| `assets/` | Logos, principle artwork, favicon, and the curated photo set |
-| `docs/` | Maintenance notes, photo records, deploy details, and historical review notes |
-| `scripts/` | Local build and validation helpers |
-| `wrangler.jsonc` | Worker name, static assets, custom domains, and non-secret runtime settings |
-| `package.json` | npm scripts for local preview, build, and checks |
+| Phoenix Central | `42465` |
+| Phoenix North Valley | `42465` |
+| Phoenix West Valley | `42465` |
+| Vanguard | `42466` |
+| Crown Valley | `52941` |
 
-Most page copy and layout live in `worker/index.js`. Photo assignments live in `worker/photography.js`.
+Central, North Valley, and West Valley share `42465`. The site tells them apart with AO name suffixes and leadership title prefixes (`NV`, `WV`, and `PC`).
 
-## Run it locally
+These public reads work without an API key. Each request sends a `Client` header so F3 Nation can identify the app in their logs. Production sets that name to `f3phoenix-web` in `wrangler.jsonc` (`F3_API_CLIENT`). Map pins and per-location workout details are kept in a short in-memory cache (about five minutes) so a warm Worker is not refetching the same feed on every page view.
 
-You need Node.js 22 or newer, npm, and Bash.
+## Integrations and outside services
+
+A few pieces of the site live outside this repo:
+
+- **Cloudflare Workers and Workers Builds** host `www.f3phoenix.com` as `f3phoenix-web`. When a pull request merges to `main`, Workers Builds rebuilds and deploys the site.
+- **Maps.** The homepage region picker uses [Leaflet](https://leafletjs.com/) with [OpenStreetMap](https://www.openstreetmap.org/) tiles. `/workouts` embeds the official [F3 Nation Map](https://map.f3nation.com/).
+- **Forms and community links.** New-participant / FNG info and Slack sign-up use embedded Google Forms, each with a direct “open in a new tab” fallback. The homepage and first-visit guide embed the F3 Nation intro video on YouTube. Resource pages link out to [Exicon](https://codex.f3nation.com/exicon), [Lexicon](https://codex.f3nation.com/lexicon), [QSource](https://f3nation.com/q-source), and [F3 Near Me](https://f3near.me/nearby).
+
+## Getting started locally
+
+You will want Node.js 22 or newer, npm, and Bash.
 
 ```sh
 npm install
 npm run cf:dev
 ```
 
-Then open [http://127.0.0.1:8787/](http://127.0.0.1:8787/). `npm run cf:dev` builds the static assets and starts Wrangler.
+Then open [http://127.0.0.1:8787/](http://127.0.0.1:8787/). `npm run cf:dev` builds the static assets and starts Wrangler’s local Worker.
 
-Useful check commands:
+A short map of the repo:
+
+| Path | What you will find |
+| --- | --- |
+| `worker/index.js` | Pages, routing, styles, and the F3 Nation API calls |
+| `worker/photography.js` | Which curated photo belongs on which page |
+| `assets/` | Logos, Fitness / Fellowship / Faith artwork, favicon, and photos |
+| `docs/` | Maintenance notes, photo records, and deploy details |
+| `wrangler.jsonc` | Worker name, static assets, custom domains, and the `F3_API_CLIENT` name |
+
+Most copy and layout changes happen in `worker/index.js`. Photo swaps usually touch `assets/photos/`, `worker/photography.js`, and `docs/photo-manifest.json`.
+
+## Making a change
+
+1. Branch from `main`.
+2. Edit, then preview the pages you touched on a desktop width and a narrow mobile width.
+3. Before you open a pull request, run:
 
 ```sh
 npm run build
@@ -40,34 +83,14 @@ npm run cf:dry-run
 
 `npm run build` copies `assets/` into `dist/public`. `npm run validate` checks the Worker entry point, Wrangler config, and built assets. `npm run cf:dry-run` asks Wrangler to package a deploy without publishing it.
 
-There is no separate lint or unit-test script in this repo. After a content or layout change, preview the affected pages on desktop and a narrow mobile width.
+4. Open a pull request against `main`. After review and merge, Workers Builds deploys production.
 
-## Common edits
+If a schedule, AO, or leadership listing looks wrong on the live site, check F3 Nation first. The website is showing whatever the public API currently returns.
 
-**Pages and links.** Edit the matching route in `worker/index.js`. Keep headings, intro text, and links consistent with the rest of the page. Prefer root-relative links such as `/start-here` for pages on this site.
+## Where to read more
 
-**Photos.** Add or replace files in `assets/photos/`, then update the assignment in `worker/photography.js` and the record in `docs/photo-manifest.json`. Keep every responsive WebP size that a page already uses. See `docs/ao-photo-coverage.md` before changing an AO banner.
+- [`docs/maintenance.md`](docs/maintenance.md) — day-to-day notes on API data, maps, photos, and content
+- [`docs/deploy-cloudflare.md`](docs/deploy-cloudflare.md) — Workers Builds settings, production checks, and rollback
+- [`docs/photo-manifest.json`](docs/photo-manifest.json) — provenance, sizes, and placements for the curated photos
 
-**Logo and principle art.** `assets/f3-phoenix-white.png`, `assets/fitness.png`, `assets/fellowship.png`, and `assets/faith.png` are the local brand files the header and homepage use.
-
-**Open a pull request.** Create a branch from `main`, make the change, run the local checks, and open a PR against `main`. After review and merge, Workers Builds deploys `main` to production. You do not need to run a production deploy by hand for ordinary site updates.
-
-Do not commit API tokens or other secrets. The public F3 Nation reads used by the site do not need an API key. `F3_API_CLIENT` in `wrangler.jsonc` is an application name, not a credential.
-
-## Deploy and production
-
-Cloudflare Workers Builds is already connected to this repository:
-
-- Production branch: `main`
-- Build command: `npm run build`
-- Deploy command: `npx wrangler deploy`
-
-More deploy detail, production checks, and rollback notes are in [`docs/deploy-cloudflare.md`](docs/deploy-cloudflare.md). Day-to-day data, map, photo, and content notes are in [`docs/maintenance.md`](docs/maintenance.md).
-
-`www.f3phoenix.com` is the canonical host and is indexable. The apex host `f3phoenix.com` redirects to www. Old Google Site paths redirect from the Worker. Preview hosts send `noindex`.
-
-## Historical notes
-
-The previous custom workout finder, including neighborhood lookup and filters, is preserved in Git at commit `aee1e74aaf97a0bef5dfa490182f2dcce7a17f9f` on branch `leadership-review-preview`. Keep that branch if you need to inspect or restore the older finder.
-
-[`docs/QA-2026-12-03.md`](docs/QA-2026-12-03.md) is a historical QA pass from the first whole-site review. [`docs/launch-audit.md`](docs/launch-audit.md) is the December 6 pre-launch audit.
+The `leadership-review-preview` branch keeps the earlier custom workout finder, including neighborhood lookup and filters, if you ever need to look at that version.
