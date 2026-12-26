@@ -1,10 +1,16 @@
 # Maintenance notes
 
+These notes are for people updating the live F3 Phoenix site. Start with the [README](../README.md) if you are new to the repository.
+
+Production is [https://www.f3phoenix.com/](https://www.f3phoenix.com/) on the Cloudflare Worker `f3phoenix-web`. Cloudflare Workers Builds deploys `main` automatically. The retired Vercel preview at `https://f3-phoenix-region-preview.vercel.app/` redirects to the live site.
+
 ## Public F3 Nation data
 
 Base URL: `https://api.f3nation.com/v1/`
 
-The site uses public endpoints with a `Client` request header. F3 Nation's docs describe that header as an application name for their logs, not a registered credential, and public reads need no API key. `F3_API_CLIENT` sets the name. Production Workers use `f3phoenix-web` from `wrangler.jsonc`. When the variable is unset, the header stays `f3phoenix-region-preview`, which is what the Vercel preview sends. A separate authenticated photo-source test confirmed that public-event backblast attachments are available in `event-instance` metadata. Runtime photo selections remain curated local assets, with their API source URLs recorded in the manifest.
+The site uses public endpoints with a `Client` request header. F3 Nation's docs describe that header as an application name for their logs, not a registered credential, and public reads need no API key. `F3_API_CLIENT` sets the name. Production Workers use `f3phoenix-web` from `wrangler.jsonc`. If that variable is unset, the Worker falls back to the same `f3phoenix-web` name.
+
+A separate authenticated photo-source test confirmed that public-event backblast attachments are available in `event-instance` metadata. Runtime photo selections remain curated local assets, with their API source URLs recorded in the manifest.
 
 | Endpoint | Used for |
 | --- | --- |
@@ -35,7 +41,7 @@ Public F3 API lookups generally use five-minute in-memory caches. Caches are per
 
 ### Restoring the custom finder
 
-Commit `aee1e74aaf97a0bef5dfa490182f2dcce7a17f9f` (branch `leadership-review-preview`) preserves the complete working version before the map-only change. Its custom finder indexed AO names, parks, addresses, and instructions; provided region/day filters; and used Photon (`https://photon.komoot.io/api/`) for nearby results when no text match existed. The Photon cache was bounded to 200 queries, with a 24-hour lifetime.
+Commit `aee1e74aaf97a0bef5dfa490182f2dcce7a17f9f` (branch `leadership-review-preview`) preserves the complete working version before the map-only change. Keep that branch. Its custom finder indexed AO names, parks, addresses, and instructions; provided region/day filters; and used Photon (`https://photon.komoot.io/api/`) for nearby results when no text match existed. The Photon cache was bounded to 200 queries, with a 24-hour lifetime.
 
 Inspect the checkpoint with:
 
@@ -52,7 +58,7 @@ git worktree add ../website-review-preview leadership-review-preview
 
 To restore only the custom finder in a future version, selectively restore the `placeCache`/`searchPlace` code, `workoutFinder` implementation and browser script, `/search-place` route, finder-specific styles, and related page copy from the checkpoint. Shared dependencies include `metroCatalog`, `publicLocation`, `scheduleForLocation`, and `regionalMapURL`; preserve subsequent fixes to those helpers. Validate neighborhood lookup, region/day filtering, generated browser scripts, and regional/AO pages before deploying.
 
-The hosted review preview was updated on December 5, 2026; the custom finder checkpoint remains in Git.
+The custom finder checkpoint remains in Git on `leadership-review-preview`.
 
 ## Artwork and external embeds
 
@@ -72,8 +78,10 @@ The navigation uses the official Phoenix logo. Region cards show API logos, and 
 
 AO descriptions are escaped rather than rendered as raw API HTML. Published HTTPS links in arrival notes are clickable. Duplicate schedule/address lines are suppressed only when they match the structured API data. Preserve distinct location instructions and day-specific workout notes.
 
-## Review and future launch
+Most page copy lives in `worker/index.js`. After a functional change, check the relevant pages on desktop and mobile. Verify the official map and the forms without submitting them.
 
-The existing QA note is a historical review, not a claim that every later change was recrawled. After functional changes, check the relevant pages and both desktop and mobile layouts. Verify the official map and the forms without submitting them.
+## Review and production
 
-Before publishing, review API content with regional leaders, deployment ownership, and domain configuration. Preview hosts stay `noindex`. `www.f3phoenix.com` is indexable, canonical URLs use `https://www.f3phoenix.com`, and the apex host 301s to that www URL keeping the path and query. Legacy Google Site paths 301 from the Worker in `worker/index.js`. The cutover steps are in `docs/deploy-cloudflare.md`. These notes do not authorize a deployment.
+The QA note in [`docs/QA-2026-12-03.md`](QA-2026-12-03.md) is a historical review, not a claim that every later change was recrawled.
+
+`www.f3phoenix.com` is indexable, canonical URLs use `https://www.f3phoenix.com`, and the apex host 301s to that www URL keeping the path and query. Legacy Google Site paths 301 from the Worker in `worker/index.js`. Preview hosts stay `noindex`. Deploy and operations notes are in [`docs/deploy-cloudflare.md`](deploy-cloudflare.md).

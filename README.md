@@ -1,55 +1,73 @@
 # F3 Phoenix website
 
-Source for the five-region F3 Phoenix website redesign.
+This repository is the source for the F3 Phoenix website at [https://www.f3phoenix.com/](https://www.f3phoenix.com/). The site helps men in the Phoenix metro find a free, peer-led F3 workout, learn what a first visit is like, and connect with a local region.
 
-**Review preview:** https://f3-phoenix-region-preview.vercel.app/
+Production runs on the Cloudflare Worker `f3phoenix-web`. When a change lands on `main`, Cloudflare Workers Builds rebuilds and deploys the site automatically.
 
-This repository contains the website source, approved SLT review changes, and responsive photography. The review preview was updated on December 5, 2026. Publishing to f3phoenix.com is still separate.
+The old Vercel preview at `https://f3-phoenix-region-preview.vercel.app/` is retired. It now redirects to the live site.
 
-## Structure
+## What’s in the repo
 
-| Path | Purpose |
+| Path | What it’s for |
 | --- | --- |
-| `worker/index.js` | Page rendering, styles, browser interactions, public API integration, and routing |
-| `api/regions.mjs` | Vercel serverless adapter for the request/response handler |
-| `vercel.json` | Static-asset and page rewrites |
-| `wrangler.jsonc` | Cloudflare Worker name, static assets, custom domains, and runtime variables |
-| `docs/deploy-cloudflare.md` | Production cutover runbook for f3phoenix.com |
-| `assets/` | Official transparent Phoenix header logo and original Fitness, Fellowship, Faith artwork |
-| `scripts/` | Local build and artifact validation |
-| `.openai/hosting.json` | Legacy artifact-hosting project metadata used by the existing build script; not a credential |
-| `QA-2026-12-03.md` | Historical QA findings from the initial whole-site review |
-| `docs/maintenance.md` | Data dependencies, current behavior, and maintenance notes |
+| `worker/` | Page rendering, styles, browser interactions, public F3 Nation API calls, and routing |
+| `assets/` | Logos, principle artwork, favicon, and the curated photo set |
+| `docs/` | Maintenance notes, photo records, deploy details, and historical review notes |
+| `scripts/` | Local build and validation helpers |
+| `wrangler.jsonc` | Worker name, static assets, custom domains, and non-secret runtime settings |
+| `package.json` | npm scripts for local preview, build, and checks |
 
-The repository root corresponds to the local `region-preview` application directory.
+Most page copy and layout live in `worker/index.js`. Photo assignments live in `worker/photography.js`.
 
-## Validate locally
+## Run it locally
 
-Use a current Node.js installation with native Fetch, Request, Response, and AbortSignal.timeout support, plus Bash.
+You need Node.js 22 or newer, npm, and Bash.
+
+```sh
+npm install
+npm run cf:dev
+```
+
+Then open [http://127.0.0.1:8787/](http://127.0.0.1:8787/). `npm run cf:dev` builds the static assets and starts Wrangler.
+
+Useful check commands:
 
 ```sh
 npm run build
 npm run validate
+npm run cf:dry-run
 ```
 
-Wrangler is the only npm dependency, and it is a dev dependency used to deploy. The build creates an ignored `dist/` artifact: `dist/server` for the legacy validator, and `dist/public` for Workers static assets. Validation checks that the generated module is valid ESM and exports the request handler; it does not exercise the live API or browser interactions.
+`npm run build` copies `assets/` into `dist/public`. `npm run validate` checks the Worker entry point, Wrangler config, and built assets. `npm run cf:dry-run` asks Wrangler to package a deploy without publishing it.
 
-The Vercel application entry point is `api/regions.mjs`. The worker itself exports `default.fetch(request, env)`. `npm run deploy:cf` builds, validates, and deploys to Cloudflare. It does not run unless someone invokes it.
+There is no separate lint or unit-test script in this repo. After a content or layout change, preview the affected pages on desktop and a narrow mobile width.
 
-## Pages
+## Common edits
 
-The site includes the homepage region map chooser, region directory, five regional pages, individual scheduled AO pages, workout finder, first-visit guide, connection forms, visitor information, fellowship/service, and PAX resources including Q-101.
+**Pages and links.** Edit the matching route in `worker/index.js`. Keep headings, intro text, and links consistent with the rest of the page. Prefer root-relative links such as `/start-here` for pages on this site.
 
-`/font-preview` is a design comparison page. Stencil fonts have not been applied to the main site.
+**Photos.** Add or replace files in `assets/photos/`, then update the assignment in `worker/photography.js` and the record in `docs/photo-manifest.json`. Keep every responsive WebP size that a page already uses. See `docs/ao-photo-coverage.md` before changing an AO banner.
 
-The current source uses the official F3 Nation map at `/workouts`, with a full-screen link. Regional AO cards and individual AO pages remain available.
+**Logo and principle art.** `assets/f3-phoenix-white.png`, `assets/fitness.png`, `assets/fellowship.png`, and `assets/faith.png` are the local brand files the header and homepage use.
 
-The previous custom finder, including neighborhood lookup and filters, is preserved in Git at commit `aee1e74aaf97a0bef5dfa490182f2dcce7a17f9f` and branch `leadership-review-preview`. The hosted preview remains active and was updated on December 5, 2026.
+**Open a pull request.** Create a branch from `main`, make the change, run the local checks, and open a PR against `main`. After review and merge, Workers Builds deploys `main` to production. You do not need to run a production deploy by hand for ordinary site updates.
 
-## Deployment status
+Do not commit API tokens or other secrets. The public F3 Nation reads used by the site do not need an API key. `F3_API_CLIENT` in `wrangler.jsonc` is an application name, not a credential.
 
-The review preview has been deployed separately through Vercel's source-file API. The December 5 review release is deployment `dpl_pJYQWuZxz4Z2gwBDYfZCYesvg9qp` (READY), using all runtime assets and no legacy artifact build. That Vercel preview stays the review host. No DNS changes are made from this repository.
+## Deploy and production
 
-Production on Cloudflare Workers is configured but not deployed. Follow `docs/deploy-cloudflare.md`. Preview hosts emit `noindex`. `www.f3phoenix.com` is indexable, with canonical URLs on `https://www.f3phoenix.com`. The apex host 301s to www and keeps the path and query. Legacy Google Site paths redirect with 301 from the Worker.
+Cloudflare Workers Builds is already connected to this repository:
 
-No API credentials are needed for the current public data integration. Keep any future secrets in the hosting platform's environment settings, outside Git.
+- Production branch: `main`
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+
+More deploy detail, production checks, and rollback notes are in [`docs/deploy-cloudflare.md`](docs/deploy-cloudflare.md). Day-to-day data, map, photo, and content notes are in [`docs/maintenance.md`](docs/maintenance.md).
+
+`www.f3phoenix.com` is the canonical host and is indexable. The apex host `f3phoenix.com` redirects to www. Old Google Site paths redirect from the Worker. Preview hosts send `noindex`.
+
+## Historical notes
+
+The previous custom workout finder, including neighborhood lookup and filters, is preserved in Git at commit `aee1e74aaf97a0bef5dfa490182f2dcce7a17f9f` on branch `leadership-review-preview`. Keep that branch if you need to inspect or restore the older finder.
+
+[`docs/QA-2026-12-03.md`](docs/QA-2026-12-03.md) is a historical QA pass from the first whole-site review. [`docs/launch-audit.md`](docs/launch-audit.md) is the December 6 pre-launch audit.

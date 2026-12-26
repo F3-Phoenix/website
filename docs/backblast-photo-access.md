@@ -8,13 +8,13 @@ The regional API key authenticated successfully. Between September 5 and Decembe
 
 ## Supported interface
 
-Use `Authorization: Bearer <key>` and `Client: f3phoenix-region-preview` on server-side requests only. Never put the key in browser JavaScript, a URL, repository files, or logs.
+Use `Authorization: Bearer <key>` and `Client: f3phoenix-web` on server-side requests only. Never put the key in browser JavaScript, a URL, repository files, or logs.
 
 `GET /v1/event-instance` supports `regionOrgId`, `aoOrgId`, `startDate`, `startDateTo`, `pageIndex`, and `pageSize`. Authenticated results expose attachment URLs in `meta.files`. Anonymous results omit metadata. The protected detail endpoint is `/v1/event-instance/id/{id}`; the API source also defines `backblastRich` image blocks.
 
 The live website uses curated, optimized local photo assets, not an unreviewed rotating feed. `photo-manifest.json` records the selected API URLs and event IDs. No API credential is included in the deployed source.
 
-Saving the key in Vercel's environment settings was denied by the connected account's permissions. That step remains outstanding before any ongoing authenticated server integration. Existing public API data remains unaffected.
+The live website does not use this authenticated photo feed. Existing public API data remains unaffected, and no API credential is stored in the repository.
 
 Primary implementation sources:
 
